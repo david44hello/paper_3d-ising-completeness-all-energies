@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+title: "Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: 2026-12-24
+doi: "10.5281/zenodo.25599031"
+repository-code: "https://github.com/david44hello/paper_3d-ising-completeness-all-energies"
