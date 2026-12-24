@@ -42,6 +42,7 @@
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\Op}{Op}
+\DeclareMathOperator{\spec}{spec}
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{2em}
 \title[Particles account for every state at every energy]{Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory}
@@ -63,20 +64,24 @@
 We prove that the massive scaling limit of the three-dimensional Ising model, approached from high temperature
 at zero field, is asymptotically complete. At every energy each state is a superposition of
 scattering states of stable particles, incoming as well as outgoing. So the
-scattering matrix is unitary on the Fock space of all particles of the theory. There is no small parameter and no
+scattering matrix is unitary on the Fock space of all particles of the theory. It is not the identity, because the lightest particles scatter. There is no small parameter and no
 restriction on the number of particles. Besides the compactness of local states two facts replace the
 missing expansion. Correlations of the Ising model decay exponentially also when
 arbitrary spins are held fixed. This splits every state of bounded energy into a bounded number of
 separated clusters, each of which is again a state of the theory. And in a relativistic theory
 the centre of energy of a separated cluster moves on a straight line, although its parts interact. This gives a convex function of the positions of the clusters whose second
-derivative along the motion is not negative, whatever the forces inside the clusters are.\footnotemark[2]
+derivative along the motion is not negative, whatever the forces inside the clusters are.
+For even states below four times the mass gap, and for all states below three times the gap, we also give a second proof, which counts states: on a large torus the even states are as many as the pairs of odd states, up to an error of the order of the area.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/DZTBS.SMRJV}{mathpreprints.org/DZTBS.SMRJV} and \href{https://github.com/david44hello/paper_3d-ising-completeness-all-energies/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 09:20 UTC} --- Theorem~\ref{one:thm:main} and its proof in Appendices~\ref{one:sec:local} to~\ref{one:sec:scatter}, first posted as \emph{Particles Account for Every State Below the Three-Particle Threshold in 3D Ising Field Theory}: \href{https://doi.org/10.5281/zenodo.25594797}{doi:10.5281/zenodo.25594797} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-asymptotic-completeness/tree/v1}{GitHub}
 \item \textbf{2026-12-24, 12:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25599032}{doi:10.5281/zenodo.25599032} (latest \href{https://doi.org/10.5281/zenodo.25599031}{25599031}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-completeness-all-energies/tree/v1}{GitHub v1}
+\item \textbf{2026-12-24, 19:15 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25610864}{doi:10.5281/zenodo.25610864} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-completeness-all-energies/tree/v2}{GitHub v2}
 \end{itemize}}
 \footnotetext[2]{Lean formalization forthcoming.}
 \setcounter{footnote}{2}
+
 
 \section{Is every state made of particles?}\label{sec:intro}
 \begin{itemize}[leftmargin=*]
@@ -86,9 +91,10 @@ theory in three space-time dimensions.
 invariance: under its own time evolution the centre of energy of an interacting cluster moves exactly on a straight line.
 \item We allow every kind of particle: bound states in any number, also embedded in a continuum and at
 thresholds.
+\item We show that for pairs of particles that are odd under spin reversal, with a total mass below four times the gap, the scattering states of the theorem are those of Haag and Ruelle. With \cite[Theorem~1.1]{Goel223} it follows that the lightest particles do scatter.
 \end{itemize}
 
-We consider the scaling limit of the nearest-neighbor Ising model on $\Z^3$ at zero field with $\beta\uparrow\beta_c$, in the formulation of
+We consider the scaling limit \cite{Hot} of the nearest-neighbor Ising model on $\Z^3$ at zero field with $\beta\uparrow\beta_c$, in the formulation of
 \cite{Goel211}. It is a scalar field theory in two space dimensions with unique vacuum $\Omega$, mass gap $m>0$, Hamiltonian $H$, momentum
 $\mathbf P$ (also denoted by $P$) and mass operator $M=(H^2-|\mathbf P|^2)^{1/2}$ on the Hilbert space $\cH$. Let
 $\cH_{\rm p}$ be the closed span of the eigenvectors of $M$ that are orthogonal to $\Omega$. Its elements are the \emph{particle states}. Let $\Gamma(\cH_{\rm p})$ be the symmetric Fock space over $\cH_{\rm p}$.
@@ -102,13 +108,13 @@ different velocities they are the limits, as $t\to+\infty$ and $t\to-\infty$, of
 So $S=\Omega_+^*\Omega_-$ is unitary on $\Gamma(\cH_{\rm p})$, and the mass operator has no singular continuous spectrum.
 \end{theorem}
 
-We also show that the masses of the particles, counted with multiplicity, accumulate only at sums of at least two masses of particles (Corollary~\ref{fix:discrete}). Here the multiplicity of a mass is the number of irreducible representations of the connected Poincar\'e group with this mass in $\cH$. (The eigenspaces of $M$ in $\cH$ have infinite dimension, because the momentum of a particle is arbitrary.) The theory is interacting: the Haag--Ruelle scattering operator is not the identity on pairs of the lightest particle \cite[Theorem~1.1]{Goel223}. That theorem concerns the operator that is constructed there. We do not prove here that it agrees with $\Omega_+^*\Omega_-$ on these pairs, and we do not use it.
+We also show that the masses of the particles, counted with multiplicity, accumulate only at sums of at least two masses of particles (Corollary~\ref{fix:discrete}). Here the multiplicity of a mass is the number of irreducible representations of the connected Poincar\'e group with this mass in $\cH$. (The eigenspaces of $M$ in $\cH$ have infinite dimension, because the momentum of a particle is arbitrary.) The theory is interacting: $S$ is not the identity on pairs of the lightest particle (Corollary~\ref{same7:scatter}). This was known for the scattering operator of Haag and Ruelle \cite[Theorem~1.1]{Goel223}. We show that the maps $\Omega_\pm$ agree with those of Haag and Ruelle on the pairs of particles that are odd under spin reversal and have a total mass below $4m$ (Theorem~\ref{same7:thm}). (The total mass of a pair is the value of the mass operator, and not the sum of the two masses.)
 
 \paragraph{What is special about the Ising model.}
 A mass gap, locality and Lorentz invariance do not imply completeness. Two properties of the lattice model enter in addition, and every incomplete theory that we know lacks one of them.
 
 The first property is Lemma~\ref{lem:pins}: spins in far regions are almost independent, uniformly in the values of all further spins that are held fixed. We use that the spins are bounded and that $\beta<\beta_c$. So a state with two separated groups of excitations is, up to a small error, a vector in the tensor product of two copies of the \emph{same} theory. The two groups may be entangled.
-Below the critical temperature a far surface of minus spins changes the law everywhere inside, and the lemma is false. In two dimensions the theory is incomplete there: its states are pairs of kinks, and no single kink is a state. The lemma is also false for the even part of the
+Below the critical temperature a far surface of minus spins changes the law everywhere inside, and the lemma is false. In two dimensions the theory is incomplete there: its states are pairs of kinks, and no single kink is a state. (In three dimensions completeness is proved in \cite{PartNine} for the pure phases below the critical temperature, and in \cite{PartEight} for all temperatures near the critical one in a magnetic field, with other estimates in place of this lemma.) The lemma is also false for the even part of the
 theory. For example let $b_{ij}=\sigma_i\sigma_j$ for neighbors $i,j$, and consider two parallel neighboring chains of sites. Hold all $b_{ij}$ inside the chains fixed at $+1$. Then the $b$ that joins the chains at one end equals the $b$ at the other end, at any distance. Two far odd particles are an even
 state, but neither of them alone is one. So the even part has states that are not scattering states of its own particles. The spin field sees the single charges.
 
@@ -119,7 +125,9 @@ Section~\ref{sec:clusters} works on a row of the lattice. A state of energy at m
 one is empty, and we can cut the state there. The errors are exponentially small in a power of the width of the collars, uniformly in the lattice spacing. Separated parts of a state evolve independently, up to errors of the same kind. Section~\ref{sec:limit} passes to the limit theory,
 where each separated part has its own energy $E$, momentum $P$ and boost generator $K$, and hence a centre of energy $K/E$ that moves with the constant velocity $P/E$. Section~\ref{sec:vel} contains a calculus for functions of the generators of the clusters, at the scale of the time $t$. The time evolution acts
 exactly on the generators, and on this calculus up to negligible errors. It gives the asymptotic velocities and the maps $\Omega_\pm$, and it reduces completeness to one statement about \emph{slow} states, whose parts do not separate linearly in time. Section~\ref{sec:fix} proves this statement: slow states are sums of particle states. It uses the same calculus with
-a fixed length in place of $t$, averages over long times, and lets the length tend to infinity last.
+a fixed length in place of $t$, averages over long times, and lets the length tend to infinity last. Section~\ref{sec:pairs} is about pairs of particles with a mass below $4m$. For even states below $4m$ and for all states below $3m$ there is a second proof of completeness, which counts states. It is contained in Appendices~\ref{one:sec:local} to~\ref{one:sec:scatter} and does not depend on Sections~\ref{sec:clusters} to~\ref{sec:fix}. Section~\ref{same7:sec} compares the maps $\Omega_\pm$ with those of Haag and Ruelle.
+
+\paragraph{Versions.} Sections~\ref{sec:intro} to~\ref{sec:fix} and Appendix~\ref{app:readings} have the same numbers as in the first version of this paper. The present version contains also the results of the paper ``Particles Account for Every State Below the Three-Particle Threshold in 3D Ising Field Theory'', which it replaces: they are in Section~\ref{count7:sec} and in Appendices~\ref{one:sec:local} to~\ref{one:sec:scatter}. Section~\ref{same7:sec} is new.
 
 \paragraph{Prior work: quantum mechanics.}
 Enss gave a geometric proof of completeness for two particles \cite{Enss}. For any number of nonrelativistic particles with short-range forces it is a theorem
@@ -134,10 +142,26 @@ particles with a general kinetic energy open \cite{Kruse}.
 
 \paragraph{Prior work: field theory.}
 Haag and Ruelle \cite{Haag,Ruelle} constructed scattering states for particles with isolated mass shells. For embedded masses the
-construction is known under a regularity condition of Herbst \cite{Herbst,Dybalski} or under a strengthened Reeh--Schlieder property \cite{Duell}. A class of two-dimensional models that are constructed from a factorizing scattering matrix is complete at all energies \cite{Lechner}. For the planar Ising model at the critical temperature in a magnetic field, J. Liu has announced a computer-assisted proof of completeness that uses the conserved currents of this model \cite{LiuIsing}. Further results on completeness in interacting models are listed in
-\cite{PartOne}. Those for local theories need a small coupling and stay below a fixed number of particles. For the model of the present paper we proved completeness below $3m$, and below $4m$ on the even part, in \cite{PartOne} by counting the states on a torus. Here we use some lemmas of that paper, but not this result, and we prove it again in another way. For general local theories with a lower and an upper mass gap Dybalski and G\'erard show that products of particle detectors
+construction is known under a regularity condition of Herbst \cite{Herbst,Dybalski} or under a strengthened Reeh--Schlieder property \cite{Duell}. A class of two-dimensional models that are constructed from a factorizing scattering matrix is complete at all energies \cite{Lechner}. The other earlier results for local theories need a small coupling and stay below a fixed number of particles (see the next paragraph). For general local theories with a lower and an upper mass gap Dybalski and G\'erard show that products of particle detectors
 with disjoint velocity supports converge on all states of bounded energy, and they derive a criterion for completeness \cite{DybalskiGerardB}. They remark
 that Graf's method does not apply to three or more particles with relativistic energies.
+
+\paragraph{Prior work: weak coupling.}
+Spencer and Zirilli \cite{SpencerZirilli} proved that the scattering matrix of the even
+$\lambda\mathcal P(\varphi)_2$ models at weak coupling is unitary on even states of mass below
+$4(m-\epsilon)$, where $\epsilon\to0$ with the coupling. Dimock and Eckmann \cite{DimockEckmann}
+include bound states and their scattering at low energy. Combescure and Dunlop
+\cite{CombescureDunlop} reach three particles, for masses between $3m$ and $4m$ up to small
+margins at both ends. Iagolnitzer and Magnen \cite{IagolnitzerMagnen} treat two particles in
+the massive Gross--Neveu model. The two-particle results start from the Bethe--Salpeter
+equation, and weak coupling controls its kernel. This control is also available for the
+weakly coupled models in three space-time dimensions \cite{BrosIagolnitzer}. Without a small
+parameter, completeness is known for the two-dimensional models of
+\cite{Lechner}, and for a class of deformed models in
+higher dimensions whose fields are localized only in wedges \cite{DuellDybalski}. Before the first versions of the present work we knew of no
+proof for a local theory outside the integrable models that does not need weak
+coupling. Theorem~\ref{thm:main} has no bound on the energy. Already the count of states (Theorem~\ref{one:thm:main}) covers the analogous range for even states, for a different model and in one more space dimension, without the margin
+$\epsilon$ of \cite{SpencerZirilli} and at a coupling that is fixed by the model.
 
 \paragraph{What is different here.}
 We do use a convex function in the spirit of Graf. Dybalski and G\'erard explain the obstacle for three or more particles \cite{DybalskiGerardB}: the convex function would have to vanish near all collision planes, and so on their convex hull. In our words, the centre of mass of colliding relativistic particles need not move freely. A cluster of a
@@ -150,13 +174,13 @@ thresholds. The scattering states of embedded particles come out of the same est
 model, is the splitting of a state into clusters in Section~\ref{sec:clusters}.
 
 \section{The lattice row and three tools}\label{sec:local}
-Let $R=\lfloor\xi_\beta+\frac12\rfloor$, where $\xi_\beta$ is the second-moment correlation length at $\beta<\beta_c$. For every large integer $R$ we fix one $\beta$ with this $R$, and all bounds are uniform in this choice. Lengths and times are in units of $R$ lattice steps, times are multiples of $1/R$. As in \cite[Sec.~2]{PartOne}, which extends the frame of \cite[Sec.~4]{Goel211} from periodic rows to the infinite row, $\pi$ is the law of the infinite spatial row in the bulk at scale $R$, and $H_R$ is the generator of the reversible
+Let $R=\lfloor\xi_\beta+\frac12\rfloor$, where $\xi_\beta$ is the second-moment correlation length at $\beta<\beta_c$. For every large integer $R$ we fix one $\beta$ with this $R$, and all bounds are uniform in this choice. Lengths and times are in units of $R$ lattice steps, times are multiples of $1/R$. As in Appendix~\ref{one:sec:local}, which extends the frame of \cite[Sec.~4]{Goel211} from periodic rows to the infinite row, $\pi$ is the law of the infinite spatial row in the bulk at scale $R$, and $H_R$ is the generator of the reversible
 row chain on $L^2(\pi)$, so that $e^{-tH_R}$ is the transfer operator over the time $t$. For a set $A$ of sites of the row let $E_A$ be the conditional expectation in $L^2(\pi)$ given the spins on $A$. A \emph{patch} is a set of sites in a cube of radius $1$. Distances are in the maximum norm.
 Constants do not depend on $R$. For every $\gamma<m$ and large $R$ the positive energies are at least $\gamma$. For periodic rows of large width this is \cite[Lemma~4.4]{Goel211}. For the infinite row it follows from Lemma~\ref{lem:pins} below: let $f$ have mean zero and depend on finitely many spins, and let $\gamma<\nu<m$. Then $|\langle f,e^{-tH_R}f\rangle|\le C_fe^{-\nu t}$ for $t\ge d_0$. So the spectral measure of $f$ has no mass in $[0,\nu)$, and these functions are dense in the functions with mean zero.
 
 The first tool is mixing with pinned spins. It is the only property of the Ising model that enters the geometry.
 
-\begin{lemma}[{\cite[Lemma~2.1]{PartOne}}]\label{lem:pins}
+\begin{lemma}[proved as Lemma~\ref{one:lem:pins}]\label{lem:pins}
 Let $0<\nu<m$. There are $C,R_0,d_0$ such that for $R\ge R_0$ and $d\ge d_0$ the following holds for the space-time spins in the bulk. Let $U,V,N$ be pairwise disjoint finite sets, where $U$ is covered by $p$ patches and
 $V$ has distance at least $d$ from $U$. For all assignments $u,v,n$ on $U,V,N$,
 \[
@@ -165,7 +189,7 @@ $V$ has distance at least $d$ from $U$. For all assignments $u,v,n$ on $U,V,N$,
 If $V$ or $N$ is infinite, the same bound holds for almost every $n$ and the density of the conditional law of the spins on $U\cup V$ with respect to the product of its marginals.
 \end{lemma}
 
-\begin{lemma}[{\cite[Lemma~2.2]{PartOne}}]\label{lem:condexp}
+\begin{lemma}[proved as Lemma~\ref{one:lem:condexp}]\label{lem:condexp}
 Let $a,b,c$ be disjoint sets in the row, $a$ covered by $p$ patches and at distance at least $d\ge d_0$ from $c$, with $Cpe^{-\nu d}\le\frac12$, and $R\ge R_0$. If $C$ is large enough, then
 $\|E_{a\cup b}E_{b\cup c}-E_b\|\le Cpe^{-\nu d}$ on $L^2(\pi)$.
 \end{lemma}
@@ -173,13 +197,13 @@ $\|E_{a\cup b}E_{b\cup c}-E_b\|\le Cpe^{-\nu d}$ on $L^2(\pi)$.
 The second tool replaces functions of the energy by polynomials in the transfer operator. For $0<a<b$ and $A\ge1$ let $\mathcal G_A[a,b]$ be the set of smooth functions $F$ with support in $[a,b]$ and $|F^{(k)}|\le A^{k+1}(k!)^2$ for all $k$. A \emph{cutoff}, or Gevrey cutoff, is an element of one of
 these classes, and $A$ is its \emph{Gevrey constant}. The cutoffs that we denote by $\varphi$, with any index, take values in $[0,1]$.
 
-\begin{lemma}[{\cite[Lemma~3.1]{PartOne}}]\label{lem:filter}
+\begin{lemma}[proved as Lemma~\ref{one:lem:filter}]\label{lem:filter}
 Given $A,a,b$ there are $C,c$ such that for every $F\in\mathcal G_A[a,b]$ and all integers $l,N\ge1$ there is a polynomial $q(x)=\sum_{k=l}^{l+N}c_kx^k$ with
 \[
  |q(e^{-E})-F(E)|\le C^{\,l}e^{-c\sqrt N}e^{-lE}\quad(E\ge0),\qquad \sum_k|c_k|\le C^{\,l+N}.
 \]
 \end{lemma}
-(In \cite{PartOne} $F$ is real. For complex $F$ take the real and the imaginary part.) We also need the dependence on $A$. The polynomial is a truncated expansion in Chebyshev polynomials, and its $n$th coefficient is at most $C^{\,l}A(CA)^k(k!)^2n^{-k}$ for every $k$, by $k$ integrations by parts. Take $k$ to be a small multiple of $(n/A)^{1/2}$. So for $A\ge1$ the error is at most
+(In Appendix~\ref{one:sec:count} $F$ is real. For complex $F$ take the real and the imaginary part.) We also need the dependence on $A$. The polynomial is a truncated expansion in Chebyshev polynomials, and its $n$th coefficient is at most $C^{\,l}A(CA)^k(k!)^2n^{-k}$ for every $k$, by $k$ integrations by parts. Take $k$ to be a small multiple of $(n/A)^{1/2}$. So for $A\ge1$ the error is at most
 $C^{\,l}A^3e^{-c\sqrt{N/A}}e^{-lE}$, and $\sum_k|c_k|\le AC^{\,l+N}$, where $C$ and $c$ depend on $a$ and $b$ only.
 
 The third tool says that a bounded part of the row influences distant spins only through finitely many smeared field variables. The fields are $X_R(f)=S_R^{-1}\sum_{i\in\Z^3}f(i/R)\sigma_i$, where $S_R=(R^3\chi)^{1/2}$ as in \cite{Goel211} and $\chi$ is the susceptibility. The \emph{step field} of $X_R$ equals $R^3S_R^{-1}\sigma_i$ on the cube of side $1/R$ about $i/R$.
@@ -197,7 +221,7 @@ Consider finitely many fields or systems of independent copies, with geometries 
 \end{equation}
 for all integrable $f$ that depend on the spins in $\mathcal N$ and all integrable $g$ that depend on the spins outside $\mathfrak B\cup\mathcal C$. If the collar has several parts, every box of the reading may be taken in one of them.
 \end{lemma}
-For one field and one box \cite[Lemma~2.5]{PartOne} gives such a reading. That its precision may be prescribed, and the case of several systems, have the same proof, which we give in Appendix~\ref{app:readings}.
+For one field and one box Lemma~\ref{one:lem:readings} is a weaker form, without a prescribed precision. The proof of the present lemma follows the same lines, and we give it in Appendix~\ref{app:readings}.
 
 \section{Clusters on the lattice row}\label{sec:clusters}
 
@@ -392,7 +416,7 @@ $f_R\mapsto\E[\mathsf m_R\mid\text{row }0]$ has finite rank, since $\mathsf m_R=
 box integrals plus noise. The box integrals have bounded second moments, so they lie in a fixed compact set with probability at least $\frac12$, and there the noise reaches the cell with probability at least $c_x>0$. So $\Pp(W=x)\ge c_x/2$ for all $R$. Integrate over the noise. This gives the function
 $\mathsf A_R=\sum_xc_{R,x}\Pp(W=x\mid X_R)$, bounded and continuous in box integrals of the field, with $\E|\mathsf A_R|^2\le\|f_R\|^2$ by Jensen's inequality. Along the ultrafilter the
 coefficients converge. The functions $\Pp(W=x\mid\cdot)$ are Lipschitz in the box integrals, and
-replacing the indicator of a box by a smooth test changes the integral in $L^2$ by at most a constant times the $L^2$ distance of the tests, uniformly in $R$, by the bound for the row sums of the covariance in \cite[Section~2.1]{Goel211}. The integral of the step field against a smooth test differs from the smear $X_R$ by $O(1/R)$ in $L^2$ \cite[Section~2.4]{PartOne}. So we may use smooth tests, with an error that tends to zero in $L^2$, and multiply by a factor that tends to one to keep the bound of the second moment. This gives $\mathsf A_k$ for $\epsilon=1/k$, and shows that the range is in $\cH$ and the operator is a limit of finite rank operators in the
+replacing the indicator of a box by a smooth test changes the integral in $L^2$ by at most a constant times the $L^2$ distance of the tests, uniformly in $R$, by the bound for the row sums of the covariance in \cite[Section~2.1]{Goel211}. The integral of the step field against a smooth test differs from the smear $X_R$ by $O(1/R)$ in $L^2$ (see the proof of Proposition~\ref{one:prop:localtrace}). So we may use smooth tests, with an error that tends to zero in $L^2$, and multiply by a factor that tends to one to keep the bound of the second moment. This gives $\mathsf A_k$ for $\epsilon=1/k$, and shows that the range is in $\cH$ and the operator is a limit of finite rank operators in the
 Hilbert--Schmidt norm. For several factors use Lemma~\ref{lem:readings} for independent copies. The functionals are now bounded continuous functions of smears of $n$ independent copies of the field. Such functions are limits in $L^2$ of sums of products, so their vectors lie in $\cH^{\otimes n}$.
 \end{proof}
 
@@ -424,7 +448,7 @@ since the Euclidean law is invariant under rotations and reflections. By the sam
 as long as both sides are defined. It suffices to consider $\alpha\ge0$, since the reflection of the direction $u$ changes the sign of $K_u$. Put $\alpha_0=\frac\pi8$ and let $c<\alpha_0$. So $|\alpha|\le cs/r<\alpha_0$. For $0\le\alpha\le\alpha_0$ let $\mathcal D_\alpha$ be the span of the $\mathsf A\Omega$ for which all $R_{\alpha'}\mathsf A$, $0\le\alpha'\le\alpha$, live at positive times. The map $\mathsf A\Omega\mapsto(R_\alpha\mathsf A)\Omega$ is well defined on $\mathcal D_\alpha$:
 if $\mathsf A\Omega=0$, then $(R_\alpha\mathsf A)\Omega$ is orthogonal to $\mathcal D_\alpha$, and $\mathcal D_\alpha$ is dense. Indeed it contains the vectors of all functionals
 with tests in the open cone $\{\tau>|x-z|\}$. Let $\psi$ be orthogonal to these, and let $\mathsf A$ be any local functional. Its tests have compact support, so for large $t$ their translates by the time $t$ lie in the cone, and $\langle\psi,e^{-tH}\mathsf A\Omega\rangle=0$. This function of $t$ is analytic for $t>0$ and continuous at $0$. So $\langle\psi,\mathsf A\Omega\rangle=0$ for all $\mathsf A$, and $\psi=0$. So we have dense domains $\mathcal D_\alpha$, decreasing in $\alpha$, and symmetric operators $S_\alpha$ on $\mathcal D_\alpha$ with $S_0=1$, $S_\beta\mathcal D_\alpha\subset\mathcal D_{\alpha-\beta}$ and $S_{\alpha-\beta}S_\beta=S_\alpha$ on $\mathcal D_\alpha$ for $\beta\le\alpha$. The functions $\alpha\mapsto S_\alpha\psi$ are continuous, because the law of the field is invariant and
-rotations are continuous on tests. This is a symmetric local semigroup in the sense of \cite{KleinLandau}. So there is a unique self-adjoint operator $K$ with $\mathcal D_\alpha\subset\mathcal D(e^{\alpha K})$ and $S_\alpha=e^{\alpha K}$ on $\mathcal D_\alpha$. For $z=0$ this gives $K=K_u$, if the orientation of the rotation $R_\alpha$ in the plane of $t$ and $u$ is chosen to match $i[H,K_u]=P_u$. Indeed let $\mathsf P$ be a product of smears with smooth tests of compact support at ordered positive times. By the reconstruction theorem \cite[Section~5.1]{Goel211} and the proof of \cite[Lemma~3.4]{PartOne} the vectors $\mathsf P\Omega$ span a dense subspace, they are in the domain of $K_u$, and $K_u\mathsf P\Omega$ is the derivative of $(R_\alpha\mathsf P)\Omega$ at $\alpha=0$. For small $\alpha\ge0$, depending on $\mathsf P$, the times of $R_\alpha\mathsf P$ are still positive and ordered. So $\psi(\alpha)=(R_\alpha\mathsf P)\Omega$ solves $\psi'=K_u\psi$, and $\psi(\alpha)=e^{\alpha K_u}\mathsf P\Omega$. On the other hand all moments of the smears are finite, so $\mathsf P$ is the limit in $L^2$ of bounded continuous functions $\mathsf P_n$ of the same smears. By \eqref{eq:rotbound} $e^{\alpha K}\mathsf P_n\Omega=(R_\alpha\mathsf P_n)\Omega\to\psi(\alpha)$, and $e^{\alpha K}$ is closed. So $e^{\alpha K}\mathsf P\Omega=e^{\alpha K_u}\mathsf P\Omega$ for small $\alpha\ge0$. Both sides are analytic in a strip $0<\operatorname{Re}\alpha<\alpha_{\mathsf P}$ and continuous on its closure. Hence $e^{i\beta K}\mathsf P\Omega=e^{i\beta K_u}\mathsf P\Omega$ for all $\beta\in\R$, and $K=K_u$. A translation of the plane conjugates the rotations about $(0,0)$ to those about $(0,z)$. So for other $z$ we get the conjugate operator $K_u-z_uH$. We write $K_u$ for $K_u-z_uH$ in the rest of the proof. Hence $\mathsf A\Omega$ is in the domain of $e^{\alpha K_u}$, with $\|e^{\alpha K_u}\mathsf A\Omega\|^2\le\E|\mathsf A|^2$.
+rotations are continuous on tests. This is a symmetric local semigroup in the sense of \cite{KleinLandau}. So there is a unique self-adjoint operator $K$ with $\mathcal D_\alpha\subset\mathcal D(e^{\alpha K})$ and $S_\alpha=e^{\alpha K}$ on $\mathcal D_\alpha$. For $z=0$ this gives $K=K_u$, if the orientation of the rotation $R_\alpha$ in the plane of $t$ and $u$ is chosen to match $i[H,K_u]=P_u$. Indeed let $\mathsf P$ be a product of smears with smooth tests of compact support at ordered positive times. By the reconstruction theorem \cite[Section~5.1]{Goel211} and the proof of Lemma~\ref{one:lem:span} the vectors $\mathsf P\Omega$ span a dense subspace, they are in the domain of $K_u$, and $K_u\mathsf P\Omega$ is the derivative of $(R_\alpha\mathsf P)\Omega$ at $\alpha=0$. For small $\alpha\ge0$, depending on $\mathsf P$, the times of $R_\alpha\mathsf P$ are still positive and ordered. So $\psi(\alpha)=(R_\alpha\mathsf P)\Omega$ solves $\psi'=K_u\psi$, and $\psi(\alpha)=e^{\alpha K_u}\mathsf P\Omega$. On the other hand all moments of the smears are finite, so $\mathsf P$ is the limit in $L^2$ of bounded continuous functions $\mathsf P_n$ of the same smears. By \eqref{eq:rotbound} $e^{\alpha K}\mathsf P_n\Omega=(R_\alpha\mathsf P_n)\Omega\to\psi(\alpha)$, and $e^{\alpha K}$ is closed. So $e^{\alpha K}\mathsf P\Omega=e^{\alpha K_u}\mathsf P\Omega$ for small $\alpha\ge0$. Both sides are analytic in a strip $0<\operatorname{Re}\alpha<\alpha_{\mathsf P}$ and continuous on its closure. Hence $e^{i\beta K}\mathsf P\Omega=e^{i\beta K_u}\mathsf P\Omega$ for all $\beta\in\R$, and $K=K_u$. A translation of the plane conjugates the rotations about $(0,0)$ to those about $(0,z)$. So for other $z$ we get the conjugate operator $K_u-z_uH$. We write $K_u$ for $K_u-z_uH$ in the rest of the proof. Hence $\mathsf A\Omega$ is in the domain of $e^{\alpha K_u}$, with $\|e^{\alpha K_u}\mathsf A\Omega\|^2\le\E|\mathsf A|^2$.
 For $f\in E_B\mathcal K$ take the functionals $\mathsf A_k$ of Lemma~\ref{lim:compact}. The vectors $\mathsf A_k\Omega$ converge to $e^{-sH}f$, and the $e^{\alpha K_u}\mathsf A_k\Omega$ are bounded by $\|f\|$. A subsequence of them converges weakly. The graph of the closed operator
 $e^{\alpha K_u}$ is weakly closed, so $e^{-sH}f$ is in its domain, and the bound follows.
 
@@ -1047,7 +1071,7 @@ Lemma~\ref{vel:conj} the norm of \eqref{vel:boost} is at most $C\varepsilon'/t$ 
 Up to $C\varepsilon'$ the vectors $\Psi_t(b)$ and $\Psi_t(0)$ converge to $\Omega_+x_b$ and $\Omega_+x$. As $\varepsilon'$ is arbitrary, $\Omega_+x_b=e^{ibK_u}\Omega_+x$. The same holds with $x_{b'}$ in place of $x$, since the velocities of $x_{b'}$ lie in disjoint compact sets too. So the set of all $b\ge0$ such that $\Omega_+x_{b'}=e^{ib'K_u}\Omega_+x$ for $0\le b'\le b$ is open and closed in $[0,\infty)$.
 \end{proof}
 
-For massive particles on isolated shells the Haag--Ruelle theory gives maps with these properties. We do not need that the shells are isolated, and we do not compare the two constructions.
+For massive particles on isolated shells the Haag--Ruelle theory gives maps with these properties. We do not need that the shells are isolated. For pairs of odd particles with a mass below $4m$ the two constructions agree (Theorem~\ref{same7:thm}).
 
 \begin{lemma}[Chain rule]\label{vel:chain}
 Let $\mathcal R=\operatorname{Ran}\Omega_+$. For $f$ as in Theorem~\ref{vel:limits}(ii) $W_f^*$ maps the vectors of $(\mathcal R\ominus\C\Omega)^{\otimes k}$ with total energies at most $y$ into $\mathcal R$.
@@ -1711,9 +1735,184 @@ because $\phi_n$ tends weakly to zero and the $\mathcal T_\rho(P)$ are compact a
 \paragraph{Proof of Theorem~\ref{thm:main}.}
 By Theorem~\ref{fix:thm} the hypothesis of Theorem~\ref{vel:complete} holds, so $\Omega_+$ and $\Omega_-$ are onto. Proposition~\ref{vel:HR} and Lemma~\ref{vel:approx}(iv) contain the other properties of these maps. Corollary~\ref{vel:spectrum} excludes singular continuous spectrum. \qed
 
+\section{Pairs of particles below four times the gap}\label{sec:pairs}
+This section says more about pairs of particles. First we state what the count of states on a torus gives. This is a second proof of completeness for even states below $4m$ and for all states below $3m$. It is independent of Sections~\ref{sec:clusters} to~\ref{sec:fix}, and it says more about the masses of even particles. Then we show that on these pairs the maps $\Omega_\pm$ of Theorem~\ref{thm:main} are those of Haag and Ruelle. By \cite[Theorem~1.1]{Goel223} it follows that the scattering matrix is not the identity. The mass of a pair is always its total mass.
+
+\subsection{Counting states}\label{count7:sec}
+Spin reversal splits the
+Hilbert space $\cH$ into an even and an odd part. By \cite[Theorem~1.1]{Goel211} and
+\cite[Proposition~2.1]{Goel223} the odd part has finitely many mass shells up to each
+mass below $3m$, each of finite multiplicity, and the even part has no mass in
+$(0,2m)$. The \emph{multiplicity} of a mass is the dimension of its eigenspace in a fiber of fixed momentum. It is the number of particle species and
+spin states with this mass, and it does not depend on the momentum by Lorentz invariance. So it is the multiplicity of Section~\ref{sec:intro}.
+
+Let $\cH_1$ be the closed span of the odd mass shells with mass below $3m$. The
+Haag--Ruelle construction of \cite[Proposition~5.4]{Goel211} applies to all of
+them (Section~\ref{one:sec:HR}). It gives incoming and outgoing isometries
+$\Omega^{\rm HR}_-,\Omega^{\rm HR}_+$ from the symmetric Fock space over $\cH_1$ into $\cH$.
+
+\begin{theorem}\label{one:thm:main}
+Let $\cH^+_{<4m}$ be the space of even states with mass in $(0,4m)$ and
+$\cH^+_{\rm pp}$ the closed span of the eigenvectors of $M$ in it. Then
+\[
+ \cH^+_{<4m}=\cH^+_{\rm pp}\oplus\one_{(0,4m)}(M)\,\Omega^{\rm HR}_-\Sym^2\cH_1
+          =\cH^+_{\rm pp}\oplus\one_{(0,4m)}(M)\,\Omega^{\rm HR}_+\Sym^2\cH_1 .
+\]
+The eigenvalues of $M$ in $\cH^+_{<4m}$ lie in $[2m,4m)$ and have finite multiplicity in the sense just defined.
+They accumulate at most at $4m$ and at sums of two odd masses. There is no singular
+continuous mass spectrum in $\cH^+_{<4m}$.
+\end{theorem}
+
+\begin{corollary}\label{one:cor:main}
+The theory is asymptotically complete below $3m$. Every state with mass in $(0,3m)$ is the
+sum of a superposition of stable one-particle states and a two-particle scattering
+state, and the latter may be taken incoming or outgoing. The operator
+$(\Omega^{\rm HR}_+)^*\Omega^{\rm HR}_-$ is unitary on the pairs of particles from $\cH_1$ with total mass below $4m$.
+\end{corollary}
+
+An eigenvector of the mass operator describes a stable particle. Theorem~\ref{one:thm:main} counts also possible even
+ones with mass in $[2m,4m)$. We do not know whether such particles exist. By \cite[Theorem~1.1]{Goel223} the operator
+$(\Omega^{\rm HR}_+)^*\Omega^{\rm HR}_-$ is not the identity on pairs of the lightest particle. In the corollary the odd states below $3m$ are covered by
+\cite[Proposition~2.1]{Goel223}: they consist of one-particle states. (Completeness below $3m$ is a part of Theorem~\ref{thm:main}. Here it follows from the count.)
+
+\paragraph{Route of the second proof.}
+The proof of Theorem~\ref{one:thm:main} and Corollary~\ref{one:cor:main} is in Appendices~\ref{one:sec:local} to~\ref{one:sec:scatter}. On a spatial torus of side $w$ let $H_w$ be the Hamiltonian obtained from the transfer matrix. The trace
+identity of \cite{Goel211,Goel223} compares side $2w$ with side $w$ up to an error that is exponentially small in $w$. Its even
+and odd parts show that below $4m$ the number of even states, counted with a smooth cutoff, equals the number of pairs of
+odd states up to $O(w^2)$ (Appendix~\ref{one:sec:count}). The main term is of order $w^4$. The error is of the order of what finitely many
+additional species of particles would contribute. A continuum of additional states would contribute more.
+
+A count alone cannot see whether the pairs are pairs of particles. A theory whose observables are the neutral
+fields of a charged particle has a similar count, but its pairs of opposite charges are not
+scattering states of particles in its Hilbert space. Appendix~\ref{one:sec:local} excludes this. Excitations of the
+torus below $3m$ that are odd are localized, and the screening estimate of \cite{Therm} shows that localized
+functions of the lattice spins are functions of the smeared spin field in the limit.
+
+Products of two separated local functionals create pairs of particles. Their connected part decays with the distance and has a trace norm
+of order $w^2$. Together with the count this shows that such products exhaust the even states up to an operator of trace
+$O(w^2)$. Appendix~\ref{one:sec:scatter} passes to infinite volume. At fixed total momentum we are left with a
+two-body problem with trace class errors.
+
+\paragraph{Counting states in a finite volume.}
+L\"uscher expands the energies of two particles in a large periodic box in inverse powers of
+its side, with coefficients given by the scattering amplitude \cite{LuscherII}, and shows that
+below the inelastic threshold the scattering phases determine the levels
+\cite{LuscherTorus}. There the two-particle description is the starting point. Buchholz and
+Wichmann \cite{BuchholzWichmann} use a bound on the level density of localized states to derive
+a strong form of causal independence. The comparison of partition functions on tori of
+circumference $w$ and $2w$ was used in \cite{OpenAIOthree} for the $O(3)$ model and in
+\cite{JiangKlausen} for the planar Ising model in a field, in both cases to bound the number of states below the two-particle
+threshold. The same is done in two space dimensions in \cite{Goel211}, and in \cite{Goel223} for the odd states below three times the gap. We use the
+identity in a different way. For smooth cutoffs of the energy between twice and four times the gap its second-order part is an equality between
+the even states and the pairs of odd states, and what is left over is of the order of the area. This
+is sharp enough to decide completeness for the even states below $4m$.
+
+\paragraph{Charged pairs and detectors.}
+Dybalski and G\'erard \cite{DybalskiGerardA,DybalskiGerardB} construct particle detectors in
+local relativistic theories with a lower and an upper mass gap. They show that the ranges of
+these detectors span exactly the scattering states of the neutral particles. Completeness in the usual
+sense can still fail for two reasons, which they name: pairs of oppositely charged particles
+in the vacuum sector, and states with too many local degrees of freedom, as in certain
+generalized free fields. Their example for the first is a free field tensored with the even part of
+another one. Completeness is thus equivalent to the statement that the detectors miss no state. They leave open
+whether this criterion can be verified in concrete interacting models. Kruse \cite{Kruse}
+proves convergence of a single detector on the absolutely continuous spectrum below the
+three-particle threshold. The second proof does not use detectors. The count
+excludes both obstructions directly. It is finite, which rules out the second. For the first,
+the trace identity allows pairs only together with the corresponding single states on the torus,
+and by Appendix~\ref{one:sec:local} each of these single states is a particle that the local field
+creates from the vacuum. Theorem~\ref{one:thm:main} also excludes singular continuous mass
+spectrum in its range. A possible even mass shell above $2m$ is orthogonal to the scattering
+states of the lighter particles. We count it as a particle.
+
+\subsection{The two constructions agree, and the lightest particles scatter}\label{same7:sec}
+For the pairs in Theorem~\ref{one:thm:main} there are two constructions of scattering states: the maps $\Omega_\pm$ of Theorem~\ref{thm:main}, which are limits of products of localized states, and the maps $\Omega^{\rm HR}_\pm$ of Haag and Ruelle, which are limits of products of fields at real times.
+
+\begin{theorem}\label{same7:thm}
+Let $\Phi\in\Sym^2\cH_1$ be a state of two free particles whose total mass is below $4m$. Then $\Omega_+\Phi=\Omega^{\rm HR}_+\Phi$ and $\Omega_-\Phi=\Omega^{\rm HR}_-\Phi$.
+\end{theorem}
+
+Let $\cH_\sigma\subset\cH_1$ be the closed span of the projections of the vectors $\phi(f)\Omega$, with tests $f$ at positive times, to the eigenspace of $M$ for the eigenvalue $m$. It describes the lightest particle that the spin field creates.
+
+\begin{corollary}[The lightest particles scatter]\label{same7:scatter}
+The scattering matrix $S=\Omega_+^*\Omega_-$ of Theorem~\ref{thm:main} is not the identity on $\Sym^2\cH_\sigma$. For every $\varepsilon>0$ and any two nonempty open arcs of directions there are $f,g\in\Sym^2\cH_\sigma$ with
+\[
+ \langle g,Sf\rangle\ne\langle g,f\rangle ,
+\]
+with energies in $(2m,2m+\varepsilon)$ and total momenta of length less than $\varepsilon$, such that in the frame of the centre of mass the relative momentum has its direction in the first arc for $f$ and in the second arc for $g$. (The particles are identical, so a direction and its opposite are the same.)
+\end{corollary}
+\begin{proof}
+The claim for a smaller $\varepsilon$ implies the claim for a larger one, so let $\varepsilon\le2m$. By \cite[Theorem~1.1]{Goel223} there are such $f$ and $g$ with $\langle\Omega^{\rm HR}_+g,\Omega^{\rm HR}_-f\rangle\ne\langle g,f\rangle$. (The space $\cH_\sigma$ is called $\mathcal K$ there. The maps there are those of \cite{Goel211}, and they agree with $\Omega^{\rm HR}_\pm$ on $\Sym^2\cH_\sigma$, because the limits depend only on the one-particle vectors, see Section~\ref{one:sec:HR}.) The masses of $f$ and $g$ are at most their energies, so they are below $4m$. By Theorem~\ref{same7:thm} the left side is $\langle\Omega_+g,\Omega_-f\rangle=\langle g,Sf\rangle$.
+\end{proof}
+If the arcs are disjoint, also after a change of the sign, then $\langle g,f\rangle=0$, and the particles are deflected.
+
+\begin{proof}[Proof of Theorem~\ref{same7:thm}]
+Let $2m<b<4m$. We use the notation of Sections~\ref{one:sec:pairmap} and~\ref{one:sec:HR} for this $b$: the shells below $M_*$, where $b-m<M_*<3m$, their space $\cH_1^*$, their energies $\omega_j$, the functionals $O_a$ and $O'_b$, the dressings $D$ and $D'$, the pair map $J$, a cutoff $G$ with support in $(0,b)$, $X=G(H)J$ and the energy $H_0$ of two free particles. (So $D$ is a dressing in this proof, and not a set or a distance.) By Proposition~\ref{one:prop:HR} the limits of $e^{itH}Xe^{-itH_0}$ for $t\to\pm\infty$ on $\Sym^2\cH_1^*$ exist and are equal to $G(H)\Omega^{\rm HR}_\pm$. We show that they are also equal to $G(H)\Omega_\pm$.
+
+\emph{Reduction to packets.} Both sides are bounded, and they vanish on the functions that are supported where one of the two energies is larger than $b-m$. For the first side this is shown in the proof of Proposition~\ref{one:prop:HR}. For the second one use $G(H)\Omega_\pm=\Omega_\pm G(H_0)$. So it suffices to consider a set of vectors that is dense in the functions supported where both energies are less than $b-m$. We take the symmetrizations $\Phi$ of $h_1\otimes h_2$, where $h_i$ is a smooth function of the momentum with compact support in $\{\zeta=1\}$, a set that contains all momenta with $\omega_{(i)}<b-m$, and with values in the space of one mass with the energy function $\omega_{(i)}$, and the velocities of $h_1$ and of $h_2$ lie in disjoint compact sets $V_1$ and $V_2$. (Pairs of momenta with equal velocities have measure zero.)
+
+First let $t\to+\infty$. The limit exists, so we may take integers $t$. Put $h_{i,t}=e^{-it\omega_{(i)}}h_i$, $g_{1,t}=Dh_{1,t}$, $g_{2,t}=D'h_{2,t}$ and
+\begin{equation}\label{same7:v}
+ v_t=\frac1{\sqrt2}\,G(H)\sum_{a,b}\iint(g_{1,t})_a(x)\,(g_{2,t})_b(y)\,O_a(x)O'_b(y)\Omega\;d^2x\,d^2y .
+\end{equation}
+Since $G(0)=0$, the mean of $O_a(x)O'_b(y)$, which is subtracted in \eqref{one:eq:pairmap}, does not matter. So $Xe^{-itH_0}\Phi$ is the mean of $v_t$ and of the vector that arises from $v_t$ if $h_1$ and $h_2$ are exchanged. In the notation of Proposition~\ref{vel:HR} $[h_1\otimes h_2]=\sqrt2\,\Phi=[h_2\otimes h_1]$. So it suffices to show for each order of the two packets that
+\begin{equation}\label{same7:claim}
+ e^{itH}v_t\ \to\ \frac1{\sqrt2}\,G(H)\,\Omega_+(h_1\otimes h_2)=G(H)\,\Omega_+\Phi .
+\end{equation}
+
+We work in the space $\mathcal K\supset\cH$ of Section~\ref{sec:limit} and in $\mathcal K^{(2)}\supset\cH\otimes\cH$. Let $F$ be one of the functionals $O_a(x)$, $O'_b(y)$, $O_a(x)O'_b(y)$. It is a polynomial in smears of the field at positive times. All moments of the same polynomial in the smears of $X_R$ are bounded, uniformly in $R$, $x$ and $y$. So this polynomial is a limit in $L^2$, uniformly in $R$, of bounded continuous functions of these smears, and $F\Omega\in\cH$ is represented in $\mathcal K$ by its conditional means given the spins of the row at the time $0$. All bounds below hold on the lattice for large $R$, with constants that do not depend on $R$, $x$ and $y$. So they hold in $\mathcal K$. We call a quantity negligible if it is at most $C_Nt^{-N}$ for every $N$.
+
+\emph{Step 1. The packets.} Choose bounded open sets $Z_1\supset V_1$ and $Z_2\supset V_2$ in the plane with a positive distance. If $x\notin tZ_i$, the gradient $x-t\nabla\omega_{(i)}(p)$ of the phase in the integral for $g_{i,t}(x)$ has a length of at least $c(t+|x|)$ on the support of $h_i$. So integrations by parts give
+\begin{equation}\label{same7:packet}
+ |g_{i,t}(x)|\le C\ \text{ everywhere,}\qquad |g_{i,t}(x)|\le C_N(t+|x|)^{-N}\ \text{ for }x\notin tZ_i .
+\end{equation}
+Let $u_1=\int\sum_a(g_{1,t})_a(x)\,O_a(x)\Omega\,d^2x$ and $u_2=\int\sum_b(g_{2,t})_b(y)\,O'_b(y)\Omega\,d^2y$. The functionals are odd. So by Lemma~\ref{one:lem:pins} the scalar products of $O_a(x)\Omega$ and $O_{a'}(x')\Omega$ decay exponentially in $|x-x'|$, and by Young's inequality $\|u_1\|\le C\|g_{1,t}\|_2\le C'\|h_1\|$. In the same way $\|u_2\|\le C'\|h_2\|$. By the choice of the dressings, and since $\zeta=1$ on the supports,
+\begin{equation}\label{same7:heavy}
+ u_i=h_{i,t}+u_i',\qquad\text{where }u_i'\text{ is odd with masses of at least }M_* .
+\end{equation}
+
+\emph{Step 2. The pair is a product.} Let $x\in tZ_1$, $y\in tZ_2$, $F_1=O_a(x)$ and $F_2=O'_b(y)$. For large $R$ these variables depend on spins at positive times only, in a bounded number of patches at a bounded distance from the points $x$ and $y$ of the row at the time $0$. Let $A_1$ and $A_2$ be the unions of the tiles at a distance of at most $\sqrt t$ from $x$ and from $y$. We use Lemma~\ref{lem:pins} twice. In the first case we hold the whole row fixed, and $U$ and $V$ are the sets of the spins in $F_1$ and in $F_2$. Their distance is at least $ct$ for large $t$. This gives
+\[
+ \big|\E[F_1F_2\mid\text{row}]-\E[F_1\mid\text{row}]\,\E[F_2\mid\text{row}]\big|\le Ce^{-ct}\,\E[|F_1|\mid\text{row}]\,\E[|F_2|\mid\text{row}] .
+\]
+In the second case we hold the row fixed on $A_i$ only, $U$ is the set of the spins in $F_i$, and $V$ is the rest of the row. Their distance is at least $\sqrt t-C$. This gives
+\[
+ \big|\E[F_i\mid\text{row}]-E_{A_i}F_i\big|\le Ce^{-c\sqrt t}\,E_{A_i}|F_i| ,
+\]
+where $E_{A_i}F_i$ is the conditional mean of $F_i$ given the row on $A_i$. The fourth moments of $F_1$ and $F_2$ are bounded, and conditional means do not increase them. So by the Cauchy--Schwarz inequality, in norm,
+\begin{equation}\label{same7:pair}
+ F_1F_2\Omega=E_{A_1}F_1\cdot E_{A_2}F_2+O(e^{-c\sqrt t}),\qquad F_i\Omega=E_{A_i}F_i+O(e^{-c\sqrt t}) .
+\end{equation}
+Let $\mathcal D_i$ be the union of the tiles at a distance of at most $\sqrt t$ from $tZ_i$. So $A_i\subset\mathcal D_i$. For large $t$ the sets $\mathcal D_1$ and $\mathcal D_2$ have a distance of at least $ct$, and each of them consists of at most $Ct^2$ tiles. Let $\mathcal J^0_t=\iota^{-1}(E_{\mathcal D_1}\otimes E_{\mathcal D_2})$ be their raw product map. It reads a function of the spins on $\mathcal D_1$ in one factor and of the spins on $\mathcal D_2$ in the other factor as the same function of the spins of one row. By Proposition~\ref{prop:products}(i) its norm is at most two for large $t$. The product in \eqref{same7:pair} is $\mathcal J^0_t(E_{A_1}F_1\otimes E_{A_2}F_2)$. So $F_1F_2\Omega=\mathcal J_t^0(F_1\Omega\otimes F_2\Omega)+O(e^{-c\sqrt t})$. Multiply this by the functions $g_{i,t}$ and integrate over $tZ_1\times tZ_2$, a set of volume $Ct^4$. By \eqref{same7:packet} the integrals of the same expressions over all other points are negligible. We write $\simeq$ for equality up to a negligible error in norm. Hence
+\begin{equation}\label{same7:J}
+ v_t\simeq\frac1{\sqrt2}\,G(H)\,\mathcal J^0_t(u_1\otimes u_2),\qquad u_1\otimes u_2\simeq(E_{\mathcal D_1}\otimes E_{\mathcal D_2})(u_1\otimes u_2) .
+\end{equation}
+
+\emph{Step 3. The energy.} Choose $\theta>0$ smaller than half the distance of $Z_1$ and $Z_2$, and let $\mathcal J_t'$ be the raw product map for the $\frac{\theta t}3$-neighborhoods of $\mathcal D_1$ and $\mathcal D_2$. Proposition~\ref{prop:products}(iii) for the distance $\theta t$ and the function $\mathcal J_t^0(u_1\otimes u_2)$ says that
+\[
+ G(H)\,\mathcal J^0_t(u_1\otimes u_2)\simeq\mathcal J_t'\,G(H_1+H_2)(u_1\otimes u_2) ,
+\]
+where $H_i$ is $H$ in the $i$th factor. (For large $t$ the distance of $\mathcal D_1$ and $\mathcal D_2$ is at least $\theta t$. The proposition has the vector $(E_{\mathcal D_1}\otimes E_{\mathcal D_2})(u_1\otimes u_2)$ on the right side. By \eqref{same7:J} we may leave out the projections, because the operators are bounded.) Both $u_i$ are odd, so $H_1\ge m$ and $H_2\ge m$ on them. On the range of $G(H_1+H_2)$ we have $H_1+H_2<b$, and so $H_1,H_2<b-m<M_*$. The energy of $u_i'$ is at least $M_*$. So by \eqref{same7:heavy} only $h_{1,t}\otimes h_{2,t}$ contributes, and
+\[
+ G(H_1+H_2)(u_1\otimes u_2)=e^{-it(H_1+H_2)}\,w,\qquad w=G(H_1+H_2)(h_1\otimes h_2)\in\cH_{\rm p}\otimes\cH_{\rm p} .
+\]
+Let $\varphi_E$ be a cutoff of Section~\ref{vel:conv} with a bound $E\ge b$ that is large enough for Lemma~\ref{vel:approx} and the vector $w$, for example $E=3b$ with $y=b$ there. It is one on $[m,E]$. Since $G(0)=0$ and $H\ge m$ on the vectors that are orthogonal to the vacuum, $\varphi_E(H)G(H)=G(H)$. We apply $\varphi_E(H)$ to the last equations and obtain
+\begin{equation}\label{same7:energy}
+ v_t\simeq\frac1{\sqrt2}\,\varphi_E(H)\,\mathcal J_t'\,e^{-it(H_1+H_2)}\,w .
+\end{equation}
+
+\emph{Step 4. The limit.} The energy of $w$ is less than $b$, and the velocities of its factors lie in $V_1$ and $V_2$. So $w$ is adapted to $(Z_1,Z_2)$ in the sense of Lemma~\ref{vel:approx}, and also to the pair of the open $\theta$-neighborhoods $Z_i'$ of the $Z_i$, which have a positive distance. (The lemma is for all adapted vectors of $\cH_{\rm p}\otimes\cH_{\rm p}$, not only for products.) Let $q_t=\operatorname{Op}_t(\bar f)e^{-it(H_1+H_2)}w$ with a symbol $f$ as in part (iii) of the lemma, for two sets with closures in $Z_1$ and $Z_2$. By the proof of the lemma $\|q_t-e^{-it(H_1+H_2)}w\|\to0$, and the $q_t$ are states of a bounded size on the product of two regions in $tZ_1$ and $tZ_2$. For large $t$ both the sets of $\mathcal J_t'$ and the sets $tZ_i'$ contain these regions, and the sets of $\mathcal J'_t$ are contained in the $tZ_i'$. So the projections in the two raw product maps change $q_t$ by exponentially small errors only, and both maps read $q_t$ as the same function of the spins. Let $\mathcal J_{Z'}$ be the product map of Lemma~\ref{vel:approx} for $(Z'_1,Z'_2)$, with the cutoff $\varphi_E$. All these maps have norm at most two. So by \eqref{same7:energy} $v_t=2^{-1/2}\mathcal J_{Z'}q_t+o(1)$, and Lemma~\ref{vel:approx}(ii) gives
+\[
+ e^{itH}v_t\ \to\ \frac1{\sqrt2}\,\Omega_+w=\frac1{\sqrt2}\,\Omega_+G(H_1+H_2)(h_1\otimes h_2)=\frac1{\sqrt2}\,G(H)\,\Omega_+(h_1\otimes h_2) .
+\]
+This is \eqref{same7:claim}. By the time reflection in Section~\ref{sec:vel} Lemma~\ref{vel:approx} also holds for $t\to-\infty$, with $\Omega_-$ and the regions $tZ_i$. (The velocities of $\Theta w$ lie in $-V_i\subset-Z_i$, and $|t|(-Z_i)=tZ_i$ for $t<0$.) The other steps do not change, with $|t|$ in the bounds. So $G(H)\Omega^{\rm HR}_\pm=G(H)\Omega_\pm$ on $\Sym^2\cH_1^*$.
+
+\emph{All pairs with a mass below $4m$.} Let $2m<b'<b$, and let $G=1$ on $[2m,b']$. Let $\Phi\in\Sym^2\cH_1$ have energies of at most $b'$. Then each particle has an energy of at most $b'-m<M_*$. So $\Phi\in\Sym^2\cH_1^*$, and since the maps intertwine $H_0$ and $H$, we get $\Omega_\pm\Phi=\Omega^{\rm HR}_\pm\Phi$. Here $b'<4m$ is arbitrary. The set of all $\Phi\in\Sym^2\cH_1$ with this property is a closed subspace. It is invariant under the connected Poincar\'e group, because all four maps intertwine the representations. So it is invariant under the translations and under the spectral projections of the energy and the momentum too. It contains the vectors with energies below $4m$. Every point $(E,P)$ with $0<(E^2-|P|^2)^{1/2}<4m$ is mapped to a point with $E<4m$ by a boost, and countably many images of the open set $\{E<4m\}$ under boosts cover all these points. So the subspace contains every $\Phi$ whose mass is below $4m$.
+\end{proof}
+
 \appendix
 \section{Finite readings of the field}\label{app:readings}
-We prove Lemma~\ref{lem:readings}. For a geometry with one box and one field this is \cite[Lemma~2.5]{PartOne}. At the critical point unions of boxes and independent copies are included in \cite[Lemma~15.7]{Huang}. We repeat the structure of the proof in \cite{PartOne} and say where the geometry enters.
+We prove Lemma~\ref{lem:readings}. For a geometry with one box and one field a weaker form is Lemma~\ref{one:lem:readings}. At the critical point unions of boxes and independent copies are included in \cite[Lemma~15.7]{Huang}. We repeat the structure of the proof of Lemma~\ref{one:lem:readings} and say where the geometry enters.
 
 Fix one member of the family, that is, a field or $n$ independent copies with their geometries. Let $f$ and $g$ be as in the lemma. The precision is $\mathsf t$, the data are $Y$, and $\gamma_{\mathsf t}$ is the law of the noise $\mathsf t^{-1/2}\xi$ alone. For a bounded function $h$ of the spins the measure $\E[h\,;Y\in\cdot\,]$ has a density with respect to $\gamma_{\mathsf t}$. We call it the density of $Y$ weighted by $h$. Let $I$ be a finite lattice layer that separates $\mathcal C'$ from $\mathcal N$, and $J\subset\mathcal C$ one that separates
 $\mathcal C'$ from the exterior of $\mathfrak B\cup\mathcal C$, both at positive distances from all these sets. We use three facts. The constant $C\ge1$ depends on the geometry and on the number of copies only.
@@ -1740,8 +1939,8 @@ to one strongly, and the convergence is uniform on compact sets. So there is $n$
 $q\in\mathcal Q$. Since $\Pi=\Pi\,\Pi^{(n)}$, we get $C(1+C)\sup_{\mathcal Q}\|q-\Pi q\|_2\le\epsilon/2$. (The noise and its precision are fixed first and the reading afterwards, and the reading is a function of the data $Y$ for which (b) holds.) \qed
 
 \paragraph{Results that we cite.}
-A spin is \emph{observed with precision} $\tau$ if the datum is $\sqrt\tau\,\sigma_i$ plus an independent standard Gaussian variable. For a finite set $B$ of sites and an increasing function $f$ of the spins outside of $B$ let $D_Y(f,B)$ be the difference of the conditional means of $f$ for all plus and for all minus on $B$, given the data $Y$ and possibly the values of some spins outside of $B$. Let $Q_l$ be a cube of radius $l$, $U_l$ the sum of the critical pair function over $Q_l(0)$, and $1<p_-\le p_+<\frac32$ the exponents
-of \cite[Section~2.3]{PartOne}, with $U_\ell/U_R\ge c(\ell/R)^{3-p_-}$ for $\ell\le R$. The susceptibility $\chi$ is of the order $U_R$ \cite[Section~2.1]{Goel211}.
+In the rest of this appendix the cubes $Q_l$ and $Q_D$ and the numbers $l$, $\ell$ and $D$ are in lattice steps, and the geometry is in units of $R$. A spin is \emph{observed with precision} $\tau$ if the datum is $\sqrt\tau\,\sigma_i$ plus an independent standard Gaussian variable. For a finite set $B$ of sites and an increasing function $f$ of the spins outside of $B$ let $D_Y(f,B)$ be the difference of the conditional means of $f$ for all plus and for all minus on $B$, given the data $Y$ and possibly the values of some spins outside of $B$. Let $Q_l$ be a cube of radius $l$, $U_l$ the sum of the critical pair function over $Q_l(0)$, and $1<p_-<p_+<\frac32$ the exponents
+in \eqref{one:eq:scales}, with $U_\ell/U_R\ge c(\ell/R)^{3-p_-}$ for $\ell\le R$. The susceptibility $\chi$ is of the order $U_R$ \cite[Section~2.1]{Goel211}.
 \begin{enumerate}
 \item[(i)] \cite[(15.2)]{Huang} Further data, and the values of further spins outside of $B$, can only lower the mean of $D_Y(f,B)$.
 \item[(ii)] \cite[Lemma~2.4]{Therm} For every $N$ there are $\delta_N>0$ and $C_N$ such that the following holds for the nearest-neighbor model with $\beta<\beta_c$ close to $\beta_c$. Let $1\le b\le D$ and $l\ge1$ be integers, let $Q_b\subset Q_D$ have the same centre, and suppose that for $1\le|i|\le2D$ the pair function at $i$ differs from the critical one by at most $\delta_N|i|^{-3}U_{|i|}$. Let $f$ be a bounded increasing function of finitely many spins outside of $Q_D$, and let all sites of $Q_D\setminus Q_b$ be observed with precision at least $1/U_l$. Then
@@ -1774,20 +1973,1289 @@ The geometry enters through the number of patches and through $c_1$ only.
 \emph{Integrable functions.} In the covariance given $Y$ we may replace $f$ by $\E[f\mid\sigma_I]$ and $g$ by $\E[g\mid\sigma_J]$. By the proof of (a) the logarithms of the cross ratios between each end and its layer are bounded uniformly in $R$. So (iii) gives functions $Z_I$ and $Z_J$ that are bounded uniformly in $R$ and do not depend on $f$ and $g$. For complex $f$ and $g$ take the real and imaginary parts. Apply the first part to $Z_I$ and $Z_J$. Independent copies of the field form a ferromagnetic Ising model on a disjoint union of lattices, and (i) and (iii) apply to it directly. When a patch of one copy is revealed, condition on the data and the earlier pins of the other copies and take the mean of $f$ over their spins. Since the copies are independent, this gives a bounded increasing function of the spins of this one copy, with the same bound, and (ii) applies to it. Then take the mean over the other copies.
 
 \paragraph{Proof of (c).}
-The two hypotheses of (iv) are shown in the last part of the proof of \cite[Lemma~2.5]{PartOne}, for an arbitrary compact set $\mathcal C'$: by Griffiths' inequality the moments are at most $C^j$ times the critical ones, for which the bound is \cite[(15.9)]{Huang}, and the compactness follows with the transfer operators in the three directions. \qed
+The two hypotheses of (iv) are shown in the last part of the proof of Lemma~\ref{one:lem:readings}, for an arbitrary compact set $\mathcal C'$: by Griffiths' inequality the moments are at most $C^j$ times the critical ones, for which the bound is \cite[(15.9)]{Huang}, and the compactness follows with the transfer operators in the three directions. \qed
+
+\section{No hidden particles on the torus}\label{one:sec:local}
+
+Appendices~\ref{one:sec:local} to~\ref{one:sec:scatter} contain the proof of Theorem~\ref{one:thm:main} and Corollary~\ref{one:cor:main}. They use nothing from Sections~\ref{sec:clusters} to~\ref{sec:fix} and nothing from Appendix~\ref{app:readings}. On the other hand Sections~\ref{sec:local} and~\ref{sec:limit} and Appendix~\ref{app:readings} use a few lemmas that are proved here. Section~\ref{same7:sec} uses the constructions of Appendices~\ref{one:sec:count} and~\ref{one:sec:scatter} and Lemma~\ref{one:lem:pins}.
+
+\paragraph{Letters.} Some letters have another meaning than in the main text. The normalization of the field is $S=S_R$, and $S$ is never the scattering matrix. The side of the torus is $w$. The map $J$ in \eqref{one:eq:pairmap} creates pairs of particles, and $D$ is a part of it. It is not a product map as in Section~\ref{sec:products}, and $X=G(H)J$ is not a field. In Appendix~\ref{one:sec:local} $W$ is a reading and $D$ is also the radius of a cube. In Appendix~\ref{one:sec:scatter} $W_\pm$ are wave operators, and $\mathcal K$ is the multiplicity space of the mass operator, called $\mathfrak h$ in Section~\ref{sec:fibers2}, and not the space of Section~\ref{sec:limit}. The maps of Haag and Ruelle are written $\Omega^{\rm HR}_\pm$.
+
+The trace identity counts all states of the lattice torus. We show that, up to errors $O(e^{-w^\alpha})$ with some $\alpha>0$, its odd
+states below any fixed energy less than $3m$ are the particles of the infinite-volume theory and nothing
+else. A torus state that no local observable can create from the vacuum, for
+example a single hidden charge, would show up here.
+
+\paragraph{Notation.}
+The field is zero and $\beta\uparrow\beta_c$. Lengths and times are in units of
+$R$ lattice steps, times are multiples of $1/R$. As in \cite[Sec.~4]{Goel211},
+$\pi$ is the law of a spatial row, either of the periodic row of integer width $w$
+or of the infinite row in the bulk, and $H_{R,w}$ or $H_R$ is the generator of the
+reversible row chain on $L^2(\pi)$. We write $H$ for either one when the statement
+covers both. The spin flip $\mathsf F$ commutes with $H$, and an odd function satisfies
+$\mathsf Ff=-f$. For a set $A$ of sites of the row let $E_A$ be the conditional
+expectation in $L^2(\pi)$ given the spins on $A$. It commutes with $\mathsf F$. Put
+$E_A^-=E_A(1-\mathsf F)/2$. A \emph{patch} is a set of sites in a cube of radius $1$.
+Distances in space and time are in the maximum norm. Momenta carry the Euclidean norm. Constants do not depend on $R$ or $w$.
+Fix $0<\gamma<m$. For $R,w$ large the positive energies on the torus are at least
+$\gamma$, and those of even states are at least $2\gamma$
+(\cite[Lemma 4.4]{Goel211} and \cite[Sec.~2.1]{Goel223}).
+
+\subsection{Mixing with pinned spins}
+
+\begin{lemma}\label{one:lem:pins}
+Let $0<\nu<m$. There are $C,R_0,d_0$ such that for $R\ge R_0$ and $d\ge d_0$ the
+following holds for the space-time spins in the bulk, and on the infinite cylinder
+over the periodic row if $d\le w/3$. Let $U,V,N$ be pairwise disjoint finite sets, where $U$ is covered by $p$ patches and
+$V$ has distance at least $d$ from $U$. For all assignments $u,v,n$ on $U,V,N$,
+\[
+ \left|\log\frac{\Pp(u,v\mid n)}{\Pp(u\mid n)\,\Pp(v\mid n)}\right|\le C\,p\,e^{-\nu d}.
+\]
+If $V$ or $N$ is infinite, the same bound holds for almost every $n$ and the density of the conditional law of the spins on
+$U\cup V$ with respect to the product of its marginals.
+\end{lemma}
+\begin{proof}
+It suffices to bound the logarithms of all cross ratios of $U$ and $V$ given $n$, by
+clearing denominators and summing over the second pair of assignments. Change the
+assignment on $U$ patch by patch with the other patches pinned. The logarithms add, so
+we may take $p=1$. Let $B$ be the inner boundary of the lattice cube of radius
+$\lfloor dR\rfloor-1$ about a site $x$ of the patch $U$. The cube embeds in the
+cylinder and does not meet $V$. Given the spins on $B$, those in $U$ are independent of
+everything outside the cube, and their law with the pins inside the cube is the one in
+the bulk. By \cite[Lemma 14.5]{Huang} the logarithm of every cross ratio of $U$
+and $B$, for any further pins, is at most its value $\Gamma$ for constant assignments
+without pins at zero field. By \cite[Theorem 3.1]{Goel211},
+$\Gamma\le Ce^{-\nu d}$. Hence for two assignments $u,u'$ the quotient
+$\Pp(u\mid B=b,n)/\Pp(u'\mid B=b,n)$ varies with $b$ by a factor of at most
+$e^{\Gamma}$. The law of $U$ given $v,n$ is a mixture over $b$ of these laws. So the
+corresponding quotients given $v$ and given $v'$ differ by a factor of at most
+$e^{2\Gamma}$. Infinite $V$ and $N$ follow by martingale convergence.
+\end{proof}
+
+For the rest of this subsection $a,b,c$ are disjoint sets in one row, $a$ is covered by
+$p$ patches, $a$ and $c$ have distance at least $d\ge d_0$, $R\ge R_0$, on the torus $d\le w/3$ and $w$ is large, and
+$\epsilon=C_1p\,e^{-\nu d}\le\frac12$ with a large constant $C_1$. There is no condition
+on $b$, which may touch both. We write $ab$ for $a\cup b$.
+
+\begin{lemma}\label{one:lem:condexp}
+$\|E_{ab}E_{bc}-E_b\|\le\epsilon$ on $L^2(\pi)$.
+\end{lemma}
+\begin{proof}
+For $f$ depending on $ab$ and $g$ on $bc$,
+$\langle f,(E_{ab}E_{bc}-E_b)g\rangle=\E\Cov(\bar f,g\mid \sigma_b)$. By
+Lemma~\ref{one:lem:pins} the absolute value of this is at most $\epsilon\,\E\big[\E[|f|\mid\sigma_b]\,\E[|g|\mid\sigma_b]\big]\le\epsilon\|f\|_2\|g\|_2$, where $\sigma_b$ stands for the spins on $b$.
+\end{proof}
+
+\begin{lemma}[Two separated excitations]\label{one:lem:twoex}
+On the torus let $l=\lceil K_0\log w\rceil$ with $K_0$ large, let $T\ge l$ and
+$\eta=e^{-\gamma(T-l)}$. Let $h$ be an odd function of the spins on $a\cup b\cup c$ with
+$E_{ab}h=0$. Then
+\[
+ \langle h,e^{-TH}h\rangle\le C(\eta^3+\epsilon)\|h\|^2+\eta\,\|E_{bc}h\|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $g_T(i,j)$ be the joint density of the rows at times $0$ and $T$ relative to
+$\pi\otimes\pi$. By Lemma~\ref{one:lem:pins} for two whole rows, $|g_l-1|\le1$ if $K_0$ is
+large. The spectral expansion and Cauchy--Schwarz give
+\[
+ |g_T(i,j)-1|\le\Big(\sum_{E>0}e^{-TE}|\psi_E(i)|^2\Big)^{1/2}
+                \Big(\sum_{E>0}e^{-TE}|\psi_E(j)|^2\Big)^{1/2}\le\eta .
+\]
+Flip $i$ alone. The part of $g_T$ that is even under this flip contains only the even
+eigenfunctions, so without the constant it is at most $\eta^2$.
+
+For a set $A$ in the row let $g_A(i,j)$ be the joint density of the two rows restricted
+to $A$. It is the average of $g_T$ over the other spins of both rows under
+$\pi\otimes\pi$ given those on $A$. So $u_A=g_A-1$ satisfies $|u_A|\le\eta$, and its
+even part under the flip of $i$ is at most $\eta^2$. We claim
+\begin{equation}\label{one:eq:gluing}
+ g_{abc}=(1+\delta)\frac{g_{ab}\,g_{bc}}{g_b},\qquad |\delta|\le C\epsilon .
+\end{equation}
+Indeed let $J$ be the joint law of the two rows. Lemma~\ref{one:lem:pins}, applied to the two
+copies of $a$ and the two copies of $c$ with both copies of $b$ pinned, shows that
+$J_{abc}J_b/(J_{ab}J_{bc})$ lies between $e^{-\epsilon}$ and $e^{\epsilon}$. The same
+holds for $\pi$ in each row. Take the quotient. Next, for numbers $x,y,z$ with $z\ne-1$,
+\[
+ \frac{(1+x)(1+y)}{1+z}=1+x+y-z+\frac{(x-z)(y-z)}{1+z} .
+\]
+Use this with $x=u_{ab}$, $y=u_{bc}$, $z=u_b$. We may assume $\eta\le\frac12$, since
+otherwise the claim is trivial. Then
+\[
+ g_{abc}=1+u_{ab}+u_{bc}-u_b+r,\qquad |r|\le C(\eta^2+\epsilon),
+\]
+and the part of $r$ odd under the flip of $i$ is at most $C(\eta^3+\epsilon)$. In fact
+$1/(1+z)=1+O(\eta)$, and the odd part of $(x-z)(y-z)$ is a sum of products of an even and an odd factor, of orders $\eta^2$ and $\eta$.
+
+Now integrate $\overline{h(i)}h(j)$ against $g_{abc}$. The terms $1$, $u_{ab}$ and $u_b$
+depend on $i$ through its spins on $ab$ only, so they give zero. The term $u_{bc}$ sees
+only $E_{bc}h$ in both variables and gives at most $\eta\|E_{bc}h\|^2$. In the last term
+only the odd part of $r$ counts, and $\|h\|_{L^1}\le\|h\|$.
+\end{proof}
+
+\subsection{Low energy means one excitation}
+
+\begin{proposition}\label{one:prop:tiles}
+Let $0<y<3m$ and $N>0$. There is $K$ such that for all large $w$, all large $R$ and
+$d=\lceil K\log w\rceil$ the following holds on the torus. For every partition
+$A_1,\dots,A_n$ of the row with $n\le w^2$, and every odd $f$ in the spectral subspace of
+energies at most $y$,
+\[
+ \|f\|^2\le(1+w^{-N})\sum_{j=1}^n\|E_{A_j^+}f\|^2 ,
+\]
+where $A_j^+$ is the closed $d$-neighbourhood of $A_j$ in the row.
+\end{proposition}
+\begin{proof}
+Take $\gamma$ and $\nu$ in $(y/3,m)$. Reveal the sets one after the other. For fixed $j$ put
+$a=A_j$, let $b$ and $c$ be the parts of $A_1\cup\dots\cup A_{j-1}$ inside and outside
+$A_j^+$, and let $g=E_{abc}f-E_{bc}f$. Since $\E_\pi f=0$, the sum over $j$ of the
+$\|g\|^2$ is $\|f\|^2$. Put $h=g-E_{ab}g$. It is odd and $E_{ab}h=0$.
+From $E_{bc}g=0$ we get $E_bg=0$. So
+$E_{bc}h=-(E_{bc}E_{ab}-E_b)g$ and $\|E_{bc}h\|\le\epsilon\|f\|$ by
+Lemma~\ref{one:lem:condexp}. As $h$ is a function of the spins on $abc$,
+\[
+ \|h\|^2=\langle h,g\rangle=\langle h,f\rangle-\langle E_{bc}h,f\rangle
+ \le e^{yT/2}\langle h,e^{-TH}h\rangle^{1/2}\|f\|+\epsilon\|f\|^2 .
+\]
+By Lemma~\ref{one:lem:twoex} and $\|h\|\le\|f\|$ the right side is at most
+$Ce^{yT/2}(\eta^{3/2}+\epsilon^{1/2})\|f\|^2$. Here
+$e^{yT/2}\eta^{3/2}=e^{3\gamma l/2}e^{-(3\gamma-y)T/2}$. Choose $T=\lceil K_1\log w\rceil$ with $K_1$ so
+large that this is below $w^{-4N-12}$. Since $p\le Cw^2$, we can then choose $K$ so large
+that $e^{yT/2}\epsilon^{1/2}$ is below $w^{-4N-12}$ as well. Thus
+$\|h\|\le Cw^{-2N-6}\|f\|$. Finally $E_{ab}g=E_{ab}f-E_{ab}E_{bc}f$ differs from
+$E_{ab}f-E_bf$ by at most $\epsilon\|f\|$, and
+$\|E_{ab}f-E_bf\|\le\|E_{ab}f\|\le\|E_{A_j^+}f\|$. So
+$\|g\|\le\|E_{A_j^+}f\|+Cw^{-2N-6}\|f\|$. Square, use $(s+t)^2\le(1+\frac12w^{-N})s^2+(1+2w^N)t^2$, sum over at most $w^2$ values of $j$ and
+absorb the last term on the left side.
+\end{proof}
+
+The proof uses only that two separated excitations in an odd state cost at least three
+gaps, because one of them must be even. Without parity the same proof has $\eta^2$ in place of
+$\eta^3$ and works for all $f$ with $\E_\pi f=0$ and $y<2m$. This is enough for Corollary~\ref{one:cor:main}
+below $3m$. For separated sets there is a converse without any
+energy condition. Let $A_1,A_2,\dots$ be finitely many sets in the bulk row for $R\ge R_0$, each covered by $p$
+patches, with distances $d_{ij}\ge d_0$. If
+$\epsilon'=\sup_i\sum_{j\ne i}C_1pe^{-\nu d_{ij}}\le1$, then for all $f$ with $\E_\pi f=0$
+\begin{equation}\label{one:eq:packing}
+ \sum_j\|E_{A_j}f\|^2\le(1+\epsilon')\|f\|^2 .
+\end{equation}
+Indeed the functions $g_j=E_{A_j}f$ have mean zero, so by Lemma~\ref{one:lem:pins}
+$|\langle g_i,g_j\rangle|\le C_1pe^{-\nu d_{ij}}\|g_i\|\|g_j\|$. Hence
+$\|\sum g_j\|^2\le(1+\epsilon')\sum\|g_j\|^2$, while
+$\sum\|g_j\|^2=\langle\sum g_j,f\rangle\le\|\sum g_j\|\|f\|$.
+
+\subsection{Finite readings in the massive regime}
+Sharp lattice rows have no obvious meaning in the scaling limit. We need that a row
+influences distant spins only through finitely many smeared field variables. At
+criticality this is \cite[Lemma 15.7 and Corollary 15.8]{Huang}. Inside the stability length there is a version in \cite[Lemma~2.6]{Therm}, with a tolerance that depends on $\epsilon$. Our window has the size of the correlation length, so we can use a fixed tolerance only. We give the changes
+for the massive regime.
+
+\paragraph{Scales.}
+We collect the notation of \cite{Goel211,Therm} that the proof uses. Write $G$ and $G_c$ for the pair
+correlations $\E[\sigma_0\sigma_i]$ at $\beta$ and at $\beta_c$. For an integer $r\ge1$ let $Q_r(z)$ be the cube of radius $r$ about the
+site $z$ in lattice units, and put
+\[
+ A_r=r^{-3}\sum_{i\in Q_r(0)}G_c(i),\qquad U_r=r^3A_r,\qquad
+ s_r^2=\sum_{i,j\in\Z^3}e^{-(|i|_2^2+|j|_2^2)/r^2}\,G_c(i-j).
+\]
+By \cite[(1.3), (1.4)]{Therm} there are exponents $1<p_-<p_+<3/2$ with
+\begin{equation}\label{one:eq:scales}
+ c\Big(\frac vu\Big)^{p_-}\le\frac{A_u}{A_v}\le C\Big(\frac vu\Big)^{p_+}\quad(1\le u\le v),
+ \qquad c\,A_{1\vee|i|}\le G_c(i)\le C\,A_{1\vee|i|} .
+\end{equation}
+As in Section~\ref{sec:local} $\chi=\sum_iG(i)$ and $S=(R^3\chi)^{1/2}$ normalize the field at $\beta$. The number $s_R$ does the same
+at $\beta_c$. By \cite[Section~2.1]{Goel211}, $\chi\asymp U_R$ and $S\asymp s_R$, that is, the quotients stay between positive constants.
+
+The \emph{cell} of a site $i$ is the cube of side $1/R$ about $i/R$. The \emph{step field} of $X_R$ is the function on
+$\R^3$ that equals $R^3S^{-1}\sigma_i$ on the cell of $i$. Its integral over a union of cells is
+$S^{-1}$ times the sum of the spins in them. Let $F_{R,j}(x_1,\dots,x_j)$ be the expectation of the product of its values at
+$x_1,\dots,x_j$, and let $F^{\rm crit}_{R,j}$ be the same moment at $\beta_c$ with $s_R$ in place of $S$.
+
+\begin{lemma}\label{one:lem:readings}
+Let $\mathcal N\subset\R^3$ be compact, contained in the interior of a box $\mathfrak B$, and let
+$\mathcal C$ be a compact neighbourhood of $\partial\mathfrak B$ disjoint from $\mathcal N$. For each
+$\epsilon>0$ there is a random variable $W$ with finitely many values, such that for all large $R$ the bound below holds. The variable $W$ is a function of
+finitely many real variables. Each of these is the integral of the step field of $X_R$ over one of finitely many disjoint boxes in $\mathcal C$ plus a
+nondegenerate Gaussian variable. The Gaussian variables are independent of each other and of the spins. The bound is
+\begin{equation}\label{one:eq:readings}
+ \big|\E\big[(f-\E[f\mid W])\,g\big]\big|\le\epsilon\,\E|f|\,\E|g|
+\end{equation}
+for all integrable $f$ that depend on the spins in $\mathcal N$ and all integrable $g$ that depend on the spins
+outside $\mathfrak B\cup\mathcal C$. The partition by $W$ can be taken invariant under the spin flip.
+\end{lemma}
+\begin{proof}
+\emph{Stability and cubes.} Lemma~2.4 of \cite{Therm} for the exponent $4$ has a tolerance
+$\delta_4>0$. It concerns a cube $Q_D(z)$ without fields and pins, and it needs the condition
+$0\le G_c(i)-G(i)\le\delta_4A_{|i|}$ for $1\le|i|\le R'$ with some $R'\ge2D$. This is the condition (1.5) there.
+By \cite[(2.3)]{Goel211} there is $c>0$ such that it holds with $R'=\lfloor cR\rfloor$ for all large $R$.
+Fix once and for all $c_1\le c/2$, so small that every cube of radius $D=\lfloor c_1R\rfloor$ about a site close to
+$\partial\mathfrak B$ lies in $\mathcal C'$, where $\mathcal C'\subset\mathcal C$ is a smaller compact neighbourhood of $\partial\mathfrak B$, a finite union of boxes, that has
+positive distance from the complement of $\mathcal C$. These cubes contain no site on which $f$ or $g$ depends, and their
+distance from all such sites is at least a constant times $R$.
+
+\emph{Screening for bounded increasing tests.} Observe the step field on $\mathcal C'$ in white noise of precision $t$ and
+call the data $Y$. A cell has volume $R^{-3}$. So the data on a whole cell observe its spin with precision
+$t(R^3S^{-1})^2R^{-3}=t/\chi$, which is of order $t/U_R$. Put
+$\ell=\lceil CRt^{-1/(3-p_-)}\rceil$. By \eqref{one:eq:scales},
+$U_\ell/U_R\ge c'(\ell/R)^{3-p_-}$, so for large $C$ the precision of a cell is at least $1/U_\ell$. Let $t$ and then $R$ be
+so large that $\ell\le D$. For smaller $t$ the bound \eqref{one:eq:screen} below is trivial.
+Let $\Sigma$ be a lattice surface along $\partial\mathfrak B$ that separates the two ends. Partition it into
+$k\le C(R/\ell)^2$ patches $\Sigma_i$, each in a cube $Q_\ell(z_i)$ with $z_i\in\Sigma$, and reveal the
+spins on them one after the other, given $Y$. At the end $f$ and $g$ are conditionally independent. So
+$\Cov(f,g\mid Y)$ is the sum over $i$ of the conditional means of the products of the two increments. Those of $g$ are at most
+$2\|g\|_\infty$. The mean absolute increment of $f$ at $\Sigma_i$ is at most the mean of the oscillation $D(f,\Sigma_i)$, the
+difference of the conditional means of $f$ for all plus and all minus on $\Sigma_i$, given $Y$ and the
+earlier patches. Some of these pins may lie in the cube $Q_D(z_i)$. We remove them first. Given $Y$ and the pins outside of $Q_D(z_i)$, the other spins
+form an Ising law in changed fields, and further pins, averaged with their law, can only lower the mean
+oscillation \cite[(15.2)]{Huang}, \cite[(3.1)]{Goel211}. So the mean oscillation without the pins in $Q_D(z_i)$ is at least as large. Then enlarge $\Sigma_i$ to $Q_\ell(z_i)$, which raises it again.
+Now $Q_D(z_i)$ has no pins, its sites are observed at precision at least $1/U_\ell$, and the
+pins outside of this cube and the other readings are admitted. So \cite[(2.3)]{Therm} applies and bounds the mean oscillation by
+$C(\ell/D)^4\|f\|_\infty$. Sum over the patches:
+\begin{equation}\label{one:eq:screen}
+ \E|\Cov(f,g\mid Y)|\le C\,t^{-2/(3-p_-)}\|f\|_\infty\|g\|_\infty ,
+\end{equation}
+where $C$ depends on the geometry and not on $R$ or $t$, and $R\ge R(t)$.
+
+\emph{Integrable tests.} Let $I$ be a finite lattice layer that separates $\mathcal C'$ from $\mathcal N$, and $J\subset\mathcal C$ one that separates $\mathcal C'$ from the
+exterior of $\mathfrak B\cup\mathcal C$, at positive distances from all of these sets. Given the spins on $I$ and $J$, the ends are independent of the spins in
+$\mathcal C'$. So in all conditional covariances given $Y$, or given a function of $Y$, we may replace $f$ and $g$ by
+$f_I=\E[f\mid\sigma_I]$ and $g_J=\E[g\mid\sigma_J]$. For the unbounded exterior condition first on the finite layer of its sites next to $\mathfrak B\cup\mathcal C$.
+The log cross ratios between an end and its layer are bounded uniformly in $R$ by
+\cite[Corollary~14.10]{Huang}, whose bounds increase with the couplings. Hence
+\begin{equation}\label{one:eq:predict}
+ |f_I|\le C\,\E|f|,\qquad |g_J|\le C\,\E|g| .
+\end{equation}
+Moreover there are increasing functions $Z_I,Z_J$, bounded uniformly in $R$ and independent of $f,g$, such that
+$|\Cov(f,g\mid Y)|\le C\,\E|f|\,\E|g|\,\Cov(Z_I,Z_J\mid Y)$. This is the order comparison \cite[(15.22)]{Huang}. It is stated there at
+criticality, but it holds for every ferromagnetic Ising law in which the log cross ratios between each end and its layer are bounded: the proof
+uses only these bounds and the positive association of the spins, also after conditioning on $Y$. With \eqref{one:eq:screen} for $Z_I,Z_J$ and $t$ large we get
+$\E|\Cov(f,g\mid Y)|\le\frac{\epsilon}{2}\E|f|\,\E|g|$.
+
+\emph{Finitely many values.} Normalize $\E|f|=\E|g|=1$. Let $p$ be the density of $Y$ with respect to the noise, and $p_f$ the density
+weighted by $f$. It is also the density weighted by $f_I$, and $|f_I|\le C$. Suppose that the densities weighted by functions of the
+spins with second moment at most $C^2$ lie in one compact subset of $L^2$ of the noise, for all large $R$. For a finite partition of the
+values of $Y$ by integrals over finitely many disjoint boxes in $\mathcal C'$ (so that the noise variables are independent and nondegenerate) let $\Pi$ be the conditional expectation with respect to the noise law, and let $W$ be the bin of $Y$. Put
+$\mathsf m=\E[f\mid Y]$ and $\mathsf m_0=\E[f\mid W]$. Then $\mathsf mp=p_f$ and $\mathsf m_0\Pi p=\Pi p_f$, and $|\mathsf m_0|\le C$ by \eqref{one:eq:predict}, so
+\[
+ \E|\mathsf m-\mathsf m_0|\le\|p_f-\Pi p_f\|_1+C\|p-\Pi p\|_1 .
+\]
+By compactness this is small for a fine partition, uniformly in $f$ and $R$. Since $\mathsf m_0$ is a function of $Y$,
+\[
+ \E[(f-\mathsf m_0)g]=\E\Cov(f,g\mid Y)+\E\big[(\mathsf m-\mathsf m_0)\,\E[g\mid Y]\big],
+\]
+and $|\E[g\mid Y]|\le C$ by \eqref{one:eq:predict}. This proves \eqref{one:eq:readings}. A symmetric choice of boxes and bins makes the
+partition flip invariant.
+
+\emph{Compactness.} By the proof of \cite[Lemma 15.4]{Huang} the compactness used here follows
+from two properties of the moment kernels $F_{R,j}$ on $(\mathcal C')^j$.
+The first is the bound \cite[(15.9)]{Huang}. By Griffiths' inequality
+$0\le F_{R,j}\le(s_R/S)^jF^{\rm crit}_{R,j}\le C^jF^{\rm crit}_{R,j}$, so it carries over. The
+second is relative compactness in $L^2((\mathcal C')^j)$ for each fixed $j$. The kernels are
+bounded in $L^q$ for some $q>2$ by the Gaussian pairings of the critical pair, since that pair is at most
+$C|x-y|^{-p_+}$ by \eqref{one:eq:scales} and $2p_+<3$. So we may remove a set of small measure and assume that in each coordinate
+direction the $j$ points have mutual distances at least $\kappa>0$. Move one point by a
+step of length $\tau<\kappa/8$ in a coordinate direction and write the moment with the
+transfer operator $\mathsf T=e^{-H_R/R}\ge0$ of the infinite row, which moves by one lattice step in that direction and has norm one. On each
+side the moved point either has a free distance of at least $\kappa$ to the next point or no
+further point, and then the vector there is the vacuum, which $\mathsf T$ fixes. So the
+difference of the two moments is a sum of at most two terms, one for each side with a free
+distance, and each contains a factor $\mathsf T^{\kappa R/4}(1-\mathsf T^{\tau R})$ of norm at
+most $C\tau/\kappa$. The normalization of the $j$ spins is the same in both moments. Split it
+between the two remaining vectors. After a part of the free distance is left with each of them,
+their squared norms are normalized moments at points with distances at least $c\kappa$, by
+reflection. These are bounded. Thus the kernels are uniformly Lipschitz up
+to the mesh on the remaining set, which gives compactness.
+\end{proof}
+
+\subsection{Local traces}
+By \cite[Proposition 2.1]{Goel223} the odd continuum space with energies below $3m$ is
+\[
+ \bigoplus_jL^2(\R^2,d^2q),\qquad
+ H=\omega_j(q)=(m_j^2+|q|^2)^{1/2},
+\]
+restricted to $\omega_j<3m$. Here $j$ runs over the odd shells of mass below $3m$. Each mass is repeated according to its
+\emph{multiplicity}, the dimension of its space at a fixed momentum. Only finitely many $j$ reach below a given $y<3m$. A \emph{cutoff} is an element of one of the classes $\mathcal G_A[a,b]$ of Appendix~\ref{one:sec:count}, that is, a Gevrey
+function of order two with compact support in $(0,\infty)$. For a
+cutoff $\psi\ge0$ with support in $(0,3m)$ put
+\[
+ \rho(\psi)=\sum_j\int_{\R^2}\psi(\omega_j(q))\frac{d^2q}{(2\pi)^2} .
+\]
+
+\begin{proposition}\label{one:prop:localtrace}
+Let $\Lambda$ be a square of integer side $r$ in the row of the bulk and $d'\ge d_0$ an
+integer with $Cr^2e^{-\nu d'}\le1$. Then
+\[
+ \limsup_{R\to\infty}\Tr\big(\psi(H_R)E^-_\Lambda\big)
+   \le(1+Cr^2e^{-\nu d'})(r+d')^2\rho(\psi) .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Passage to the limit.} Fix an integer $s\ge1$, so that there is a lattice row at time $s$ for every $R$, and let $\theta_R=e^{-sH_R}E^-_\Lambda$. Let
+$k_R(i,u)$ be the density of the row at time $0$ and the spins on $\Lambda$ at time $s$,
+relative to the product. It is bounded by a constant depending on $\Lambda,s$, by
+Lemma~\ref{one:lem:pins} or \cite[Corollary 14.10]{Huang}. Take $W$ from
+Lemma~\ref{one:lem:readings} for $\mathcal N=\Lambda$ at time $s$ and a collar at times in $(0,2s)$.
+In \eqref{one:eq:readings} all functions of first norm one are allowed on both sides, and they determine the supremum of a density. So $k_R$ differs by
+at most $\epsilon$ from
+\[
+ k'_R(i,u)=\sum_x\Pp(W=x\mid i)\,q_x(u),\qquad
+ q_x(u)=\frac{\Pp(u\mid W=x)}{\pi(u)}\le C .
+\]
+The partition is flip invariant, so the corresponding operator commutes with $\mathsf F$. Let $\theta'_R$ be its restriction to odd functions and
+$\mathsf P=(1-\mathsf F)/2$. It satisfies
+$\|\theta_R-\theta'_R\|_{\rm HS}\le\epsilon$, and both Hilbert--Schmidt norms are bounded.
+Hence $\theta_R\theta_R^*$ differs from
+\[
+ \theta'_R\theta'^*_R=\sum_{x,x'}\langle q_x,q_{x'}\rangle\,
+       |\mathsf P\,\Pp(W=x\mid\cdot)\rangle\langle\mathsf P\,\Pp(W=x'\mid\cdot)|
+\]
+by at most $C\epsilon$ in trace norm. After integration over the noise, $\one\{W=x\}$ is a
+bounded Lipschitz function of finitely many integrals of the step field of $X_R$ over boxes at positive times. The integral of the step field against a function
+$\eta\in L^2(\R^3)$ has second moment at most $\|\eta\|_2^2$, by Young's inequality and $S^2=R^3\sum_iG(i)$. If $\eta$ is smooth with compact support, the integral differs from
+$X_R(\eta)$ by $O(1/R)$ in $L^2$. So we may approximate the indicators of the boxes in $L^2(\R^3)$ by smooth functions with compact support at positive times, with an error in $L^2$ that is small uniformly in $R$. By
+\cite[Theorem~2.1]{Goel211}, and by the variance bound (2.2) there for the continuum, the inner products of these vectors with any $e^{-tH_R}$, and
+with vectors of local observables, converge to those of the continuum. (If $tR$ is not an integer, replace $t$ by $\lfloor tR\rfloor/R$. For $t>0$ this changes the operator by $O(1/(tR))$ in norm.) Choose a
+subsequence along which the finite matrices $\langle q_x,q_{x'}\rangle$ converge, for a
+sequence $\epsilon\downarrow0$. The trace norm of a finite combination of such rank-one operators
+is a continuous function of the coefficients and of the inner products, since
+$\|\sum_{\alpha\beta}a_{\alpha\beta}|v_\alpha\rangle\langle v_\beta|\|_1=\|\mathsf G^{1/2}a\,\mathsf G^{1/2}\|_1$ for the Gram matrix $\mathsf G$ of the $v_\alpha$. So the limits form a
+Cauchy sequence in trace norm, and there
+is a positive trace class operator $\Xi$ on the odd continuum space with
+\begin{equation}\label{one:eq:Xi}
+ \lim\Tr(\psi(H_R)E_\Lambda^-)=\lim\Tr(\psi(H_R)e^{2sH_R}\theta_R\theta_R^*)
+   =\Tr(\psi(H)e^{2sH}\,\Xi),
+\end{equation}
+and $\theta_R\theta_R^*$ converges to $\Xi$ between vectors of local observables.
+
+\emph{Translates.} Let $U(x)$ be the spatial translations. For finite
+$\mathcal F\subset(r+d')\Z^2$, \eqref{one:eq:packing} bounds the sum of $E^-_{\Lambda+x}$ over
+$x\in\mathcal F$ by $1+\epsilon'$ with $\epsilon'=Cr^2e^{-\nu d'}$, since the sum over the
+lattice converges. Multiply by $e^{-sH_R}$ on both sides and pass to the limit. Then
+\[
+ \sum_{x\in\mathcal F}U(x)\,\Xi\,U(x)^*\le(1+\epsilon')e^{-2sH}
+\]
+on the odd continuum space. Let $\mathcal T=\psi(H)^{1/2}e^{sH}\,\Xi\,e^{sH}\psi(H)^{1/2}$.
+This is a positive trace class operator, its trace is the right side of \eqref{one:eq:Xi}, and
+the translates of $\mathcal T$ over $\mathcal F$ have sum at most $(1+\epsilon')\psi(H)$.
+
+\emph{Only particles are left.} $\mathcal T$ lives on the odd space below $3m$. Write
+$\mathcal T=\sum_n\lambda_n|e_n\rangle\langle e_n|$ with components $e_{n,j}(q)$. Take a test
+vector $v$ in the single component $j$, supported in a square of side $2\pi/(r+d')$. By
+Parseval's identity on this square,
+\[
+ \sum_{x\in(r+d')\Z^2}\langle v,U(x)\mathcal TU(x)^*v\rangle
+ =\frac{(2\pi)^2}{(r+d')^2}\int|v(q)|^2\sum_n\lambda_n|e_{n,j}(q)|^2\,d^2q .
+\]
+The left side is at most $(1+\epsilon')\int|v|^2\psi(\omega_j)$. Hence
+$\sum_n\lambda_n|e_{n,j}(q)|^2\le(1+\epsilon')(r+d')^2(2\pi)^{-2}\psi(\omega_j(q))$ for almost
+every $q$. Integrate over $q$ and sum over $j$ to bound $\Tr\mathcal T$. Every subsequence
+has a further one with this bound.
+\end{proof}
+
+\subsection{The odd states of the torus}
+For a cutoff $\psi$
+supported in $(0,3\gamma)$ the trace identity of \cite[(2.3)]{Goel223} gives
+\begin{equation}\label{one:eq:odddouble}
+ \Tr_{\rm odd}\psi(H_{R,2w})=4\Tr_{\rm odd}\psi(H_{R,w})+O(e^{-w^\alpha})
+\end{equation}
+with some $\alpha>0$, uniformly in large $R$. In fact, with $e,o$ the even nonvacuum and odd
+heat traces at width $w$, the odd trace at width $2w$ is
+$4(1+e)^3o+4(1+e)o^3$ up to $O(e^{-cw})$, and all terms but $4o$ live at energies at least
+$3\gamma$. Insert the polynomials of Lemma~\ref{one:lem:filter}.
+
+Fix $0<y_1<y_2<y_3<3m$. Let $O_1,\dots,O_{n_1}$ be odd local observables whose one-particle parts
+span the odd shells of mass at most $y_3$ at every momentum $|q|\le q_{\max}$, where $q_{\max}>0$ and
+$q_{\max}^2\ge y_3^2-m^2$. They exist by Lemma~\ref{one:lem:span}, applied with $b$ so close to $4m$ that $M_*>y_3$. From the present appendix the proof of that lemma uses only Lemma~\ref{one:lem:pins}. For a momentum
+$q\in(2\pi/w)\Z^2$ let $O_a(q)\Omega_w$, where $\Omega_w$ is the normalized Perron vector of the torus, be the vector
+$w^{-1}\int e^{iq\cdot x}O_a(x)\Omega_w\,d^2x$, where $O_a(x)$ is the translate by $x$ and the integral over the torus is the sum over the mesh with
+weight $R^{-2}$. It has momentum $q$. At finite $R$ momenta that differ by an element of $2\pi R\,\Z^2$ are the same. We use only bounded sets of momenta, on which this does not matter for large $R$.
+
+\begin{theorem}\label{one:thm:onebody}
+There are $\alpha>0$ and $C$ such that for all large dyadic $w$ and then
+all $R\ge R(w)$ the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item For a cutoff $\psi$ with support in $(0,y_2)$, with $\alpha$, $C$ and $R(w)$ depending only on the
+class of $\psi$,
+\[
+ \Big|\Tr_{\rm odd}\psi(H_{R,w})-\sum_{q\in(2\pi/w)\Z^2}\sum_j\psi(\omega_j(q))\Big|
+   \le Ce^{-w^\alpha},
+\]
+and the double sum equals $w^2\rho(\psi)$ up to the same error.
+\item Let $\psi_1$ be a cutoff with support in $(0,y_3)$ that is one on $[\gamma,y_2]$. Every
+normalized odd eigenvector of $H_{R,w}$ with energy at most $y_1$ and momentum $q$ has
+distance at most $Ce^{-w^\alpha}$ from the span of
+$\psi_1(H_{R,w})O_a(q)\Omega_w$, $a=1,\dots,n_1$. Here the constants may also depend on $\psi_1$ and on the $O_a$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+All statements about $\gamma$ hold for every $\gamma<m$. So we may increase $\gamma$ until $3\gamma>y_2$.
+
+\emph{Upper bound, first with a rough error.} Let $\psi\ge0$. Take $w=2^k$,
+$r=2^{\lfloor k/2\rfloor}$, $d$ from Proposition~\ref{one:prop:tiles} for $N=1$ and $d'=d$, with
+$K$ also large enough for Proposition~\ref{one:prop:localtrace}. Cut the torus into $(w/r)^2$
+squares $A_j$ of side $r$. Proposition~\ref{one:prop:tiles} gives
+\[
+ \Tr_{\rm odd}\psi(H_{R,w})\le(1+w^{-1})\sum_j\Tr\big(\psi(H_{R,w})E^-_{A_j^+}\big).
+\]
+Replace $\psi$ by its polynomial in $e^{-H}$ from Lemma~\ref{one:lem:filter}, with degrees between
+$l$ and $\sqrt w$ and coefficient sum at most $C^{\sqrt w}$. The error is at most
+$\epsilon_w\Tr(e^{-lH}E_{A_j^+})\le2\epsilon_w$, where $\epsilon_w$ is the constant $C^le^{-c\sqrt N}$ in Lemma~\ref{one:lem:filter}, because the joint density of the spins on
+$A_j^+$ at times $0$ and $l$ is at most $2$ by Lemma~\ref{one:lem:pins}. The remaining local traces involve the two rows on $A_j^+$ at times at
+most $\sqrt w$. By the proof of \cite[Lemma 4.2]{Goel211} the densities of these spins on the
+cylinder and in the bulk have quotient $1+O(e^{-cw})$. So each local trace agrees with
+$\Tr(\psi(H_R)E^-_\Lambda)$ in the bulk up to $O(e^{-w^\alpha})$, for a square $\Lambda$ of
+side $r+2d$. Proposition~\ref{one:prop:localtrace} yields
+\[
+ \limsup_{R\to\infty}w^{-2}\Tr_{\rm odd}\psi(H_{R,w})\le(1+o(1))\rho(\psi)\qquad(w\to\infty).
+\]
+
+\emph{The error improves itself.} Iterate \eqref{one:eq:odddouble} from $w$ to $2^kw$ and divide by
+$(2^kw)^2$. This changes $w^{-2}\Tr_{\rm odd}\psi(H_{R,w})$ by at most $Ce^{-w^\alpha}$,
+uniformly in $k$ and $R$. Let first $R$ and then $k$ tend to infinity. Therefore
+\begin{equation}\label{one:eq:upper}
+ \limsup_{R\to\infty}\Tr_{\rm odd}\psi(H_{R,w})\le w^2\rho(\psi)+Cw^2e^{-w^\alpha} .
+\end{equation}
+The function $\psi\circ\omega_j$ is a Gevrey function of $q$ with compact support, so its
+Fourier transform decays like $e^{-c|x|^{1/2}}$. By Poisson summation $w^2\rho(\psi)$ is the
+double sum in (i) up to $O(e^{-w^\alpha})$, after decreasing $\alpha$.
+
+\emph{Lower bound at each momentum.} Fix $|q|\le q_{\max}$ on the momentum lattice. The matrix
+$\langle O_a(q)\Omega_w,\phi(H_{R,w})O_b(q)\Omega_w\rangle$, for a cutoff $\phi$ supported in
+$(0,y_3)$, is a sum over the torus of local correlations that decay exponentially. With
+Lemma~\ref{one:lem:filter} and the comparison with the bulk it converges, as $R\to\infty$, up to
+$O(e^{-w^\alpha})$ to the bulk matrix at momentum $q$. This is
+$\sum_j\phi(\omega_j(q))\,\overline{M_{ja}(q)}M_{jb}(q)$, where $M(q)$ is $2\pi$ times the matrix of
+one-particle components in the shells of mass at most $y_3$. By assumption $M(q)$ has full row rank. It is continuous in $q$, so it has a right
+inverse $D(q)$ that is bounded uniformly in $|q|\le q_{\max}$. Combine the $O_a$ with
+its columns to vectors $\varphi_j=\sum_a\psi_1(H_{R,w})D_{aj}(q)O_a(q)\Omega_w$ for the shells with
+$\omega_j(q)\le y_2$. Then for a cutoff $\psi$ supported in $(0,y_2)$, for $R\ge R(w)$,
+\[
+ \langle\varphi_i,\varphi_j\rangle=\delta_{ij}+O(e^{-w^\alpha}),\qquad
+ \langle\varphi_i,\psi(H_{R,w})\varphi_j\rangle=\delta_{ij}\psi(\omega_j(q))+O(e^{-w^\alpha}).
+\]
+Let $\Pi_q$ be the projection on the span of the $\varphi_j$, and $\Pi_q=0$ for all other momenta of the torus. There no shell has energy below $y_3$. It follows for $\psi\ge0$ that
+\begin{equation}\label{one:eq:lower}
+ \Tr\big(\Pi_q\psi(H_{R,w})\Pi_q\big)\ge\sum_j\psi(\omega_j(q))-Ce^{-w^\alpha} .
+\end{equation}
+
+\emph{Conclusion.} The projections $\Pi_q$ for different $q$ are orthogonal and reduce to
+the momentum spaces. Summing \eqref{one:eq:lower} over the $O(w^2)$ momenta and comparing with
+\eqref{one:eq:upper} proves (i) for $\psi\ge0$, with a smaller $\alpha$. It also gives
+\[
+ \sum_q\Tr_{{\rm odd},q}\big((1-\Pi_q)\psi(H_{R,w})(1-\Pi_q)\big)
+  \le Ce^{-w^\alpha},
+\]
+because $\Tr\psi=\Tr\Pi\psi\Pi+\Tr(1-\Pi)\psi(1-\Pi)$. Choose $\psi$ with
+$\psi=1$ on $[\gamma,y_1]$. An odd eigenvector $f$ with energy at most $y_1$ and momentum
+$q$ satisfies $|f\rangle\langle f|\le\psi(H_{R,w})$. Hence
+$\|(1-\Pi_q)f\|^2=\Tr\big((1-\Pi_q)|f\rangle\langle f|(1-\Pi_q)\big)\le Ce^{-w^\alpha}$.
+This is (ii). A real cutoff is a difference of two nonnegative ones in a common class.
+
+\emph{Uniformity.} The constants in Lemma~\ref{one:lem:filter}, in \eqref{one:eq:odddouble}, in the Poisson
+summation and in \eqref{one:eq:lower} depend only on the class of $\psi$. The limits $R\to\infty$ are taken at
+fixed $w$. There the class is compact in the supremum norm, and at most $Cw^2$ odd states and
+shells at lattice momenta have energy below $y_2$. So a finite net of cutoffs gives one $R(w)$ for the whole class.
+\end{proof}
+
+In this sense, below every fixed energy $y<3m$ and up to errors $O(e^{-w^\alpha})$, the odd states of the torus are the particles of the
+infinite-volume theory, each with its own multiplicity.
+
+
+\section{Counting even states by pairs of particles}\label{one:sec:count}
+
+We compare two numbers on a large spatial torus. The first is the number of
+even states below an energy $b<4m$, counted with a smooth cutoff and taken from the trace identity of
+\cite{Goel211,Goel223}. The second is the number of pairs of particles, counted in the same way. Both
+are at most of order $w^4$ on a torus of side $w$. We show that they differ by
+$O(w^2)$, and that products of two local functionals exhaust the even states up
+to an operator of trace $O(w^2)$. The size of the error matters, since one
+additional species of particle contributes a multiple of $w^2$.
+
+We keep the notation of Appendix~\ref{one:sec:local}. The number $w$ runs through
+powers of two. The constants $C,c>0$ may change from line to line and never depend on
+$R,w$. We call a quantity \emph{negligible} if it is at most $C\exp(-w^{c})$ for
+large $w$ and $R\ge R(w)$. A function of positions is
+\emph{rapidly decreasing} in a distance $d$ if it is at most $C_k(1+d)^{-k}$ for every $k$.
+
+\subsection{Polynomials in the transfer matrix}
+For $0<a<b$ and $A\ge1$ let $\mathcal G_A[a,b]$ be the set of smooth real functions
+$F$ with support in $[a,b]$ and $|F^{(k)}|\le A^{k+1}(k!)^2$ for all $k$. A
+cutoff is an element of one of these classes. They contain
+smooth approximations of indicators, and products of cutoffs are cutoffs.
+
+\begin{lemma}\label{one:lem:filter}
+Given $A,a,b$ there are $C,c$ such that for every $F\in\mathcal G_A[a,b]$ and
+all integers $l,N\ge1$ there is a polynomial $q(x)=\sum_{k=l}^{l+N}c_kx^k$ with
+\[
+ |q(e^{-E})-F(E)|\le C^{\,l}e^{-c\sqrt N}e^{-lE}\quad(E\ge0),
+ \qquad \sum_k|c_k|\le C^{\,l+N}.
+\]
+In particular let $l=\lceil K_0\log w\rceil$ and $N=\lfloor\sqrt w\rfloor-l$. Then the
+first factor $C^{\,l}e^{-c\sqrt N}$ is negligible and the degrees are at most $\sqrt w$.
+\end{lemma}
+\begin{proof}
+Put $\Phi(x)=x^{-l}F(-\log x)$ for $0<x\le1$ and $\Phi(0)=0$. On the support
+$|\partial^kx^{-l}|\le k!\,2^{l+k}e^{b(l+k)}$, so
+$|\Phi^{(k)}|\le C^{l}A_1^{k+1}(k!)^2$. A bound of the same type holds for
+$g(\theta)=\Phi(\frac12(1+\cos\theta))$. Integrate by parts $k$ times to bound
+its $n$th cosine coefficient by $2C^{l}A_1^{k+1}(k!)^2n^{-k}$. With $k$ a small
+multiple of $\sqrt n$ this is at most $C^{l}e^{-c\sqrt n}$, with new constants. Truncate the
+expansion of $\Phi$ in the polynomials $T_n(2x-1)$ after $n=N$ and multiply by
+$x^l$. The absolute values of the coefficients of $T_n(2x-1)$ add up to
+$T_n(3)\le6^n$.
+\end{proof}
+
+\subsection{The count}
+For integers $t\ge l$ let
+\[
+ e_w(t)=\sum_{\text{even},\,E>0}e^{-tE},\qquad
+ o_w(t)=\sum_{\text{odd}}e^{-tE}
+\]
+be sums over the eigenvalues of $H_{R,w}$ with multiplicity. For large $R,w$ we
+have \cite[(2.1)]{Goel223}
+\begin{equation}\label{one:eq:cntshort}
+ e_w(t)+o_w(t)+e_{2w}(t)+o_{2w}(t)\le e^{-ct}\qquad(t\ge l).
+\end{equation}
+The trace identity \cite[(2.3)]{Goel223}, without and with a spin flip, reads
+\begin{equation}\label{one:eq:cnttwist}
+ 1+e_{2w}(t)\pm o_{2w}(t)=\big(1+e_w(t)\pm o_w(t)\big)^4+O(e^{-cw})
+ \qquad(l\le t\le w,\ t\in\N).
+\end{equation}
+For a cutoff $F$ write $e_w[F]$ and $o_w[F]$ for the sums of $F(E)$ over the
+same eigenvalues, and $\Pi_w[F]$ for the sum of $F(E+E')$ over all ordered
+pairs of odd eigenvalues.
+
+\begin{proposition}\label{one:prop:count}
+Let $F$ be a cutoff with support in $(0,4m)$. For large $R,w$
+\[
+ \big|e_w[F]-\tfrac12\Pi_w[F]\big|\le C_Fw^2 .
+\]
+\end{proposition}
+\begin{proof}
+Write $e,o$ for $e_w(t),o_w(t)$ and $e',o'$ for $e_{2w}(t),o_{2w}(t)$. The even
+and odd parts of \eqref{one:eq:cnttwist} are, up to $O(e^{-cw})$,
+\[
+ 1+e'=(1+e)^4+6(1+e)^2o^2+o^4,\qquad o'=4(1+e)^3o+4(1+e)o^3 .
+\]
+Put $s_w(t)=e_w(t)-\frac12o_w(t)^2$. Then
+\begin{equation}\label{one:eq:cntrec}
+\begin{aligned}
+ s_{2w}(t)-4s_w(t)
+ ={}&6e^2+4e^3+e^4+12eo^2+6e^2o^2+o^4\\
+   &-8\big((1+e)^6-1\big)o^2-16(1+e)^4o^4-8(1+e)^2o^6+O(e^{-cw}).
+\end{aligned}
+\end{equation}
+The multiples of $o^2$ alone cancel, because $6-8=-2$. Every monomial $e^io^j$ on the
+right has $2i+j\ge4$. Choose $\gamma<m$ with $\supp F\subset(0,4\gamma)$. The
+monomial is the Laplace transform at $t$ of a positive measure on energies of at
+least $(2i+j)\gamma\ge4\gamma$, and by \eqref{one:eq:cntshort} its value at $t=l$ is
+at most one.
+
+Take $q$ from Lemma~\ref{one:lem:filter} with the choice of $l,N$ made there, and
+apply the linear map $x^t\mapsto$ \eqref{one:eq:cntrec} to $q$. The error
+$O(e^{-cw})$ contributes at most $C^{\sqrt w}e^{-cw}$, which is negligible. On
+energies above $4\gamma$ the value $q(e^{-E})$ is negligible times $e^{-lE}$, so each
+monomial contributes a negligible amount. By \eqref{one:eq:cntshort} the
+replacement of $q$ by $F$ on the left side is negligible too. Thus
+$s_{2w}[F]-4s_w[F]$ is negligible for $s_w[F]=e_w[F]-\frac12\Pi_w[F]$. Iterate from a
+fixed width $w_0$. There the number of states below a fixed energy is bounded
+uniformly in $R$ by \eqref{one:eq:cntshort}. All inputs of this proof hold for $R\ge R_0$ and $w\ge w_0$ with $R_0$ independent of $w$, so the same is true of the result.
+\end{proof}
+
+Fix $b$ with $2m<b<4m$ for the rest of the appendices. By \cite[Proposition~2.1]{Goel223} the odd
+masses below $3m$ can accumulate only at $3m$, so we can fix $M_*\in(b-m,3m)$
+such that no odd mass lies in $[M_*-\varepsilon_*,M_*]$ for some $\varepsilon_*>0$. The
+\emph{shells} are from now on the odd mass shells below $M_*$, with energies
+$\omega_1,\dots,\omega_n$ listed with multiplicity. All other odd states have
+mass at least $M_*$. We call them \emph{heavy}. If two odd states have total
+energy at most $b$, then both energies are at most $b-m$. So neither is heavy, and both
+momenta lie in a fixed ball $|p|\le p_*$.
+
+\begin{corollary}\label{one:cor:evencount}
+Let $F$ be a cutoff with support in $(0,b)$. For large $w$ and $R\ge R(w)$
+\[
+ \Big|e_w[F]-\frac12\sum_{p,q\in(2\pi/w)\Z^2}\ \sum_{j,k=1}^n
+    F\big(\omega_j(p)+\omega_k(q)\big)\Big|\le C_Fw^2 .
+\]
+\end{corollary}
+\begin{proof}
+Choose $\gamma<m$ with $b-\gamma<M_*$ and $b<4\gamma$, and a function
+$\theta$ of Gevrey order two that is zero below $\gamma/2$ and one above $\gamma$. For
+$E'\ge\gamma$ the functions $E\mapsto\theta(E)F(E+E')$ lie in one class
+$\mathcal G_A[\gamma/2,b-\gamma]$. Theorem~\ref{one:thm:onebody}(i) applies to each of them.
+Its error is uniform on the class. In fact the constants in its proof depend only on the class, and for
+fixed $w$ one $R(w)$ suffices, because the class is compact in the supremum norm and the number
+of odd states below $b-\gamma$ is at most $Cw^2$, by Theorem~\ref{one:thm:onebody}(i) for one fixed cutoff that is at least one on $[\gamma,b-\gamma]$. Sum over the odd eigenvalues
+$E'\le b-\gamma$. This replaces one of the two odd states by the shells, with a
+negligible error. Exchange the sums and repeat this for the other one. Now use
+Proposition~\ref{one:prop:count}.
+\end{proof}
+
+\subsection{Local functionals see every shell at every momentum}
+Let $\mathfrak P$ be the complex span of the odd products
+$\phi(f_1)\cdots\phi(f_k)$, where the real smooth tests $f_i$ have compact
+supports in disjoint time slabs in $\{\tau>0\}$. For $A\in\mathfrak P$ let $A(x)$ be its translate
+by $x\in\R^2$ and $A\Omega$ its vector. These vectors are dense in the odd
+subspace. Indeed the vectors of products of smeared fields with tests in disjoint time slabs in $\{\tau>0\}$ span a dense subspace of $\cH$ \cite[Sec.~5.1]{Goel211}. Spin reversal multiplies a product of $k$ fields by $(-1)^k$. So the projection to the odd vectors keeps the products with an odd number of factors and maps the others to zero. The moments are continuous in the tests, so products with tests from a countable dense set suffice. We use the same letters for the lattice
+functionals with $X_R$ in place of $\phi$. All their moments are bounded
+uniformly in $R$ and also on the torus for large $w$, by the bulk bounds
+and the proof of \cite[Lemma~4.2]{Goel211}, which bounds the quotient of the laws on a box by $1+O(e^{-cw})$.
+
+Identify the space of the shells with $L^2(\R^2,d^2p;\C^n)$, where translations by
+$x$ act as $e^{-ip\cdot x}$ and $H$ as the diagonal matrix of the
+$\omega_j(p)$. By the classification of the representations of positive mass we
+can choose this so that the generator of boosts in the direction of a unit vector $u\in\R^2$ is
+\begin{equation}\label{one:eq:boost}
+ K_u=i\big(\omega\,\partial_u+\tfrac12(\partial_u\omega)\big)+S_u(p)
+\end{equation}
+with real diagonal matrices $\omega$ and $S_u(p)$, where $S_u$ is smooth in $p$. The spin part $S_u$ can be made diagonal also for equal masses, because the little group $SO(2)$ is abelian. Let
+$\Phi_A(p)\in\C^n$ be the component of $A\Omega$ in the shells.
+
+\begin{lemma}\label{one:lem:span}
+For $A\in\mathfrak P$ the function $\Phi_A$ is smooth. For every
+$p_1<\infty$ there are $O_1,\dots,O_N\in\mathfrak P$ such that
+$\Phi_{O_1}(p),\dots,\Phi_{O_N}(p)$ span $\C^n$ at every $p$ with $|p|\le p_1$.
+\end{lemma}
+\begin{proof}
+\emph{Boosts.} The vector $\Psi(z)=\phi(z_1)\cdots\phi(z_k)\Omega$ is analytic in
+the tube of the reconstruction theorem, and $U(\Lambda)\Psi(z)=\Psi(\Lambda z)$ there
+for real Lorentz transformations \cite{OSI,OSII}. Differentiate at ordered
+Euclidean points and integrate against the tests. So $A\Omega$ is in the
+domain of $K_u$, and $K_uA\Omega$ is a constant of modulus one times
+$(L_uA)\Omega$. Here $L_u$ is the derivation that acts on each test as the
+generator of rotations in the plane of $\tau$ and $u$. Since
+$L_uA\in\mathfrak P$, this can be repeated. Thus $\Phi_A$ is in the domain of all
+products of the $K_u$, and it is smooth.
+
+\emph{Analytic Gram matrices.} Fix one mass among the shells and a momentum $p_0$. There is $r>0$
+such that for real $p$ with $|p-p_0|<r$ the value $e^{-E}$ at this mass lies in a compact
+interval $I_1$, and the values $e^{-E}$ for the rest of the odd spectrum at
+momentum $p$ lie in a compact set $I_0\subset[0,1]$ disjoint from $I_1$, a union of
+at most two intervals. In this step and the next one $\Phi_A$ is the component at this mass only. We claim that
+$\langle\Phi_A,\Phi_B\rangle$ is real analytic along every line in the ball
+$|p-p_0|<r$. For integers $k\ge0$ let
+\[
+ g_k(p)=\int_{\R^2}e^{ip\cdot x}\langle A\Omega,e^{-kH}B(x)\Omega\rangle\,d^2x .
+\]
+By Lemma~\ref{one:lem:pins} the integrand is at most $Ce^{-c|x|}$ with constants independent of $k$.
+So the $g_k$ are analytic and uniformly bounded in a complex neighborhood
+$|\operatorname{Im}p|<c'$. By the Bernstein--Walsh theorem there are polynomials
+$q_D$ of degree $D$ that approximate the indicator of $I_1$ on $I_0\cup I_1$
+with error $Ce^{-cD}$ and whose coefficients have absolute sum at most $C^D$. The corresponding
+combinations $f_D$ of the $g_k$ are bounded by $C^{D}$ in the complex
+neighborhood. On the real ball they converge to
+$(2\pi)^2\langle\Phi_A,\Phi_B\rangle$ with error $Ce^{-cD}$. Indeed the spectral measures at fixed
+momentum are positive for $A=B$, their total masses are the values of $g_0$ and hence
+bounded, and Cauchy--Schwarz covers $A\ne B$. By the two
+constants theorem on a line, $f_{D+1}-f_D$ is still exponentially small in a
+thinner complex neighborhood of each point. This proves the claim.
+
+\emph{Full rank for one mass.} Let $n_1$ be its multiplicity. Suppose that the
+vectors $\Phi_A(p_0)$, $A\in\mathfrak P$, do not span $\C^{n_1}$. Since a countable
+set of vectors $A\Omega$ is dense in the odd subspace, the $\Phi_A(p)$ do span at almost every $p$. Choose
+$p_1$ with $0<|p_1-p_0|<r$ and $A_1,\dots,A_{n_1}\in\mathfrak P$ such that the
+$\Phi_{A_i}(p_1)$ are independent. Let $u$ be the direction of $p_1-p_0$ and
+\[
+ \widetilde\Phi_A(s)=\omega^{1/2}
+  \exp\Big(-i\int_0^s\frac{S_u}{\omega}\,ds'\Big)\Phi_A(p_0+su).
+\]
+By \eqref{one:eq:boost}, $\widetilde\Phi_{L_uA}$ is a constant of modulus one times
+$\omega\,\partial_s\widetilde\Phi_A$. Take $v\ne0$ orthogonal to all
+$\widetilde\Phi_A(0)$ and apply this to $L_u^kA$ for all $k$. Then all derivatives
+of $\langle v,\widetilde\Phi_A(s)\rangle$ vanish at $s=0$. Hence the determinant
+of the vectors $\widetilde\Phi_{A_i}(s)$ vanishes to infinite order there. Its squared
+modulus is $\omega^{n_1}$ times the Gram determinant of the
+$\Phi_{A_i}(p_0+su)$, which is real analytic for $|s|<r$. So it is zero for
+$|s|<r$, contrary to the choice of $p_1$.
+
+\emph{All masses together.} The energies of different masses at $p_0$ are
+different. Euclidean time translation by $t\ge0$ maps $\mathfrak P$ to itself and
+multiplies the component of mass $\mu$ by $e^{-t\omega_\mu(p_0)}$. Linear
+combinations over finitely many $t$ isolate each component, so the full vectors
+$\Phi_A(p_0)$ span $\C^n$. By continuity finitely many functionals suffice near
+$p_0$, and by compactness on the whole ball.
+\end{proof}
+
+\subsection{Connected functions of two pairs}
+Let $A,B,A',B'\in\mathfrak P$, and write $[A(x)B(y)]^\circ$ for the product minus its
+mean. In the bulk or on the torus let $\mu^{AA'}(dE;x,x')$ be the complex spectral
+measure of $H$ between $A(x)\Omega$ and $A'(x')\Omega$. For bounded $F$ on
+$(0,\infty)$ define the \emph{free part} and the \emph{connected part}
+\begin{align*}
+ \mathcal K_F&=\iint F(E+E')\big\{\mu^{AA'}(dE;x,x')\,\mu^{BB'}(dE';y,y')
+      +\mu^{AB'}(dE;x,y')\,\mu^{BA'}(dE';y,x')\big\},\\
+ \mathcal U_F&=\big\langle[A(x)B(y)]^\circ\Omega,\,F(H)\,
+      [A'(x')B'(y')]^\circ\Omega\big\rangle-\mathcal K_F .
+\end{align*}
+
+\begin{lemma}\label{one:lem:connected}
+Let $F$ be a cutoff with support in $(0,4m)$ and let $\delta$ be the diameter of the four points $x,y,x',y'$ in
+$\R^2$ or on the torus. Then $|\mathcal U_F|\le Ce^{-c\sqrt\delta}$ in the
+bulk, and on the torus for large $R,w$. The same bound holds for all derivatives in the
+positions, in the bulk.
+\end{lemma}
+\begin{proof}
+First let $F(E)=e^{-tE}$ with an integer $t\ge0$. By the Markov property and
+reversibility
+\[
+ \mathcal U_F=\E[a_1a_2a_3a_4]-\E[a_1a_2]\E[a_3a_4]
+     -\E[a_1a_3]\E[a_2a_4]-\E[a_1a_4]\E[a_2a_3].
+\]
+Here $a_1,a_2$ are the complex conjugates of the time reflections of $A(x),B(y)$, and
+$a_3,a_4$ are $A'(x'),B'(y')$ translated by the time $t$. The four points split into two
+nonempty groups with mutual distance at least $\delta/3$. Otherwise steps shorter than
+$\delta/3$ would join any two of them, and at most three steps are needed. If $X,Y$ are products
+of the $a_i$ over the two groups, Lemma~\ref{one:lem:pins} gives
+\begin{equation}\label{one:eq:cntcov}
+ |\E XY-\E X\,\E Y|\le Ce^{-c\delta}\,\E|X|\,\E|Y|
+\end{equation}
+once $\delta$ exceeds a constant. On the torus $\delta\le w$, so Lemma~\ref{one:lem:pins} may be used with the smaller of the distance of the groups and $w/3$, which is at least $\delta/3$. Each $a_i$ is odd. If one group is a
+single point, every term of $\mathcal U_F$ contains a mean of an odd
+functional of this point times a functional of the other group, and
+\eqref{one:eq:cntcov} bounds it. If both groups are pairs, the pairing that respects them
+cancels against the fourth moment up to \eqref{one:eq:cntcov}. In the other two pairings
+all means connect the two groups and are small. So
+$|\mathcal U_F|\le Ce^{-c\delta}$, uniformly in $t$. For bounded $\delta$ use the moment bounds.
+
+For a cutoff $F$ and $\delta\ge1/\epsilon$ take the polynomial of Lemma~\ref{one:lem:filter} with $l=1$ and
+$N=\lceil\epsilon\delta\rceil$. For smaller $\delta$ the moment bounds suffice. Its monomials contribute at most
+$C^{1+N}e^{-c\delta}$. The remainder is at most $Ce^{-c\sqrt N}e^{-E}$ and
+contributes at most $C'e^{-c\sqrt N}$ to both parts of $\mathcal U_F$, because
+the spectral measures have bounded total variation. Take $\epsilon$ small. Derivatives in the
+positions act on the tests, and $\mathfrak P$ contains the resulting
+functionals.
+\end{proof}
+
+\subsection{The pair map}\label{one:sec:pairmap}
+Take $O_1,\dots,O_N$ from Lemma~\ref{one:lem:span} for $p_1=p_*+1$. After a common time
+translation they are supported at times in $(c_0,2c_0)$ for some $c_0>0$. Let
+$O_a'$ be $O_a$ translated by the time $2c_0$. A product $O_a(x)O'_b(y)$ then has
+its two factors in disjoint time slabs. Let $\Phi(p)$ be the $n\times N$ matrix with
+columns $\Phi_{O_a}(p)$. Choose a smooth function $\zeta$ with values in $[0,1]$ that is one for
+$|p|\le p_*$ and zero for $|p|\ge p_*+1$, and put
+\[
+ \Delta=\zeta\,\Phi^*(\Phi\Phi^*)^{-1},\qquad
+ \Delta'=\Delta\,e^{2c_0\omega}.
+\]
+They are defined to be zero for $|p|>p_*+1$. These $N\times n$ matrices are smooth in $p$ with compact support. The \emph{dressing} is the bounded map from
+$L^2(\R^2,d^2p;\C^n)$ to $L^2(\R^2,d^2x;\C^N)$,
+\[
+ (Dh)(x)=(2\pi)^{-2}\int e^{ip\cdot x}\Delta(p)h(p)\,d^2p ,
+\]
+and $D'$ is defined in the same way with $\Delta'$. The component of $\int\sum_a(Dh)_a(x)O_a(x)\Omega\,d^2x$ in the shells
+is $\zeta h$, since $\Phi\Delta=\zeta$. The same holds for $D'$ and
+$O'_a$. The \emph{pair map} is
+\begin{equation}\label{one:eq:pairmap}
+ Jh=\frac1{\sqrt2}\sum_{a,b=1}^N\iint(D\otimes D'\,h)_{ab}(x,y)\,
+      [O_a(x)O'_b(y)]^\circ\Omega\;d^2x\,d^2y
+\end{equation}
+for $h$ in the symmetric square of $L^2(\R^2,d^2p;\C^n)$. For smooth $h$ of compact support the integral converges, since $D\otimes D'h$ is rapidly decreasing. By the next proposition $J$ is bounded on these $h$, and it is extended by continuity. Let $H_0$ be
+multiplication by $\omega_j(p)+\omega_k(q)$ on this space.
+
+On the torus the momenta run through $(2\pi/w)\Z^2$. Let $\mathfrak L_w$ be the
+space of $\C^n$-valued functions on the set $\mathbb P_w$ of those with
+$|p|\le p_*+1$, with the sum over $\mathbb P_w$ as inner product, and put
+$(D_wh)(x)=(2\pi w)^{-1}\sum_pe^{ip\cdot x}\Delta(p)h(p)$. The points $x$ run through
+the mesh, and integrals over $x$ stand for sums with weight $R^{-2}$. Define $D'_w$, the pair map $J_w$ and the free energy
+$H_{0,w}$ on the symmetric square of $\mathfrak L_w$ accordingly.
+
+\begin{proposition}\label{one:prop:pairmap}
+The map $J$ is bounded. For a cutoff $F$ with support in $(0,b)$
+\[
+ J^*F(H)J=F(H_0)+U_F .
+\]
+Here $U_F$ is the compression to symmetric functions of
+$\frac12(D\otimes D')^*\,\mathcal U_F\,(D\otimes D')$, and $\mathcal U_F$ satisfies the bounds of
+Lemma~\ref{one:lem:connected}. Its momentum space kernel $U_F(P;k,k')$ at total momentum $P$ is smooth and
+has compact support. On the torus, for large $w$ and $R\ge R(w)$, the trace norm satisfies
+\[
+ \big\|J_w^*F(H_{R,w})J_w-F(H_{0,w})\big\|_1\le C_Fw^2 .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Connected part on the torus.} An operator with kernel $\mathcal U(X,X')$ between points
+$X=(x,y)$ and $X'=(x',y')$ is the integral of
+$\mathcal U(X,X')\,|X\rangle\langle X'|$. We have
+\[
+ \|D_w^*|x,a\rangle\|^2=(2\pi w)^{-2}\sum_{p\in\mathbb P_w}|\Delta(p)^*e_a|^2\le C,
+\]
+and likewise for $D'_w$. So the trace norm of the connected part is at most
+\begin{equation}\label{one:eq:traceL1}
+ C\sum\int|\mathcal U_F(x,y;x',y')|\,d^2x\,d^2y\,d^2x'\,d^2y'
+ \le C\int e^{-c\sqrt\delta}\le C'w^2,
+\end{equation}
+with integrals over the torus and the sum over the four indices.
+
+\emph{Free part in the bulk.} Let $\nu^p_{ab}(dE)$ be the spectral measure of $H$ between $O_a\Omega$ and $O_b\Omega$ in the fiber of momentum $p$, normalized such that for almost every $p$ and all integers $t\ge0$
+\[
+ \int e^{-tE}\,\nu^p_{ab}(dE)=\int e^{ip\cdot x}\langle O_a\Omega,e^{-tH}O_b(x)\Omega\rangle\,d^2x .
+\]
+The right side is analytic in $p$ by Lemma~\ref{one:lem:pins}. For $a=b$ the measure is positive, and its total mass is the right side for $t=0$, hence bounded. By Cauchy--Schwarz the total variation of all $\nu^p_{ab}$ is bounded. The tests in $O_a$ live at times
+of at least $c_0$. So $O_a\Omega$ is $e^{-(c_0/2)H}$ applied to a vector of the same kind, and also $\int e^{c_0E}\,\nu^p_{aa}(dE)$ is bounded. No mass escapes to infinity. Polynomials in $e^{-E}$ are dense in the continuous functions that vanish at infinity. Hence $\nu^p_{ab}$ extends to all $p$, continuously
+in the weak sense for bounded continuous functions of $E$. By translation invariance
+\[
+ \nu^p_{ab}(dE)
+ =(2\pi)^2\Big\{\sum_j\overline{\Phi_{ja}(p)}\,\Phi_{jb}(p)\,
+   \delta_{\omega_j(p)}(dE)+\rho^p_{ab}(dE)\Big\}
+\]
+for almost every $p$, where $\rho^p$ belongs to heavy states and lives on energies of at least
+$M_*$. By continuity, also of the $\Phi_{ja}$ and $\omega_j$, the formula and this support property hold for all $p$. The formulas for $O'_a$ and for the mixed pairs $O_a,O'_b$
+follow by time translation. In momentum space $\mathcal K_F$ is the integral of $F(E+E')$ against the products of these measures. Apply the dressing. A
+contribution of a heavy state has total energy at least $M_*+m>b$ and is removed by
+$F$. What remains is $\zeta(p)^2\zeta(q)^2F(\omega_j(p)+\omega_k(q))$, once for the direct
+term and once, with the two particles exchanged, for the other term. On the support of $F$ the
+cutoffs $\zeta$ are one. On symmetric functions the two terms are equal, and the factor
+$\frac12$ gives $F(H_0)$.
+
+With $F=1$ the same formula bounds the free part of $J^*J$, since the total variations are
+bounded. The connected part of $J^*J$ is bounded because its kernel decays exponentially
+in the relative positions. So $J$ is bounded. The kernel of $U_F$ in momentum space is, after removal
+of the delta function of the total momentum, the Fourier transform of $\mathcal U_F$ in the
+relative positions, multiplied by $\Delta,\Delta'$ and their adjoints. Hence it is smooth
+with compact support.
+
+\emph{Free part on the torus.} It is diagonal in the momenta. For integers
+$0\le t\le1+\sqrt w$ put
+\[
+ g^w_t(p)=\int e^{ip\cdot x}
+   \langle O_a\Omega_{R,w},e^{-tH_{R,w}}O_b(x)\Omega_{R,w}\rangle\,d^2x ,
+\]
+where $\Omega_{R,w}$ is the Perron vector and the integral is over the torus, and let $g_t(p)$ be its bulk counterpart. For $|x|_\infty\le w/4$ the
+densities of the spins involved on the cylinder and in the bulk have the quotient
+$1+O(e^{-cw})$, by the proof of \cite[Lemma~4.2]{Goel211}, and the bulk moments
+converge as $R\to\infty$, uniformly in these $x$ \cite[Theorem~2.1]{Goel211}. In the limit the integrand has a gradient that is bounded uniformly in $t$ and $p\in\mathbb P_w$, because derivatives act on the tests. So the sum over the mesh differs from the integral by $O(w^2/R)$. The remaining $x$ contribute
+$O(e^{-cw})$ in both cases, by Lemma~\ref{one:lem:pins}. Hence
+$|g^w_t(p)-g_t(p)|\le Ce^{-cw}$ for $R\ge R(w)$, uniformly in these $t$ and in
+$p\in\mathbb P_w$. The same holds for all pairs from the functionals $O_a,O'_b$. On the torus the $O'_b$ are treated as further elements of $\mathfrak P$, and the relation by time translation is used in the limit only. Take the polynomial of Lemma~\ref{one:lem:filter} with $l=1$ and
+$N=\lfloor\sqrt w\rfloor$. In its monomials we replace the products
+$g^w_t(p)g^w_t(q)$ by the bulk ones at a cost of $C^{1+N}e^{-cw}$. The remainder
+costs $Ce^{-cw^{1/4}}$, because the spectral measures at fixed momentum,
+weighted with $e^{-E}$, have bounded total variation. So each diagonal block of the free part differs
+from $F(\omega_j(p)+\omega_k(q))$ by a negligible amount. There are $O(w^4)$
+blocks of bounded size.
+\end{proof}
+
+\subsection{The products exhaust the even states}
+\begin{theorem}\label{one:thm:exhaust}
+Let $G,F_3$ be cutoffs with supports in $(0,b)$ and values in $[0,1]$, with $G=1$ on the
+support of $F_3$. Put $X_w=G(H_{R,w})J_w$. For large $w$ and $R\ge R(w)$
+\[
+ \Tr\Big(F_3(H_{R,w})\,\big|1-X_wX_w^*\big|\,F_3(H_{R,w})\Big)\le Cw^2 ,
+\]
+where the trace is over the even states orthogonal to the vacuum.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{one:prop:pairmap} for $G^2$ gives $X_w^*X_w=G^2(H_{0,w})+U$ with
+$\|U\|_1\le Cw^2$. Since $G^2\le1$, we have $X_w^*X_w-1\le U$. Take the trace over the positive spectral subspace of $X_w^*X_w-1$. So the positive part of
+$X_w^*X_w-1$ has trace at most $\|U\|_1$. The positive part of $X_wX_w^*-1$
+has the same trace. The same proposition for $F_3^2=F_3^2G^2$ gives
+\[
+ \Tr F_3^2(H_{R,w})X_wX_w^*=\Tr J_w^*F_3^2(H_{R,w})J_w
+ =\Tr F_3^2(H_{0,w})+O(w^2).
+\]
+The last trace is over symmetric functions. It equals
+\[
+ \frac12\sum_{p,q}\sum_{j,k}F_3^2\big(\omega_j(p)+\omega_k(q)\big)
+ +\frac12\sum_p\sum_jF_3^2\big(2\omega_j(p)\big),
+\]
+and the second sum is $O(w^2)$. By Corollary~\ref{one:cor:evencount} the first sum is
+$\Tr F_3^2(H_{R,w})$ up to $O(w^2)$. Hence
+$\Tr F_3(1-X_wX_w^*)F_3=O(w^2)$. Finally
+$|1-X_wX_w^*|=(1-X_wX_w^*)+2(X_wX_w^*-1)_+$ and $F_3\le1$.
+\end{proof}
+
+\subsection{Comparison with infinite volume}
+An \emph{even local functional} is an even bounded Lipschitz function of finitely many
+smears with compact support at positive times, minus its mean in the law under consideration, in the bulk or on the torus. The same convention holds for $[\,\cdot\,]^\circ$. Let $v(z)$ be its translate by $z\in\R^2$. On the
+lattice $z$ is rounded to the mesh. In the limit this rounding changes $v(z)\Omega$ by $O(1/R)$ in norm, uniformly in $z$, since $v$ is a Lipschitz function of smears.
+
+\begin{proposition}\label{one:prop:localpair}
+Let $v,v'$ be even local functionals and $F$ a cutoff with support in $(0,b)$. In the bulk, and on
+the torus for large $R,w$,
+\[
+ \big|\big\langle[O_a(x)O'_b(y)]^\circ\Omega,F(H)\,v\,\Omega\big\rangle\big|
+ \le C_ve^{-c\sqrt{\max(|x|,|y|)}} .
+\]
+For $z,z'\in[-w/8,w/8]^2$ the matrix elements of $F(H)$ and of $F(H)JJ^*F(H)$
+between $v(z)\Omega$ and $v'(z')\Omega$ differ from those on the torus by at most
+$C_kw^{-k}$ for every $k$, if $w$ is large and $R\ge R(w)$. The constants depend on $v,v'$ and not on $z,z'$.
+\end{proposition}
+\begin{proof}
+For $F(E)=e^{-tE}$ the pairing is a covariance of three functionals at
+the positions $0,x,y$. Two groups of these points have distance at least
+$\frac12\max(|x|,|y|)$. If $0$ is alone, Lemma~\ref{one:lem:pins} bounds the
+covariance. If $x$ or $y$ is alone, the functional there is odd, so its mean is zero, and
+Lemma~\ref{one:lem:pins} applies again. The mean of $v$ is zero. This gives the bound
+$Ce^{-c\max(|x|,|y|)}$ uniformly in $t$. Pass to cutoffs as in the proof of
+Lemma~\ref{one:lem:connected}.
+
+The matrix elements of $F(H)$ are treated like the free part on the torus in Proposition~\ref{one:prop:pairmap}: all
+functionals and their time translates by at most $\sqrt w$ lift to a box with
+spans at most $2w/3$. This gives a negligible error. For the second operator let
+$\kappa_{ab}(x,y)$ be the pairing of the first claim with $v(z)$ in place of $v$, and $\kappa'$ the one with
+$v'(z')$. The matrix element is
+\[
+ \tfrac12\big\langle(D\otimes D')^*\kappa,\,\mathsf S\,(D\otimes D')^*\kappa'\big\rangle ,
+\]
+where $\mathsf S$ is the projection on symmetric functions. Hence it is the integral of
+$\overline{\kappa}\,\kappa'$ against kernels of convolution, products of the Fourier
+transforms of $\Delta\Delta^*$, $\Delta'\Delta'^*$ and $\Delta\Delta'^*$. These are rapidly
+decreasing functions of the relative positions, because $\Delta,\Delta'$ are smooth with compact support. By Poisson
+summation the kernels on the torus are their periodic sums. The functions $\kappa,\kappa'$ are
+negligible unless $x,y$ lie within $w/16$ of $z$, or of $z'$. For these positions
+$\kappa$ on the torus differs from $\kappa$ in the bulk by a negligible amount
+if $R\ge R(w)$, by the argument just given. This includes the means that are subtracted, by the proof of \cite[Lemma~4.2]{Goel211}. By translation invariance on the mesh $\kappa$ depends on $x-z,y-z$ only, so $R(w)$ does not depend on $z$. In the limit $\kappa$ and $\kappa'$ have
+bounded derivatives in $x,y$, because these act on the smooth tests in $O_a$ and $O'_b$. The lattice functions converge to them uniformly for the positions considered. So the sums over the mesh converge to the integrals. The remaining error comes from the periodic sums and from relative positions
+of order $w$. It is at most $C_kw^{-k}$.
+\end{proof}
+
+Nothing in this appendix uses a small coupling or a sign of the interaction. The
+even states that the products do not exhaust are limited to a bounded number per unit
+area. Even particles with masses in $[2m,4m)$ would be among them.
+
+
+\section{Infinite volume and scattering}\label{one:sec:scatter}
+
+Fix $b<4m$ and the pair map $J$ of Section~\ref{one:sec:pairmap}. It is built from the finitely many odd shells below
+$M_*$, where $b-m<M_*<3m$. Let $\cH_1^*\subset\cH_1$ be the space of these shells and $\omega$ the energy on it. So $J$ acts on
+$\Sym^2\cH_1^*$ and $H_0$ is the free pair energy. The \emph{thresholds} are the finitely many sums below $b$ of two odd masses. Let
+$G,F_3$ be cutoffs with supports in $(0,b)$ and values in $[0,1]$, with $G=1$ on $\supp F_3$. Put $F=G^2$ and $X=G(H)J$. All operators act on the even
+subspace orthogonal to the vacuum.
+
+\subsection{Fibers}\label{one:sec:fibers}
+Everything commutes with spatial translations. We decompose over the total
+momentum $P\in\R^2$ and write $A(P)$ for the fibers of an operator $A$.
+In $(\Sym^2\cH_1^*)(P)$ a vector is a function of the relative momentum $k$,
+with particle momenta $P/2\pm k$. On the channel of masses $m_i,m_j$ the
+operator $H_0(P)$ is multiplication by
+$\lambda_{ij}(P,k)=(m_i^2+|P/2+k|^2)^{1/2}+(m_j^2+|P/2-k|^2)^{1/2}$.
+Its gradient in $k$ is the difference of the two velocities. It vanishes at
+one point only, a nondegenerate minimum with value
+$((m_i+m_j)^2+|P|^2)^{1/2}$. In particular $H_0(P)$ is purely absolutely
+continuous.
+
+By Proposition~\ref{one:prop:pairmap}, $J^*\varphi(H)J=\varphi(H_0)+U_\varphi$ for every cutoff $\varphi$ with support in $(0,b)$. The fiber $U_\varphi(P)$ has a kernel $U_\varphi(P;k,k')$ that is smooth in all variables and has
+compact support in $k,k'$. In particular $U_\varphi(P)$
+is trace class with trace norm bounded on bounded sets of $P$. Moreover
+\begin{equation}\label{one:eq:almostiso}
+ X^*X=F(H_0)+U_F\le 1+U_F ,\qquad F=G^2 .
+\end{equation}
+
+By the proof of \cite[Lemma~5.2]{Goel211}, which works on every compact interval of positive masses, the part of the representation with mass in such an
+interval is $L^2(\R^2,dP;\mathcal K)$, where the mass operator $M$
+acts on $\mathcal K$ alone and $H(P)=(M^2+|P|^2)^{1/2}$.
+
+A Poincar\'e invariant subspace of this part is determined by its fibers at almost every $P$ in any given ball $B$. Indeed let $\mathcal V_1,\mathcal V_2$ be two such subspaces whose fibers agree for almost every $P\in B$, and let $\mathcal W$ be the orthogonal
+complement of $\mathcal V_1\cap\mathcal V_2$ in $\mathcal V_1$. It is Poincar\'e invariant. Since $\one_B(\mathbf P)\mathcal V_1=\one_B(\mathbf P)\mathcal V_2$ lies in $\mathcal V_1\cap\mathcal V_2$, we have $\one_B(\mathbf P)\mathcal W=0$. So the joint spectral
+measure of $(H,\mathbf P)$ on $\mathcal W$ vanishes on the set of all $(E,P)$ with $P\in B$, and by invariance on the images of this set under all Lorentz transformations. Every point $(E,P)$ with $E>|P|$ has a boosted image with momentum in the interior of $B$. So the interiors of the
+images cover all these points, and countably many of them suffice. Hence $\mathcal W=0$ and $\mathcal V_1\subset\mathcal V_2$. In the same way $\mathcal V_2\subset\mathcal V_1$.
+
+\subsection{Finite trace per unit area}\label{one:sec:trace}
+\begin{proposition}\label{one:prop:traceclass}
+The fibers $B(P)$ of $B=F_3(H)(1-XX^*)F_3(H)$ are trace class for almost
+every $P$, and $\int\|B(P)\|_1\,dP<\infty$.
+\end{proposition}
+\begin{proof}
+$B(P)=0$ for $|P|>b$. Since $F_3G=F_3$, we have $B=F_3^2(H)-F_3(H)JJ^*F_3(H)$. First consider the negative part. Since $X$ and $X^*$
+have the same singular values, \eqref{one:eq:almostiso} gives
+$\Tr(XX^*-1)_+(P)=\Tr(X^*X-1)_+(P)\le\|U_F(P)\|_1$. As
+$B\ge-F_3(XX^*-1)_+F_3$, this bounds the trace of $B(P)_-$.
+
+For the positive part suppose $\int\Tr B(P)_+\,dP>\kappa$. Then there are $n$
+and measurable fields $e_1,\dots,e_n$, orthonormal or zero at each $P$, with
+values in the positive spectral subspace of $B(P)$ and
+$\sum_i\int\langle e_i,Be_i\rangle dP>\kappa$. Take the lattice
+$\Lambda=a\Z^2$ with $a=\pi/(2b)$. The ball $|P|\le b$ lies in one cell of the dual
+lattice. Put $v_i=(a/2\pi)\int^\oplus e_i(P)\,dP$. The Gram matrix of the
+translates $\{U(x)v_i:x\in\Lambda,\,i\le n\}$ is a compression of a projection.
+So the map $\Xi$ with these columns satisfies $\Xi^*\Xi\le1$, and per lattice
+point the columns contribute
+$\sum_i\langle v_i,Bv_i\rangle>(a/2\pi)^2\kappa$.
+
+Given $\eta>0$, approximate each $v_i$ within $\eta$ by an even local functional as in
+Proposition~\ref{one:prop:localpair}. On the torus its mean is taken in the law of the torus. Use the $N=n(w/(4a)+O(1))^2$ translates in
+$[-w/8,w/8]^2$. As in \cite[(5.2)]{Goel211}, and since the Hilbert--Schmidt norm of $\Xi$ on these columns is at most $N^{1/2}$, replacing the columns changes
+$\Xi^*T\Xi$ by at most $3\eta N$ in trace norm for every contraction $T$ and
+$\eta\le1$. Put the approximating columns on the torus of dyadic side $w$ at a finite scale $R$ and call the map
+$\Xi_w$. The entries of the Gram matrix $\Xi_w^*\Xi_w$ converge to those in infinite volume up to $C_\eta e^{-cw}$ as
+$R\to\infty$, by the proof of \cite[Lemma~4.2]{Goel211} and by \cite[Theorem~2.1]{Goel211}, and, with $B_w=F_3(H_{R,w})(1-X_wX_w^*)F_3(H_{R,w})$, the entries of $\Xi_w^*B_w\Xi_w$ converge to the corresponding entries for $B$ in infinite volume up to $C_\eta w^{-5}$, by Proposition~\ref{one:prop:localpair}. Here $R$ is chosen after $w$, $\eta$ and $n$, so large that all $N^2$ entries have these errors and Theorem~\ref{one:thm:exhaust} holds. Both total errors are at most $N^2C_\eta w^{-5}=o(1)$. Let
+$B'_w=F_3(1-X_wX_w^*)_+F_3$. Then $B_w\le B_w'\le1$, and $\Tr B'_w\le Cw^2$ by Theorem~\ref{one:thm:exhaust} if $R$ is large. So
+\[
+ \Tr\Xi_w^*B_w\Xi_w\le\Tr B'_w+\Tr(\Xi_w^*\Xi_w-1)_+
+ \le Cw^2+3\eta N+o(1).
+\]
+Here we used $\Tr\Xi_w^*B'_w\Xi_w=\Tr (B'_w)^{1/2}\Xi_w\Xi_w^*(B_w')^{1/2}$ and that
+$\|(A+E-1)_+\|_1\le\|E\|_1$ if $A\le1$. Altogether
+\[
+ (w/4a)^2(a/2\pi)^2\kappa\le Cw^2+(3+3\|B\|)\eta N+o(w^2).
+\]
+Divide by $w^2$, let $w\to\infty$ and then $\eta\to0$ with $n$ fixed. This
+bounds $\kappa$ by a constant that depends only on $C$.
+\end{proof}
+
+\subsection{The commutator}\label{one:sec:commutator}
+\begin{lemma}\label{one:lem:commutator}
+Put $\mathsf C=HX-XH_0$. For almost every $P$ there are vectors $c_k(P)$ in the fiber of the
+physical space, smooth in $k$ in norm and of compact support, with
+$\mathsf C(P)f=\int c_k(P)f(k)\,dk$. The norms of all derivatives are bounded for
+$|P|\le b$. In particular $\mathsf C(P)$ is trace class.
+\end{lemma}
+Here $k$ includes the finite channel and spin indices of $(\Sym^2\cH_1^*)(P)$.
+\begin{proof}
+The functions $E^jF(E)$, $j=0,1,2$, are cutoffs with support in $(0,b)$. Write $U_j$ for the
+operator $U_\varphi$ with $\varphi(E)=E^jF(E)$. Since $X=G(H)J$ and $F=G^2$,
+\begin{align*}
+ \mathsf C^*\mathsf C&=J^*H^2F(H)J-J^*HF(H)J\,H_0-H_0\,J^*HF(H)J+H_0\,J^*F(H)J\,H_0\\
+     &=U_2-U_1H_0-H_0U_1+H_0U_0H_0 ,
+\end{align*}
+because the four free terms are $\pm H_0^2F(H_0)$ and cancel. The momentum cutoff in $J$ makes all products
+with $H_0$ bounded. By Section~\ref{one:sec:fibers} the operator $\mathsf C(P)^*\mathsf C(P)$ has a smooth kernel $\kappa_P(k,k')$ of compact support,
+with derivatives bounded for $|P|\le b$. We regard it as a kernel on all of $L^2$ in $k$ and the channels, by composing $\mathsf C(P)$ with the projection on symmetric functions. It is of positive type, so
+$\kappa_P(k,k')=\langle c_k,c_{k'}\rangle$ with $c_k$ the limits of $\mathsf C(P)$, composed with this projection, applied to approximate delta functions at $k$. The $c_k$ have the symmetry of $\Sym^2\cH_1^*$. The limits
+exist in norm, also after differentiation, since all scalar products converge. This gives the first assertions.
+
+Let $\chi$ be a smooth function of compact support that equals one on the support of $c_k$. Then
+\[
+ \mathsf C(P)f=\int\big((1-\Delta_k)c_k\big)\,\big((1-\Delta_k)^{-1}f\big)(k)\,dk .
+\]
+The operator $f\mapsto\int((1-\Delta_k)c_k)f(k)\,dk$ is Hilbert--Schmidt, and one may insert $\chi$ in it. So is
+$\chi(k)(1-\Delta_k)^{-1}$, because $(1+|y|^2)^{-1}$ is square integrable in two dimensions. Hence $\mathsf C(P)$ is trace class.
+\end{proof}
+
+\subsection{The absolutely continuous part}\label{one:sec:ac}
+\begin{proposition}\label{one:prop:ac}
+Let $\mathsf J$ be a compact set of energies on which $F_3=1$. For almost every $P$ the
+limits
+\[
+ W_\pm(P)=\operatorname*{s-lim}_{t\to\pm\infty}e^{itH(P)}X(P)e^{-itH_0(P)}
+\]
+exist, and both map $\one_{\mathsf J}(H_0(P))(\Sym^2\cH_1^*)(P)$ isometrically onto the
+absolutely continuous subspace of $H(P)$ with energies in $\mathsf J$.
+\end{proposition}
+\begin{proof}
+$\mathsf C(P)$ is trace class and $H_0(P)$ is absolutely continuous. Pearson's theorem
+\cite{Pearson}, \cite[Theorem XI.7]{RS3}, applied on the direct sum of the two spaces, gives the limits. Applied to
+$X^*H-H_0X^*=\mathsf C^*$ it also gives the limit of $e^{itH_0}X^*e^{-itH}$ on
+the absolutely continuous subspace of $H(P)$. By \eqref{one:eq:almostiso}
+\[
+ \|Xe^{-itH_0}f\|^2=\langle f,F(H_0)f\rangle+
+ \langle e^{-itH_0}f,U_Fe^{-itH_0}f\rangle\longrightarrow\|f\|^2
+\]
+for $f$ with energies in $\mathsf J$, since $U_F(P)$ is compact. The intertwining
+relation puts the range into the absolutely continuous subspace.
+
+For the converse let $\xi$ be a vector in that subspace with energies in $\mathsf J$ and
+$\xi_t=e^{-itH}\xi$. Then $\xi_t\to0$ weakly and $F_3\xi_t=\xi_t$. Since
+$B(P)$ is compact,
+$\|\xi\|^2-\|X^*\xi_t\|^2=\langle\xi_t,B\xi_t\rangle\to0$. Hence
+\[
+ \|\xi_t-XX^*\xi_t\|^2\le\|\xi\|^2-2\|X^*\xi_t\|^2+\|X^*\xi_t\|^2
+ +\langle X^*\xi_t,U_FX^*\xi_t\rangle\longrightarrow0,
+\]
+because $X^*\xi_t\to0$ weakly as well. Let $f$ be the limit of $e^{itH_0}X^*\xi_t$ as $t\to\pm\infty$. By intertwining
+$f$ has energies in $\mathsf J$, and $\|\xi-e^{itH}Xe^{-itH_0}f\|\to0$. So $\xi=W_\pm f$.
+\end{proof}
+
+\subsection{The remaining spectrum}\label{one:sec:singular}
+\begin{proposition}\label{one:prop:singular}
+On masses below $b'<b$ the singular part of the mass operator in the even
+sector is a sum of mass shells of finite multiplicity. Their masses can
+accumulate only at thresholds. There is no singular continuous mass spectrum.
+\end{proposition}
+\begin{proof}
+Let $E_s$ project on the singular subspace of $M$. It acts on $\mathcal K$. Let
+$K\subset[2m,b']$ be a compact interval without thresholds and $E_K=\one_K(M)$. Choose
+$\rho>0$ so small and the cutoffs such that $F_3=1$ at the energies
+$(\mu^2+|P|^2)^{1/2}$, $\mu\in K$, $|P|\le\rho$. We show that
+$Q=X^*E_sE_K$ satisfies
+\begin{equation}\label{one:eq:Qhs}
+ \operatorname*{ess\,sup}_{|P|\le\rho}\|Q(P)\|_{\rm HS}<\infty .
+\end{equation}
+Then Proposition~\ref{one:prop:traceclass} and
+\[
+ \Tr E_sE_K(P)=\Tr E_sE_KB(P)E_sE_K+\|Q(P)\|_{\rm HS}^2
+\]
+show that the left side is integrable over $|P|\le\rho$. It is the dimension of
+$E_sE_K\mathcal K$, independent of $P$, so it is finite. This proves the
+proposition on $K$. The thresholds are finitely many points. A singular continuous measure does not charge them, and
+the multiplicity of an eigenvalue at a threshold is bounded at the end of the proof.
+
+Fix $P$ such that Proposition~\ref{one:prop:traceclass} and Lemma~\ref{one:lem:commutator} apply, omit it from the notation and identify $E_sE_K\cH(P)$ with
+$L^2(d\nu;\ell^2)$, where $\nu$ is a singular measure on the compact
+interval $K'$ of energies and $H$ is multiplication by $E$. If necessary the values lie in subspaces of
+$\ell^2$ depending on $E$. For a vector $c$ in the fiber let $c(E)$ be the value at $E$ of its projection $E_sE_Kc$. So $\int|c(E)|^2d\nu(E)\le\|c\|^2$. From $X^*H-H_0X^*=\mathsf C^*$ we get
+\begin{equation}\label{one:eq:Qeq}
+ QH-H_0Q=\mathsf C^*E_sE_K,\qquad (\mathsf C^*\xi)(k)=\langle c_k,\xi\rangle .
+\end{equation}
+
+\emph{Off shell.} Let $I\subset K'$ be an interval. On relative momenta with $\lambda(k)$ at
+positive distance from $I$,
+\begin{equation}\label{one:eq:offshell}
+ (Q\xi)(k)=\int_I\frac{\langle c_k(E),\xi(E)\rangle}{E-\lambda(k)}\,d\nu(E)
+ \qquad(\xi\in\one_I(H)E_sE_K\cH).
+\end{equation}
+Indeed the right side solves \eqref{one:eq:Qeq} there. The difference of two solutions intertwines
+$H$ on $I$ with $H_0$ on a disjoint closed set of energies, so it vanishes.
+
+\emph{On shell.} Near $K'$ use, on each channel with threshold below $K$, the coordinates
+$(\lambda,\theta)$ with $\lambda=\lambda_{ij}(k)$ and an angle $\theta$. They are smooth with bounded Jacobians,
+since $K$ contains no threshold. For a smooth function $g(\theta)$ let $c_\lambda$ be the integral over $\theta$ of
+$c_k$ against $g$ and the square root of the Jacobian. This is a smooth curve in $\cH(P)$, and by
+Cauchy--Schwarz the pairing of $Q\xi$ with $g$ has square integral in $\lambda$ at most $C\|\xi\|^2$. Let $I$ be the part in $K'$ of an interval of length
+$\epsilon$ with center $\lambda_0\in K'$, with $\epsilon$ so small that $[\lambda_0,\lambda_0+2\epsilon]$ stays in the range of these coordinates, and put $\xi=\one_I(H)E_sE_Kc_{\lambda_0}$. For
+$\lambda\in[\lambda_0+\epsilon,\lambda_0+2\epsilon]$ the values $E-\lambda$ on $I$ have one sign and size between
+$\epsilon/2$ and $5\epsilon/2$. Replacing $c_\lambda$ by $c_{\lambda_0}$ in \eqref{one:eq:offshell} costs at most
+$(2/\epsilon)\cdot2\epsilon\,C\|\xi\|$. Hence the pairing is at least
+$2\|\xi\|^2/(5\epsilon)-C\|\xi\|$ in absolute value on an interval of length $\epsilon$, and
+\[
+ \sqrt\epsilon\,\Big(\frac{2\|\xi\|^2}{5\epsilon}-C\|\xi\|\Big)\le C\|\xi\|,
+ \qquad\text{so}\qquad \int_I|c_{\lambda_0}(E)|^2d\nu(E)=\|\xi\|^2\le C\epsilon .
+\]
+The curve is continuously differentiable with values in $L^2(d\nu;\ell^2)$. So for $\nu$-almost every $E$ the function
+$\lambda\mapsto c_\lambda(E)$ has an absolutely continuous version with square integrable derivative. This defines
+$c_E(E)$, and
+\[
+ \int_I|c_E(E)-c_{\lambda_0}(E)|^2d\nu(E)\le
+ \epsilon\int_I\!d\lambda\int_I|\partial_\lambda c_\lambda(E)|^2d\nu(E)\le C\epsilon^2 .
+\]
+Thus the measure $|c_E(E)|^2d\nu(E)$ on $K'$ gives mass at most $C\epsilon$ to each
+small interval of length $\epsilon$ with center in $K'$. Every set of Lebesgue measure zero in $K'$ can be covered by such intervals with arbitrarily small total length. It is absolutely continuous with respect to Lebesgue measure
+and also with respect to the singular measure $\nu$. So it is zero, and $c_E(E)=0$ for
+$\nu$-almost every $E$. Letting $g$ run through an orthonormal basis of
+smooth functions of $\theta$, we obtain $c_{(E,\theta)}(E)=0$ for almost all $(E,\theta)$.
+
+\emph{Hilbert--Schmidt bound.} Define an operator $Q'$ by the kernel
+$c_k(E)/(E-\lambda(k))$. Hardy's inequality on both sides of the zero $\lambda=E$ gives, near $K'$,
+\[
+ \iint\!d\theta\,d\nu(E)\int\frac{|c_{(\lambda,\theta)}(E)|^2}{(\lambda-E)^2}\,d\lambda
+ \le C\int\!d\theta\int\!\big(\|\partial_\lambda c_{(\lambda,\theta)}\|^2+\|c_{(\lambda,\theta)}\|^2\big)d\lambda<\infty .
+\]
+Here the integrals over $\nu$ on the right side are at most the squared norms in $\cH(P)$, whatever the multiplicity of $H$ is.
+At all other relative momenta $|\lambda(k)-E|$ is bounded below. So $Q'$ is Hilbert--Schmidt, uniformly for
+$|P|\le\rho$ by Lemma~\ref{one:lem:commutator}. It solves \eqref{one:eq:Qeq}. The difference $Q-Q'$ is bounded and intertwines a
+singular with an absolutely continuous operator. The spectral measure of $(Q-Q')\xi$ is absolutely continuous with respect to $\nu$ and to
+Lebesgue measure, hence zero. Thus $Q=Q'$, which proves \eqref{one:eq:Qhs}.
+
+\emph{At a threshold.} It remains to bound the multiplicity of an eigenvalue $\mu_0$ of $M$ that is a threshold. Choose $\rho>0$ and the cutoffs
+such that $F_3=1$ near the energies $E_0(P)=(\mu_0^2+|P|^2)^{1/2}$ for $|P|\le\rho$, and fix $P$ in this ball with $B(P)$ trace class for which Lemma~\ref{one:lem:commutator} applies. Let
+$\mathcal N$ be the eigenspace in the fiber, with projection $E_{\mathcal N}$, and put
+$Q_{\mathcal N}=X^*E_{\mathcal N}$. As in \eqref{one:eq:Qeq}, for $\xi\in\mathcal N$
+\[
+ (Q_{\mathcal N}\xi)(k)=\frac{\langle c_k,\xi\rangle}{E_0-\lambda(k)}\quad\text{almost everywhere,}
+\]
+and this is square integrable. On a channel with threshold $\mu_0$ we have $|\lambda(k)-E_0|\asymp|k-k_0|^2$ near the minimum $k_0$. Neither
+$|k|^{-4}$ nor $|k|^{-2}$ is integrable at zero in two dimensions.
+So $\langle c_{k},\xi\rangle$ and its gradient vanish at $k_0$ for every $\xi\in\mathcal N$, and by smoothness in norm
+$\|E_{\mathcal N}c_k\|\le C|k-k_0|^2$. On the other channels square integrability gives $\langle c_k,\xi\rangle=0$ where $\lambda(k)=E_0$, and Hardy's inequality
+applies to $E_{\mathcal N}c_k$ as before. So $Q_{\mathcal N}$ is Hilbert--Schmidt. Since
+$E_{\mathcal N}=E_{\mathcal N}B(P)E_{\mathcal N}+Q_{\mathcal N}^*Q_{\mathcal N}$, the dimension of $\mathcal N$ is finite.
+\end{proof}
+
+\subsection{The wave operators are those of Haag and Ruelle}\label{one:sec:HR}
+We first extend \cite[Proposition~5.4]{Goel211} from shells below $2m$ to all odd shells below $3m$. Use odd polynomials $B$ in
+that construction. The proof there uses the mass range in three places. First, the momentum transfer of
+$B_t$ must meet the spectrum of $B\Omega$ only on the chosen shell. For odd $B$ only the odd spectrum matters, and there the shells below $3m$ are isolated. Second, the vectors
+$B_t\Omega$ must be dense in the shell. They are, since the odd parts of local polynomials applied to $\Omega$ are dense in the odd space. Third, one needs the pair identity
+\cite[(5.4)]{Goel211}, that $B_{i,t}^*B_{j,t}\Omega$ is a multiple of $\Omega$. This vector is even, and its transfer $k-l$ is a difference of two transfers near odd
+shells below $3m$. Here $k\cdot l=k^0l^0-\mathbf k\cdot\mathbf l$ and $k^2=k\cdot k$. For future timelike $k,l$ one has $k\cdot l\ge\sqrt{k^2}\sqrt{l^2}$. So $(k-l)^2\le(\sqrt{k^2}-\sqrt{l^2})^2<(2m)^2$ for transfers sufficiently close to the shells. An even vector orthogonal to $\Omega$ has mass at least $2m$, so only the vacuum remains. So the common mass interval in that proof may have any length less than $2m$.
+All other steps, in particular the rapid decay of commutators for disjoint velocities and the proof of Poincar\'e covariance, use only the shapes of the shells. We write
+$\Omega^{\rm HR}_\pm$ for the resulting Poincar\'e covariant isometries from the symmetric Fock space over the space $\cH_1$ of all odd shells below $3m$. On the shells below $2m$ they are the maps of \cite{Goel211}, since the limits depend only on the one-particle vectors $B_{i,t}\Omega$ and not on the choice of the operators. Indeed, if $\tilde B_{1,t}\Omega=B_{1,t}\Omega$, then $(B_{1,t}-\tilde B_{1,t})B_{2,t}\Omega$ is equal to $B_{2,t}(B_{1,t}-\tilde B_{1,t})\Omega=0$ up to $O_N(|t|^{-N})$, because the velocities are disjoint.
+
+\paragraph{Groups of fields.}
+Write $\tilde\phi(k)$, $k=(e,p)$, for the Fourier transform of the Wightman field, normalized to add energy $e$ and momentum $p$. Let two groups of $r_1$ and $r_2$ fields be
+given, where $r_1$ and $r_2$ are odd, with total transfers $K_i=(E_i,P_i)$. For a Schwartz function $\mathcal M$ of all transfers put
+\[
+ \Phi_{12}(\mathcal M)=\int\mathcal M(k)\,\tilde\phi(k_1)\cdots\tilde\phi(k_{r_1})\,
+     \tilde\phi(k_{r_1+1})\cdots\tilde\phi(k_{r_1+r_2})\,\Omega\,dk ,
+\]
+and let $\Phi_{21}(\mathcal M)$ be the same with the second group on the left of the first. Both norms are bounded by a fixed Schwartz seminorm
+of $\mathcal M$, since the squared norms are values of tempered Wightman distributions. Let $\omega_1,\omega_2$ be the energy functions of two odd shells and
+\[
+ \mathcal M_t(k)=\mathcal M(k)\,e^{it(E_1-\omega_1(P_1))+it(E_2-\omega_2(P_2))} .
+\]
+
+\begin{lemma}\label{one:lem:swap}
+Suppose $\mathcal M$ vanishes unless $P_i$ lies in a compact set $S_i$, and the velocity sets $V_i=\nabla\omega_i(S_i)$ are
+disjoint. Then $\|\Phi_{12}(\mathcal M_t)-\Phi_{21}(\mathcal M_t)\|=O_N(|t|^{-N})$ for every $N$.
+\end{lemma}
+\begin{proof}
+In position space use a common translation $z_i\in\R^3$ for each group and differences $\zeta$ within the groups. The Fourier phase of $\mathcal M_t$ is stationary in $K_1,K_2$
+only if $z_i\in t(1,V_i)$. Away from the $\varepsilon|t|$-neighborhoods of these sets, and for $|\zeta|\ge\varepsilon|t|$, repeated
+integration by parts bounds the test function by $C_N(1+|t|+|z|+|\zeta|)^{-N}$, with all derivatives. After a smooth cutoff on the scale $|t|$ this part has Schwartz seminorms
+$O_N(|t|^{-N})$, and so have its contributions to $\Phi_{12}$ and $\Phi_{21}$. On the rest every point of the first group and every point of the
+second have time difference at most $C\varepsilon|t|$ and spatial distance at least $(\operatorname{dist}(V_1,V_2)-C\varepsilon)|t|$. For small $\varepsilon$ they are spacelike separated, and the
+two groups commute by locality.
+\end{proof}
+
+This lemma lets us use the spectrum on either group. In $\Phi_{12}$ the second group acts on the vacuum, in $\Phi_{21}$ the first one does. In both cases it consists of an odd number of fields, so
+it creates only odd states.
+
+\begin{proposition}\label{one:prop:HR}
+On $\Sym^2\cH_1^*$ one has $W_\pm=G(H)\Omega^{\rm HR}_\pm$, with upper sign for $t\to+\infty$. In particular $W_\pm=\Omega^{\rm HR}_\pm$ on vectors with energies where $G=1$.
+\end{proposition}
+\begin{proof}
+Here $W_\pm$ is the strong limit of $e^{itH}Xe^{-itH_0}$. By dominated convergence it exists and has the fibers $W_\pm(P)$. We compute it on a dense set.
+Both sides are bounded and linear, and both vanish on functions supported where a one-particle energy exceeds $b-m$. For $W_\pm$ this follows from
+$\|Xe^{-itH_0}f\|^2\to\langle f,F(H_0)f\rangle$. So we may take momenta where the cutoff $\zeta$ in the dressing is one, and the symmetrization of $h_1\otimes h_2$, where $h_i$ is a packet on the shell of a single mass with energy function $\omega_i$, with values in the multiplicity space of this mass, with smooth momentum
+profile of compact support $S_i$, the velocity sets are disjoint, and $h_i=B_{i,t}\Omega$ for some Haag--Ruelle operators as above with the same velocity sets. Such vectors do have smooth momentum profiles:
+the generators of boosts act on the Schwartz tests in $B_{i,t}$, so the boost argument in the proof of Lemma~\ref{one:lem:span} applies. They span a dense set.
+
+\emph{The multiplier.} In this proof we use the formula \eqref{one:eq:pairmap} for $J$ also on $h_1\otimes h_2$ and on $h_2\otimes h_1$ separately. Their mean is the symmetrization. The functionals $O_a$ are sums of products of smears in disjoint time slabs, and all fields of the second factor $O'_b$ of a
+pair lie at larger times than those of the first. So the pair is a sum of terms with fields at times $0<\tau_1<\dots<\tau_n$, with fixed positive lower bounds on $\tau_1$ and on all differences. The fields of the first factor come first. By
+the reconstruction theorem such a vector is an integral over the times of products of fields at time zero, smeared in space, with a factor $e^{-(\tau_l-\tau_{l-1})H}$, $\tau_0=0$, in front of the $l$th field. Let $\theta$ be smooth, equal to one on $[-\frac12,\infty)$ and to zero on
+$(-\infty,-1]$. Since $H\ge0$, each factor is $\psi_\tau(H)$ with the Schwartz function $\psi_\tau(s)=e^{-\tau s}\theta(s)$, that is, an integral of $e^{iuH}$ against a Schwartz function of $u$. So the vector is $\Phi_{12}$ with the Schwartz multiplier
+\[
+ \int\prod_l\theta(s_l)\,e^{-(\tau_l-\tau_{l-1})s_l}\,(\cdots)\,d\tau,\qquad s_l=e_l+e_{l+1}+\dots+e_n ,
+\]
+where the dots stand for the transforms of the tests in space at the times $\tau_l$. Here $s_l$ is an energy of the theory. The packet and the dressing are smooth functions of $P_1,P_2$. The operator $e^{itH}$ multiplies by
+$e^{it(E_1+E_2)}$, and $G(H)$ by $G(E_1+E_2)$. Since $G(0)=0$, the vacuum part drops out. Hence
+\[
+ e^{itH}Xe^{-itH_0}(h_1\otimes h_2)=2^{-1/2}\,\Phi_{12}(\mathcal M_t)
+\]
+with a finite sum of Schwartz functions $\mathcal M$ as in Lemma~\ref{one:lem:swap}.
+
+\emph{Reduction to the shells.} We write $\simeq$ for equality up to $O_N(|t|^{-N})$ in norm. In $\Phi_{12}$ the second group acts on the vacuum, and $E_2$ is the energy of an odd state. Choose $\delta\in(0,m)$ with $b-m+\delta<M_*$ and a smooth function $\chi_1$ that is one on $[m-\frac\delta2,\infty)$ and zero on $(-\infty,m-\delta]$. So we may first multiply $\mathcal M$ by $\chi_1(E_2)$. After this $E_2\ge m-\delta$ on the support of $\mathcal M$, also when the groups are exchanged. The part of $\mathcal M$ with the factor
+$1-\chi_1(E_1)$ vanishes in $\Phi_{21}$, so it is $\simeq0$ in $\Phi_{12}$, and we may multiply $\mathcal M$ by $\chi_1(E_1)$ too. Because $E_1+E_2<b$ on the support of $G$, only transfers
+$E_i\le b-m+\delta<M_*$ remain. So only the shells of $\cH_1^*$ matter. Let $\mu_1<\dots<\mu_s$ be their distinct masses. Shells of different masses are disjoint. Take smooth functions $\theta_j(E,P)$, $j\le s$, with disjoint supports, equal to one near the shell of mass $\mu_j$ over the relevant compact set of momenta. All species of this mass are kept together. The part of $\mathcal M$ where
+$1-\sum_j\theta_j(K_2)$ enters vanishes in $\Phi_{12}$, and the corresponding part for $K_1$ vanishes in $\Phi_{21}$. So $\mathcal M$ may be multiplied by $\theta_i(K_1)\theta_j(K_2)$ and summed over $i,j$.
+
+Next we separate the two groups. For the fields of the first group $s_l=s'_l+E_2$, where $s'_l$ is the partial sum within that group. Since $E_2$ is bounded and positive on the support, replacing $\theta(s'_l+E_2)$ by $\theta(s'_l)$ keeps the
+multiplier in the Schwartz class. In $\Phi_{21}$ the first group acts on the vacuum, $s'_l\ge0$, and both factors are one. So the replacement is $\simeq0$ in $\Phi_{12}$. What remains is
+\[
+ \Phi_{12}(\mathcal M_t)\simeq G(H)\sum_{i,j}\mathfrak A^i_{1,t}\,\mathfrak A^j_{2,t}\,\Omega ,
+\]
+where $\mathfrak A^i_{1,t}$ and $\mathfrak A^j_{2,t}$ are smeared products of the fields of one group each, including the sum over the functionals $O_a$ with the dressing of $h_1$ or $h_2$, and with transfers near the shells of masses $\mu_i$ and $\mu_j$. By the choice
+of the dressing, the component of the created vector in $\cH_1^*$ is $h_1$, before the phase is applied. It lies on a single mass shell. So $\mathfrak A^i_{1,t}\Omega$ is $h_1$ if $\mu_i$ is the mass of $h_1$ and zero otherwise, for all $t$. In the first case the phase is one on the shell. The same holds for the second group with its own dressing. The terms with a wrong mass $\mu_j$ vanish, those with a wrong mass $\mu_i$ are $\simeq0$ after exchanging the groups.
+
+\emph{Comparison.} Let $\mathfrak A_{1,t},\mathfrak A_{2,t}$ be the two remaining operators. Then
+$(\mathfrak A_{2,t}-B_{2,t})\Omega=0$, and Lemma~\ref{one:lem:swap} for the pair $\mathfrak A_{1,t}-B_{1,t}$ and $\mathfrak A_{2,t}$ gives
+\[
+ \mathfrak A_{1,t}\mathfrak A_{2,t}\Omega-B_{1,t}B_{2,t}\Omega
+ =(\mathfrak A_{1,t}-B_{1,t})\mathfrak A_{2,t}\Omega\simeq\mathfrak A_{2,t}(\mathfrak A_{1,t}-B_{1,t})\Omega=0 .
+\]
+Here the $B_{i,t}$ are finite sums of smeared products of an odd number of fields with the same phases, so the lemma applies. By the Haag--Ruelle construction $B_{1,t}B_{2,t}\Omega$ converges to $\Omega^{\rm HR}_\pm$ applied to $2^{1/2}$ times the
+symmetrization of $h_1\otimes h_2$. The factor $2^{-1/2}$ in $J$ cancels this normalization. The other order of the two packets has the same limit. So the limit of $e^{itH}Xe^{-itH_0}$ on the symmetrized packet is $G(H)\Omega^{\rm HR}_\pm$ applied to it. If the packet has energies where
+$G=1$, then $G(H)\Omega^{\rm HR}_\pm=\Omega^{\rm HR}_\pm G(H_0)=\Omega^{\rm HR}_\pm$ on it.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{one:thm:main} and Corollary~\ref{one:cor:main}}\label{one:sec:proofmain}
+Let $2m<b'<4m$. Choose $b\in(b',4m)$ and the pair map $J$ for this $b$. For small $\rho>0$ there are cutoffs with $F_3=G=1$ at all energies $(\mu^2+|P|^2)^{1/2}$
+with $2m\le\mu\le b'$ and $|P|\le\rho$. A pair of odd particles with total mass below $b$ has both masses below $b-m<M_*$, so $\Sym^2\cH_1^*$ contains all pairs from $\cH_1$ with total mass
+below $b'$. The absolutely continuous part of the even sector with masses below $b'$ and the range of
+$\Omega^{\rm HR}_\pm$ on these pairs are both Poincar\'e invariant. By Propositions~\ref{one:prop:ac} and \ref{one:prop:HR} their fibers agree for almost every
+$P$ with $|P|\le\rho$. By Section~\ref{one:sec:fibers} they are equal. Proposition~\ref{one:prop:singular} describes the orthogonal complement as a sum of mass shells. The number $b'<4m$ is arbitrary, and the maps $\Omega^{\rm HR}_\pm$ do not depend on $b$. This proves the assertion on the
+even sector. The odd sector below $3m$ consists of mass shells by \cite[Proposition~2.1]{Goel223}. Finally $\Omega^{\rm HR}_+$ and $\Omega^{\rm HR}_-$ are isometric, and on the pairs from $\cH_1$ with total mass below $4m$ they have the same range. So $(\Omega^{\rm HR}_+)^*\Omega^{\rm HR}_-$ is unitary on these pairs, as Corollary~\ref{one:cor:main} says. \qed
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
-\bibitem{Goel211} D. Goel, \emph{Stable Particles and Scattering States Proven in the 3D Ising Scaling Limit}, Zenodo, \href{https://doi.org/10.5281/zenodo.25586882}{doi:10.5281/zenodo.25586882} (2026).
-\bibitem{Goel223} D. Goel, \emph{Particles Proven to Scatter in 3D Ising Field Theory}, Zenodo, \href{https://doi.org/10.5281/zenodo.25548885}{doi:10.5281/zenodo.25548885} (2026).
-\bibitem{PartOne} D. Goel, \emph{Particles Account for Every State Below the Three-Particle Threshold in 3D Ising Field Theory}, Zenodo, \href{https://doi.org/10.5281/zenodo.25594796}{doi:10.5281/zenodo.25594796} (2026).
+\bibitem{Goel211} D. Goel, \emph{Stable Particles and Scattering States Proven in the 3D Ising Scaling Limit}, Zenodo, \href{https://doi.org/10.5281/zenodo.25438636}{doi:10.5281/zenodo.25438636} (2026).
+\bibitem{Goel223} D. Goel, \emph{Particles Proven to Scatter in 3D Ising Field Theory}, Zenodo, \href{https://doi.org/10.5281/zenodo.25446359}{doi:10.5281/zenodo.25446359} (2026).
 \bibitem{Therm} D. Goel, \emph{Thermal critical exponents and hyperscaling proved for 3D Ising magnets}, Hexagon 2612.03280v1 (2026).
 \bibitem{Huang} T.~C. Huang, \emph{Construction of the three-dimensional Ising conformal field theory}, Hexagon 2612.02399v2 (2026).
 \bibitem{KleinLandau} A. Klein and L.~J. Landau, \emph{Construction of a unique self-adjoint generator for a symmetric local semigroup}, J. Funct. Anal. \textbf{44} (1981), 121--137.
 \bibitem{Enss} V. Enss, \emph{Asymptotic completeness for quantum mechanical potential scattering. I. Short range potentials}, Comm. Math. Phys. \textbf{61} (1978), 285--291.
-\bibitem{LiuIsing} J. Liu, manuscripts in the public repository \texttt{github.com/69hhhh/ising\_spec} (December 2026), examined there together with J. Jiang, Z. Wang and S. Lang.
 \bibitem{SigalSoffer} I.~M. Sigal and A. Soffer, \emph{The $N$-particle scattering problem: asymptotic completeness for short-range systems}, Ann. of Math. \textbf{126} (1987), 35--108.
 \bibitem{Graf} G.~M. Graf, \emph{Asymptotic completeness for $N$-body short-range quantum systems: a new proof}, Comm. Math. Phys. \textbf{132} (1990), 73--101.
 \bibitem{Derezinski} J. Derezi\'nski, \emph{Asymptotic completeness of long-range $N$-body quantum systems}, Ann. of Math. \textbf{138} (1993), 427--476.
@@ -1803,6 +3271,24 @@ This work was done overwhelmingly by AI models, under author's supervision and s
 \bibitem{Dybalski} W. Dybalski, \emph{Haag--Ruelle scattering theory in presence of massless particles}, Lett. Math. Phys. \textbf{72} (2005), 27--38.
 \bibitem{Duell} M. Duell, \emph{Strengthened Reeh--Schlieder property and scattering in quantum field theories without mass gaps}, Comm. Math. Phys. \textbf{352} (2017), 935--966.
 \bibitem{DybalskiGerardB} W. Dybalski and C. G\'erard, \emph{A criterion for asymptotic completeness in local relativistic QFT}, Comm. Math. Phys. \textbf{332} (2014), 1167--1202.
-
+\bibitem{Hot} D. Goel, \emph{3D Ising Field Theory Proven Unique with a Mass Gap Above the Curie Point}, Zenodo, \href{https://doi.org/10.5281/zenodo.25438018}{doi:10.5281/zenodo.25438018} (2026).
+\bibitem{OSI} K. Osterwalder and R. Schrader, \emph{Axioms for Euclidean Green's functions}, Comm. Math. Phys. \textbf{31} (1973), 83--112.
+\bibitem{OSII} K. Osterwalder and R. Schrader, \emph{Axioms for Euclidean Green's functions II}, Comm. Math. Phys. \textbf{42} (1975), 281--305.
+\bibitem{Pearson} D.~B. Pearson, \emph{A generalization of the Birman trace theorem}, J. Funct. Anal. \textbf{28} (1978), 182--186.
+\bibitem{RS3} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics III: Scattering Theory}, Academic Press, New York, 1979.
+\bibitem{SpencerZirilli} T. Spencer and F. Zirilli, \emph{Scattering states and bound states in $\lambda\mathcal P(\varphi)_2$}, Comm. Math. Phys. \textbf{49} (1976), 1--16.
+\bibitem{DimockEckmann} J. Dimock and J.-P. Eckmann, \emph{Spectral properties and bound-state scattering for weakly coupled $\lambda P(\varphi)_2$ models}, Ann. Physics \textbf{103} (1977), 289--314.
+\bibitem{CombescureDunlop} M. Combescure and F. Dunlop, \emph{Three body asymptotic completeness for $P(\varphi)_2$ models}, Comm. Math. Phys. \textbf{85} (1982), 381--418.
+\bibitem{IagolnitzerMagnen} D. Iagolnitzer and J. Magnen, \emph{Asymptotic completeness and multiparticle structure in field theories. II. Theories with renormalization: the Gross--Neveu model}, Comm. Math. Phys. \textbf{111} (1987), 81--100.
+\bibitem{BrosIagolnitzer} J. Bros and D. Iagolnitzer, \emph{Universality of low-energy scattering in three-dimensional field theory}, arXiv:hep-th/9812146 (1998).
+\bibitem{DuellDybalski} M. Duell and W. Dybalski, \emph{Asymptotic completeness in a class of massive wedge-local quantum field theories in any dimension}, Comm. Math. Phys. (2023), \href{https://doi.org/10.1007/s00220-023-04690-0}{doi:10.1007/s00220-023-04690-0}.
+\bibitem{DybalskiGerardA} W. Dybalski and C. G\'erard, \emph{Towards asymptotic completeness of two-particle scattering in local relativistic QFT}, Comm. Math. Phys., \href{https://doi.org/10.1007/s00220-013-1831-x}{doi:10.1007/s00220-013-1831-x}.
+\bibitem{LuscherII} M. L\"uscher, \emph{Volume dependence of the energy spectrum in massive quantum field theories. II. Scattering states}, Comm. Math. Phys. \textbf{105} (1986), 153--188.
+\bibitem{LuscherTorus} M. L\"uscher, \emph{Two-particle states on a torus and their relation to the scattering matrix}, Nuclear Phys. B \textbf{354} (1991), 531--578.
+\bibitem{BuchholzWichmann} D. Buchholz and E.~H. Wichmann, \emph{Causal independence and the energy-level density of states in local quantum field theory}, Comm. Math. Phys. \textbf{106} (1986), 321--344.
+\bibitem{OpenAIOthree} OpenAI, \emph{An isolated particle pole for the two-dimensional $O(3)$ spin field}, OpenAI Mathematics manuscript collection, October 4, 2026.
+\bibitem{JiangKlausen} J. Jiang and F.~R. Klausen, \emph{An upper gap for the near-critical planar Ising model}, arXiv:2612.28882v1 (2026).
+\bibitem{PartEight} D. Goel, \emph{A Magnetic Field Leaves Only Particles in the 3D Ising Scaling Limit}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25604669}{doi:10.5281/zenodo.25604669} (2026).
+\bibitem{PartNine} D. Goel, \emph{Ordered 3D Ising Magnets Become a Gapped Quantum Field Theory Made Only of Particles}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25605182}{doi:10.5281/zenodo.25605182} (2026).
 \end{thebibliography}
 \end{document}
