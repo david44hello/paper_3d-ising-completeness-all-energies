@@ -1,0 +1,177 @@
+version: v0.4
+project:
+  name: >-
+    Every state at every energy is made of particles in the scaling limit of the three-dimensional Ising model, given cited results
+  description: >-
+    Assuming a sequence of temperatures tending to the critical one from above (S : ScalingSequence) and a massive scaling
+    limit (T : ScalingLimit S, a relativistic quantum field theory in 2 + 1 dimensions; its existence is Theorems 1.1(a) and
+    2.1 of the first cited paper, not proved in Lean), together with LimitInputs T and WignerRealization T, we prove two main
+    results. (asymptotic_completeness) Theorem 1.1: the scattering states of the particles exist for large positive
+    and for large negative times, as limits of products of localized states of the single particles, and each of the two
+    families spans the whole Hilbert space. The mass operator has no singular continuous spectrum. (masses_accumulate)
+    Corollary 6.16: near a number that is not a sum of at least two masses of particles lie only finitely many
+    masses, each with finite multiplicity (equal to the dimension of its eigenspace in the space at rest). A particle state
+    is an eigenvector of the mass operator that is orthogonal to the vacuum, or a limit of sums of such vectors.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, hep-th, math.PR]
+  msc2020: [81U99, 82B20, 81T10, 81T25]
+sources:
+- title: "Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25599031
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25599031
+  relationship: formalizes
+  note: >-
+    Preprint, version 2 (2026). The numbers of the compared statements are those of version 2.
+- title: "Stable Particles and Scattering States Proven in the 3D Ising Scaling Limit"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25438636
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25438636
+  relationship: background
+  note: >-
+    The Ising-specific facts in ScalingLimit (existence of the scaling limit, lattice convergence, diverging scale, positive
+    sharp mass gap, spin symmetry, and field_laplace; Theorems 1.1(a) and 2.1, Section 5.1), and the hypotheses
+    ExteriorComparison, CylinderComparison (Lemma 4.2, in the stronger form that its proof gives: the quotient of the two laws
+    on a box is 1 + O(e^(-cw))), MassiveScales and EuclideanInvariance.
+- title: "Thermal critical exponents and hyperscaling proved for 3D Ising magnets"
+  authors: [Dave Goel]
+  type: paper
+  location: "Hexagon 2612.03280v1 (2026)"
+  relationship: background
+  note: >-
+    The hypotheses CriticalScales and OscillationAfterObservations (in the relative-oscillation, finite-graph form of
+    Lemma 2.4 with (2.3), up to the critical point).
+- title: "Construction of the three-dimensional Ising conformal field theory"
+  authors: [T. C. Huang]
+  type: paper
+  location: "Hexagon 2612.02399v2 (2026)"
+  relationship: background
+  note: >-
+    The hypotheses ExtremalAssignments, ConditionalOdds and MomentKernels.
+- title: "Construction of a unique self-adjoint generator for a symmetric local semigroup"
+  authors: [Abel Klein, Lawrence J. Landau]
+  type: paper
+  location: "J. Funct. Anal. 44 (1981), 121-137"
+  relationship: background
+  note: >-
+    The hypothesis KleinLandau.
+- title: "Axioms for Euclidean Green's functions I and II"
+  authors: [Konrad Osterwalder, Robert Schrader]
+  type: paper
+  location: "Comm. Math. Phys. 31 (1973), 83-112, and 42 (1975), 281-305"
+  relationship: background
+  note: >-
+    The reconstruction theorem underlying the relativistic QFT properties in ScalingLimit (combined with the Ising-specific
+    construction from the first background paper).
+- title: "On unitary representations of the inhomogeneous Lorentz group"
+  authors: [Eugene P. Wigner]
+  type: paper
+  location: "Ann. of Math. (2) 40 (1939), 149-204"
+  relationship: background
+  note: >-
+    Wigner's realization of massive representations of the Poincaré group, used in WignerRealization (in 2 + 1 dimensions
+    with little group SO(2)).
+- title: "Imprimitivity for representations of locally compact groups. I"
+  authors: [George W. Mackey]
+  type: paper
+  location: "Proc. Nat. Acad. Sci. U.S.A. 35 (1949), 537-545"
+  relationship: background
+  note: >-
+    The imprimitivity theorem giving the direct-integral decomposition over momentum space in WignerRealization.
+- title: "Formal Papers"
+  authors: [Google DeepMind]
+  type: other
+  location: https://github.com/google-deepmind/formal-papers
+  relationship: other
+  note: >-
+    Lean library, Apache License 2.0. The scalar product on the algebraic tensor product in Hilbert/TensorCore.lean is adapted from it.
+- title: "NuclearUltrapower (https://github.com/openai/math)"
+  authors: [OpenAI]
+  type: other
+  location: https://github.com/openai/math
+  relationship: other
+  note: >-
+    Lean library, Apache License 2.0. The construction of the ultraproduct in Hilbert/Ultra.lean follows it.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Every state at every energy is made of particles in the scaling limit of the three-dimensional Ising model, given cited results
+  abstract: >-
+    Machine-checked proofs, from cited results, of the two main theorems of the source paper on the massive scaling limit of the
+    three-dimensional Ising model from high temperature at zero field. The outgoing and the incoming scattering states of the
+    particles exist, and each of the two families spans the whole Hilbert space, without a restriction on the energy or on the
+    number of the particles. The mass operator has no singular continuous spectrum. The masses of the particles accumulate only at
+    sums of at least two masses. The hypotheses are cited results on the lattice model, the reconstruction theorem of Osterwalder
+    and Schrader, the theorem of Klein and Landau on local semigroups, and Wigner's realization of the representations of the
+    Poincaré group.
+status:
+  scope: >-
+    The formalized main theorems state Theorem 1.1 and Corollary 6.16 of the paper. They are proved in
+    IsingCompleteness / RegistrySolution (zero sorrys in the proof library; RegistryChallenge.lean intentionally holds the two
+    open statements for Comparator) for any sequence of temperatures S : ScalingSequence and any T : ScalingLimit S (taken as
+    hypotheses; the existence of ScalingLimit S is Theorems 1.1(a) and 2.1 of the first cited paper, not proved in Lean),
+    given the hypotheses LimitInputs T (which in ScreeningInputs also bundles a common critical infinite-volume law and shared
+    exponents) and WignerRealization T. The hypothesis `LimitInputs T` consists of `ExtremalAssignments`, `ExteriorComparison`, `CylinderComparison`, `CriticalScales`, `MassiveScales`, `OscillationAfterObservations`, `MomentKernels`, `ConditionalOdds`, `EuclideanInvariance` and `KleinLandau`. No step of this paper's own proof is assumed. Not formalized are Section 7 (Theorem
+    7.1 on even states below 4m, Corollary 7.2 below 3m and Haag-Ruelle unitarity below 4m, Theorem
+    7.3 on odd-particle pairs from the odd shells below 3m with total mass below 4m, and Corollary 7.4
+    that the scattering matrix is not the identity) and Appendices B to D of the paper
+    (except Lemmas 2.1 and 2.3, and the parts of Lemmas B.5 and C.4 used by
+    Sections 2 to 6). CLAIM_MAP.tsv lists all of this.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The scaling limit T : ScalingLimit S (for any sequence of temperatures S : ScalingSequence tending to the critical one from
+    above) is a structure with the facts of the reconstruction theorem, passed as a hypothesis. The critical temperature is
+    defined by the pair correlations, which have a finite sum above it and an infinite one below it. Multiplicity in
+    MultiplicityLE bounds the number of nonzero states of a mass with the same energy-momentum spectral measure and pairwise
+    orthogonal translates, which in Wigner's realization equals the dimension of the eigenspace in the space at rest. The Fock
+    space is any Hilbert space with vectors for finite families of particle states that have the known scalar products and are
+    total. The scattering maps are limits for all localized approximations by functionals of the Euclidean field at bounded
+    positive times over the regions t D_i. The two boosts and the translations generate the connected Poincaré group. The proof
+    of several steps takes another route than the printed one, WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: "Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: IsingCompleteness
+  statements:
+  - source: "Theorem 1.1. For any ScalingSequence S and any ScalingLimit S, given LimitInputs and WignerRealization."
+    lean: IsingCompleteness.asymptotic_completeness
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 6.16, Section 6.7. For any ScalingSequence S and any ScalingLimit S, given LimitInputs and WignerRealization."
+    lean: IsingCompleteness.masses_accumulate
+    module: RegistryChallenge
+    status: proved
