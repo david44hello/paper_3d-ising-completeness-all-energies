@@ -1,12 +1,15 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,bm,microtype,enumitem}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,bm,microtype,enumitem,graphicx,booktabs}
 \usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+\renewcommand{\topfraction}{0.94}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.82}
 \raggedbottom
 \hypersetup{
   pdftitle={Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory},
@@ -22,8 +25,10 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}[theorem]{Open Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\R}{\mathbb R}
@@ -53,6 +58,7 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -66,39 +72,42 @@ at zero field, is asymptotically complete. At every energy each state is a super
 scattering states of stable particles, incoming as well as outgoing. So the
 scattering matrix is unitary on the Fock space of all particles of the theory. It is not the identity, because the lightest particles scatter. There is no small parameter and no
 restriction on the number of particles. Besides the compactness of local states two facts replace the
-missing expansion. Correlations of the Ising model decay exponentially also when
+missing expansion. Connected correlations of the Ising model decay exponentially also when
 arbitrary spins are held fixed. This splits every state of bounded energy into a bounded number of
 separated clusters, each of which is again a state of the theory. And in a relativistic theory
 the centre of energy of a separated cluster moves on a straight line, although its parts interact. This gives a convex function of the positions of the clusters whose second
 derivative along the motion is not negative, whatever the forces inside the clusters are.
-For even states below four times the mass gap, and for all states below three times the gap, we also give a second proof, which counts states: on a large torus the even states are as many as the pairs of odd states, up to an error of the order of the area.\footnotemark[2]
+For even states of invariant mass below four times the mass gap, and for all states of invariant mass below three times the gap, we also give a second proof, which counts states: for each smooth energy cutoff below four times the gap on a large torus, the weighted count of even states agrees with that of unordered pairs of odd states, up to an error of the order of the area.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/DZTBS.SMRJV}{mathpreprints.org/DZTBS.SMRJV} and \href{https://github.com/david44hello/paper_3d-ising-completeness-all-energies/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-24, 09:20 UTC} --- Theorem~\ref{one:thm:main} and its proof in Appendices~\ref{one:sec:local} to~\ref{one:sec:scatter}, first posted as \emph{Particles Account for Every State Below the Three-Particle Threshold in 3D Ising Field Theory}: \href{https://doi.org/10.5281/zenodo.25594797}{doi:10.5281/zenodo.25594797} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-asymptotic-completeness/tree/v1}{GitHub}
 \item \textbf{2026-12-24, 12:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25599032}{doi:10.5281/zenodo.25599032} (latest \href{https://doi.org/10.5281/zenodo.25599031}{25599031}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-completeness-all-energies/tree/v1}{GitHub v1}
 \item \textbf{2026-12-24, 19:15 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25610864}{doi:10.5281/zenodo.25610864} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-completeness-all-energies/tree/v2}{GitHub v2}
-\item \textbf{2026-12-25, 20:25 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25639621}{doi:10.5281/zenodo.25639621} (latest \href{https://doi.org/10.5281/zenodo.25599031}{25599031}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-completeness-all-energies/tree/v3}{GitHub v3}
+\item \textbf{2026-12-25, 20:25 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25639621}{doi:10.5281/zenodo.25639621} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-completeness-all-energies/tree/v3}{GitHub v3} \textperiodcentered{} \href{https://hexagonmath.org/2612.08012}{Hexagon 2612.08012}
+\item \textbf{2026-12-27, 07:45 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25678842}{doi:10.5281/zenodo.25678842} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-completeness-all-energies/tree/v4}{GitHub v4}
 \end{itemize}}
 \footnotetext[2]{\scriptsize\raggedright\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_3d-ising-completeness-all-energies/tree/main/lean}}
 \setcounter{footnote}{2}
 
 
-\section{Is every state made of particles?}\label{sec:intro}
-\begin{itemize}[leftmargin=*]
-\item We prove asymptotic completeness at all energies for an interacting local relativistic quantum field
-theory in three space-time dimensions.
-\item We derive it from mixing with pinned spins, which makes far clusters independent, from the compactness of local states, and from Lorentz
-invariance: under its own time evolution the centre of energy of an interacting cluster moves exactly on a straight line.
-\item We allow every kind of particle: bound states in any number, also embedded in a continuum and at
-thresholds.
-\item We show that for pairs of particles that are odd under spin reversal, with a total mass below four times the gap, the scattering states of the theorem are those of Haag and Ruelle. With \cite[Theorem~1.1]{Goel223} it follows that the lightest particles do scatter.
-\end{itemize}
+\section{Introduction}\label{sec:intro}
+
+We prove asymptotic completeness at every energy for an interacting local relativistic quantum field theory in three space-time dimensions, allowing every kind of bound state, including those embedded in a continuum or at thresholds. The proof rests on three ingredients: mixing with pinned spins, compactness of local states, and the fact that in a relativistic theory the centre of energy of an interacting cluster moves on a straight line under its own time evolution.
 
 We consider the scaling limit \cite{Hot} of the nearest-neighbor Ising model on $\Z^3$ at zero field with $\beta\uparrow\beta_c$, in the formulation of
 \cite{Goel211}. It is a scalar field theory in two space dimensions with unique vacuum $\Omega$, mass gap $m>0$, Hamiltonian $H$, momentum
 $\mathbf P$ (also denoted by $P$) and mass operator $M=(H^2-|\mathbf P|^2)^{1/2}$ on the Hilbert space $\cH$. Let
 $\cH_{\rm p}$ be the closed span of the eigenvectors of $M$ that are orthogonal to $\Omega$. Its elements are the \emph{particle states}. Let $\Gamma(\cH_{\rm p})$ be the symmetric Fock space over $\cH_{\rm p}$.
+
+Spin reversal gives a unitary involution $\mathsf F$ splitting $\cH$ into an even sector ($\mathsf F=+1$, containing $\Omega$) and an odd sector ($\mathsf F=-1$). By~\cite{Goel211,Goel223}, the even sector has no states of mass in $(0,2m)$, the odd sector has finitely many discrete mass shells up to each mass below $3m$, and the lightest odd particles scatter nontrivially near $2m$.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig1_spectrum.pdf}
+\caption{Energy--momentum spectrum of the high-temperature 3D Ising scaling limit ($\beta\uparrow\beta_c$, $h=0$), split into odd ($\mathsf F=-1$, left) and even ($\mathsf F=+1$, right) sectors. (a)~Our earlier work~\cite{Goel211,Goel223} established the empty spectral gaps ($0<M<m$ odd, $0<M<2m$ even), discrete odd shells for $m\le M<3m$, and nontrivial $2\to2$ Haag--Ruelle scattering near $2m$, leaving completeness and the absence of singular continuous spectrum open for $M\ge 3m$ (odd) and $M\ge 2m$ (even). (b)~Theorem~\ref{thm:main} proves asymptotic completeness, unitarity of $S$, and absence of singular continuous spectrum at every energy; Theorem~\ref{one:thm:main} independently counts states below $4m$ (even) and $3m$ (all), and Theorem~\ref{same7:thm} proves $\Omega_\pm=\Omega^{\rm HR}_\pm$ on odd pairs below $4m$, giving $S\neq I$ (Corollary~\ref{same7:scatter}).}
+\label{fig:spectrum}
+\end{figure}
 
 \begin{theorem}\label{thm:main}
 There are isometries $\Omega_+,\Omega_-:\Gamma(\cH_{\rm p})\to\cH$ that intertwine the representations of the connected Poincar\'e group and are the identity on $\C\Omega\oplus\cH_{\rm p}$. On particles with
@@ -111,11 +120,41 @@ So $S=\Omega_+^*\Omega_-$ is unitary on $\Gamma(\cH_{\rm p})$, and the mass oper
 
 We also show that the masses of the particles, counted with multiplicity, accumulate only at sums of at least two masses of particles (Corollary~\ref{fix:discrete}). Here the multiplicity of a mass is the number of irreducible representations of the connected Poincar\'e group with this mass in $\cH$. (The eigenspaces of $M$ in $\cH$ have infinite dimension, because the momentum of a particle is arbitrary.) The theory is interacting: $S$ is not the identity on pairs of the lightest particle (Corollary~\ref{same7:scatter}). This was known for the scattering operator of Haag and Ruelle \cite[Theorem~1.1]{Goel223}. We show that the maps $\Omega_\pm$ agree with those of Haag and Ruelle on the pairs of particles that are odd under spin reversal and have a total mass below $4m$ (Theorem~\ref{same7:thm}). (The total mass of a pair is the value of the mass operator, and not the sum of the two masses.)
 
+Figure~\ref{fig:spectrum} summarizes the spectral picture across both parity sectors, and Table~\ref{tab:comparison} compares our scope with earlier results in relativistic field theory.
+
+\begin{table}[t!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}llllp{6.75cm}@{}}
+\toprule
+Result & Dim. & Coupling & Locality & Completeness / scattering scope \\
+\midrule
+Spencer--Zirilli~\cite{SpencerZirilli} & $1+1$ & Weak ($\lambda\ll 1$) & Local & Even states of $\lambda P(\phi)_2$, mass $M<4(m-\epsilon)$ \\
+Dimock--Eckmann~\cite{DimockEckmann} & $1+1$ & Weak ($\lambda\ll 1$) & Local & Low-energy $\lambda P(\phi)_2$ incl.\ bound states \\
+Combescure--Dunlop~\cite{CombescureDunlop} & $1+1$ & Weak ($\lambda\ll 1$) & Local & Even $P(\phi)_2$, $3m+a(\lambda)<M<4m-b(\lambda)$ \\
+Iagolnitzer--Magnen~\cite{IagolnitzerMagnen} & $1+1$ & Weak & Local & 2-particle massive Gross--Neveu \\
+Bros--Iagolnitzer~\cite{BrosIagolnitzer88,BrosIagolnitzer} & $2+1$ & Weak & Local & 2-particle low-energy (Bethe--Salpeter) \\
+Lechner~\cite{Lechner} & $1+1$ & Non-pert. & Local & Integrable factorizing $S$-matrix, all energies \\
+Dybalski--G\'erard~\cite{DybalskiGerardB} & Any & General & Local & Detector criterion; concrete models open \\
+Duell--Dybalski~\cite{DuellDybalski} & Any & Non-pert. & Wedge-local & BLS-deformed models, ordered all energies \\
+Kruse~\cite{Kruse} & Any & General & Local & Single detector on $\cH_{\rm ac}(H,\mathbf{P})$, $M<3m$ \\
+Our earlier work~\cite{Goel211,Goel223} & $2+1$ & Fixed (Ising) & Local & Odd shells $<3m$; $S^{\rm HR}\neq I$ near $2m$ \\
+\midrule
+\textbf{This paper} & $2+1$ & Fixed (Ising) & Local & All energies, all particle numbers (Thm.~\ref{thm:main}); independent torus count $<4m$ even / $<3m$ all \\
+\bottomrule
+\end{tabular}
+\vspace{0.35em}
+\caption{Comparison of asymptotic completeness and scattering results in relativistic quantum field theory.}
+\label{tab:comparison}
+\end{table}
+
 \paragraph{What is special about the Ising model.}
 A mass gap, locality and Lorentz invariance do not imply completeness. Two properties of the lattice model enter in addition, and every incomplete theory that we know lacks one of them.
 
 The first property is Lemma~\ref{lem:pins}: spins in far regions are almost independent, uniformly in the values of all further spins that are held fixed. We use that the spins are bounded and that $\beta<\beta_c$. So a state with two separated groups of excitations is, up to a small error, a vector in the tensor product of two copies of the \emph{same} theory. The two groups may be entangled.
-Below the critical temperature a far surface of minus spins changes the law everywhere inside, and the lemma is false. In two dimensions the theory is incomplete there: its states are pairs of kinks, and no single kink is a state. (In three dimensions completeness is proved in \cite{PartNine} for the pure phases below the critical temperature, and in \cite{PartEight} for all temperatures near the critical one in a magnetic field, with other estimates in place of this lemma.) The lemma is also false for the even part of the
+Below the critical temperature a far surface of minus spins changes the law everywhere inside, and the lemma is false. In two dimensions the theory is incomplete there: its states are pairs of kinks, and no single kink is a state. (In three dimensions completeness is proved in \cite{PartNine} for the pure phases below the critical temperature, and in \cite{PartEight} for all temperatures near the critical one in a magnetic field, with other estimates in place of this lemma; in the ordered planar Ising scaling limit, the companion paper \cite{PartN} applies this framework in a weak magnetic field to prove McCoy--Wu spectral breakup and the existence of arbitrarily many stable particles.) The lemma is also false for the even part of the
 theory. For example let $b_{ij}=\sigma_i\sigma_j$ for neighbors $i,j$, and consider two parallel neighboring chains of sites. Hold all $b_{ij}$ inside the chains fixed at $+1$. Then the $b$ that joins the chains at one end equals the $b$ at the other end, at any distance. Two far odd particles are an even
 state, but neither of them alone is one. So the even part has states that are not scattering states of its own particles. The spin field sees the single charges.
 
@@ -124,11 +163,11 @@ The second property is that the spins of one row describe every state, and that 
 \paragraph{Route of the proof.}
 Section~\ref{sec:clusters} works on a row of the lattice. A state of energy at most $y$ cannot be excited in more than $y/m$ regions that are far from each other. So among a fixed number of thin separated collars
 one is empty, and we can cut the state there. The errors are exponentially small in a power of the width of the collars, uniformly in the lattice spacing. Separated parts of a state evolve independently, up to errors of the same kind. Section~\ref{sec:limit} passes to the limit theory,
-where each separated part has its own energy $E$, momentum $P$ and boost generator $K$, and hence a centre of energy $K/E$ that moves with the constant velocity $P/E$. Section~\ref{sec:vel} contains a calculus for functions of the generators of the clusters, at the scale of the time $t$. The time evolution acts
+where each separated part has its own energy $E$, momentum $P$ and boost generator $K$, and hence a centre of energy $K/E$ that moves with the constant velocity $P/E$. Section~\ref{sec:vel} contains a calculus for functions of the generators of the clusters, at the scale of the time $t$ (Figure~\ref{fig:proof}). The time evolution acts
 exactly on the generators, and on this calculus up to negligible errors. It gives the asymptotic velocities and the maps $\Omega_\pm$, and it reduces completeness to one statement about \emph{slow} states, whose parts do not separate linearly in time. Section~\ref{sec:fix} proves this statement: slow states are sums of particle states. It uses the same calculus with
 a fixed length in place of $t$, averages over long times, and lets the length tend to infinity last. Section~\ref{sec:pairs} is about pairs of particles with a mass below $4m$. For even states below $4m$ and for all states below $3m$ there is a second proof of completeness, which counts states. It is contained in Appendices~\ref{one:sec:local} to~\ref{one:sec:scatter} and does not depend on Sections~\ref{sec:clusters} to~\ref{sec:fix}. Section~\ref{same7:sec} compares the maps $\Omega_\pm$ with those of Haag and Ruelle.
 
-\paragraph{Versions.} Sections~\ref{sec:intro} to~\ref{sec:fix} and Appendix~\ref{app:readings} have the same numbers as in the first version of this paper. The present version contains also the results of the paper ``Particles Account for Every State Below the Three-Particle Threshold in 3D Ising Field Theory'', which it replaces: they are in Section~\ref{count7:sec} and in Appendices~\ref{one:sec:local} to~\ref{one:sec:scatter}. Section~\ref{same7:sec} is new.
+\paragraph{Versions.} Sections~\ref{sec:intro} to~\ref{sec:fix} and Appendix~\ref{app:readings} keep the numbering of the first version of this paper. Section~\ref{count7:sec} and Appendices~\ref{one:sec:local} to~\ref{one:sec:scatter} contain the results of the earlier paper ``Particles Account for Every State Below the Three-Particle Threshold in 3D Ising Field Theory'' (posted December~24, 2026, 09:20~UTC), which this paper replaces. Section~\ref{same7:sec} compares the two scattering constructions, and Section~\ref{sec:discussion} collects open problems.
 
 \paragraph{Prior work: quantum mechanics.}
 Enss gave a geometric proof of completeness for two particles \cite{Enss}. For any number of nonrelativistic particles with short-range forces it is a theorem
@@ -156,7 +195,7 @@ include bound states and their scattering at low energy. Combescure and Dunlop
 margins at both ends. Iagolnitzer and Magnen \cite{IagolnitzerMagnen} treat two particles in
 the massive Gross--Neveu model. The two-particle results start from the Bethe--Salpeter
 equation, and weak coupling controls its kernel. This control is also available for the
-weakly coupled models in three space-time dimensions \cite{BrosIagolnitzer}. Without a small
+weakly coupled models in three space-time dimensions \cite{BrosIagolnitzer88,BrosIagolnitzer}. Without a small
 parameter, completeness is known for the two-dimensional models of
 \cite{Lechner}, and for a class of deformed models in
 higher dimensions whose fields are localized only in wedges \cite{DuellDybalski}. Before the first versions of the present work we knew of no
@@ -846,6 +885,13 @@ where $F=\chi_{\rm sp}f_{|S|}$. (By Lemma~\ref{vel:op}(iv) we may leave out the 
 It remains to estimate the commutator on $v'=\operatorname{Op}_t(h)v$. By Proposition~\ref{vel:calc}(iv) this is a state on a ball of radius $Ct$. Decompose $v'=\sum_jv'_j$ as in Lemma~\ref{vel:good}, with $\|v'_j\|\le C\|v'\|$. By Lemma~\ref{vel:sv}, applied to the generators of the tiles, the smooth approximation of $v'_j$ satisfies
 $\|\Lambda_{T,i}\tilde v'_j\|\le C\|v'\|$ up to a negligible error. The operators $\operatorname{Op}(\partial F)$ are bounded uniformly in $t$, because $F$ does not depend on $t$ and so $\int|\xi||\hat F|\le C$. The claim follows from the formula above.
 \end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_proof.pdf}
+\caption{Geometric mechanism of the all-energy proof. (a)~On a spatial lattice row, Proposition~\ref{cor:collars} decomposes a mean-zero localized state of energy at most $y$ into a sum of $q>2n_0$ terms (up to localization error), each leaving one thin collar $\mathcal{C}_j$ empty; for $n\epsilon_D\le\frac12$, pinned-spin mixing (Lemma~\ref{lem:pins}) then decouples separated clusters $A_1,A_2$ up to $O(np\,e^{-\nu D/3})$ (Proposition~\ref{prop:products}). (b)~In the scaling limit, internal forces bend constituent paths inside a separated cluster $C_1$, yet cluster boost covariance keeps its centre of energy $x_C(t)=K_C/E_C+t\,P_C/E_C$ on a straight line (Proposition~\ref{lim:additive} and Lemma~\ref{vel:op}(i)); in rescaled coordinates $\mathsf{x}_c=x_c/t$, the energy-weighted convex function $R_\sigma$ ($\sigma\le\sigma_0(m,y)$) merges clusters within $|x_c-x_{c'}|\le c\epsilon t$ so weights stay smooth at collisions and $\frac{d^2}{dt^2}[t\,R_\sigma(x(t)/t)]\ge 0$ along straight-line motion (Section~\ref{vel:graf} and Proposition~\ref{vel:propest}).}
+\label{fig:proof}
+\end{figure}
 
 \subsection{A convex function that merges close clusters}\label{vel:graf}
 Fix $\epsilon\in(0,1)$. For a partition $a$ of the points of a configuration into clusters let $\#a$ be the number of clusters and
@@ -1774,7 +1820,7 @@ $(\Omega^{\rm HR}_+)^*\Omega^{\rm HR}_-$ is unitary on the pairs of particles fr
 An eigenvector of the mass operator describes a stable particle. Theorem~\ref{one:thm:main} counts also possible even
 ones with mass in $[2m,4m)$. We do not know whether such particles exist. By \cite[Theorem~1.1]{Goel223} the operator
 $(\Omega^{\rm HR}_+)^*\Omega^{\rm HR}_-$ is not the identity on pairs of the lightest particle. In the corollary the odd states below $3m$ are covered by
-\cite[Proposition~2.1]{Goel223}: they consist of one-particle states. (Completeness below $3m$ is a part of Theorem~\ref{thm:main}. Here it follows from the count.)
+\cite[Proposition~2.1]{Goel223}: they consist of one-particle states. (Completeness below $3m$ is a part of Theorem~\ref{thm:main}; here it follows from the count. In companion work~\cite{PartK}, an independent random-current proof shows that the lightest odd particle of mass $m$ is unique and that no even particle has mass at or below $2m$, so any even particle in Theorem~\ref{one:thm:main} lies in $(2m,4m)$.)
 
 \paragraph{Route of the second proof.}
 The proof of Theorem~\ref{one:thm:main} and Corollary~\ref{one:cor:main} is in Appendices~\ref{one:sec:local} to~\ref{one:sec:scatter}. On a spatial torus of side $w$ let $H_w$ be the Hamiltonian obtained from the transfer matrix. The trace
@@ -1809,7 +1855,7 @@ the even states and the pairs of odd states, and what is left over is of the ord
 is sharp enough to decide completeness for the even states below $4m$.
 
 \paragraph{Charged pairs and detectors.}
-Dybalski and G\'erard \cite{DybalskiGerardA,DybalskiGerardB} construct particle detectors in
+Dybalski and G\'erard \cite{DybalskiGerardB,DybalskiGerardA} construct particle detectors in
 local relativistic theories with a lower and an upper mass gap. They show that the ranges of
 these detectors span exactly the scattering states of the neutral particles. Completeness in the usual
 sense can still fail for two reasons, which they name: pairs of oppositely charged particles
@@ -1910,6 +1956,41 @@ This is \eqref{same7:claim}. By the time reflection in Section~\ref{sec:vel} Lem
 
 \emph{All pairs with a mass below $4m$.} Let $2m<b'<b$, and let $G=1$ on $[2m,b']$. Let $\Phi\in\Sym^2\cH_1$ have energies of at most $b'$. Then each particle has an energy of at most $b'-m<M_*$. So $\Phi\in\Sym^2\cH_1^*$, and since the maps intertwine $H_0$ and $H$, we get $\Omega_\pm\Phi=\Omega^{\rm HR}_\pm\Phi$. Here $b'<4m$ is arbitrary. The set of all $\Phi\in\Sym^2\cH_1$ with this property is a closed subspace. It is invariant under the connected Poincar\'e group, because all four maps intertwine the representations. So it is invariant under the translations and under the spectral projections of the energy and the momentum too. It contains the vectors with energies below $4m$. Every point $(E,P)$ with $0<(E^2-|P|^2)^{1/2}<4m$ is mapped to a point with $E<4m$ by a boost, and countably many images of the open set $\{E<4m\}$ under boosts cover all these points. So the subspace contains every $\Phi$ whose mass is below $4m$.
 \end{proof}
+
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{thm:main} shows that every state of the high-temperature zero-field 3D Ising scaling limit is a superposition of scattering states of stable particles, at all energies and with no assumption on bound states or thresholds. Companion papers adapt this cluster-splitting and centre-of-energy method to the 3D Ising model in a magnetic field~\cite{PartEight}, the ordered 3D pure phases below $T_c$~\cite{PartNine}, the magnetic and symmetric planar Ising and $\varphi^4_2$ limits~\cite{PartF,PartN}, and above-critical $\varphi^4_3$~\cite{PartJ}.
+
+The proof also shows its limits. Lemma~\ref{lem:pins} relies on bounded scalar spins and ferromagnetic monotonicity; moreover, while completeness shows that $S$ is unitary, it does not determine which bound states exist or how smooth the scattering amplitudes are. Below we record two conjectures and two open questions left by the proof.
+
+\subsection{Absence of excited stable particles}
+In the high-temperature zero-field 3D Ising limit, companion work~\cite{PartK} proves that the lightest odd particle of mass $m$ is unique (spin zero, created by the spin field) and that no even particle has mass at or below $2m$, while~\cite{PartL} shows that slow pairs scatter like hard disks in the mean. In the ordered phase ($\beta>\beta_c$, $h=0$), where the interaction is attractive, Bethe--Salpeter and lattice studies find evidence for a stable bound state below $2m$ that unbinds as $\beta\downarrow\beta_c$~\cite{Caselle2002}. Because the symmetric phase is repulsive, no stable particle above $m$ is expected, neither an isolated odd shell in $(m,3m)$ nor an embedded mass shell above $2m$.
+
+\begin{conjecture}\label{conj:no_bound_states}
+In the high-temperature zero-field 3D Ising scaling limit, the particle subspace $\cH_{\rm p}$ equals the unique lightest odd mass shell $\cH_\sigma$ of mass $m$. In particular, $M$ has no eigenvalues strictly above $m$, the even point-spectrum subspace $\cH^+_{\rm pp}$ of Theorem~\ref{one:thm:main} is zero, and $\cH=\Omega_+\Gamma(\cH_\sigma)=\Omega_-\Gamma(\cH_\sigma)$.
+\end{conjecture}
+
+\subsection{Global agreement with Haag--Ruelle wave operators}
+Theorem~\ref{same7:thm} proves that $\Omega_\pm$ agree with the Haag--Ruelle maps $\Omega^{\rm HR}_\pm$ on pairs of odd particles from $\cH_1$ with total mass below $4m$. Since both constructions yield Poincar\'e-covariant isometries as limits of products of localized packets with disjoint velocities, they should agree on all of $\Gamma(\cH_1)$ at every particle number.
+
+\begin{conjecture}\label{conj:global_HR}
+Let $\Omega^{\rm HR}_\pm:\Gamma(\cH_1)\to\cH$ be the Haag--Ruelle wave operators on the symmetric Fock space over all odd mass shells below $3m$ (Section~\ref{count7:sec}). Then $\Omega_+=\Omega^{\rm HR}_+$ and $\Omega_-=\Omega^{\rm HR}_-$ on all of $\Gamma(\cH_1)$.
+\end{conjecture}
+
+\subsection{Regularity of the $S$-matrix and inelastic production}
+By Theorem~\ref{thm:main} and Corollary~\ref{same7:scatter}, $S=\Omega_+^*\Omega_-$ is unitary on $\Gamma(\cH_{\rm p})$ and nontrivial on pairs of the lightest particle, and~\cite{PartL} gives the logarithmic-mean phase shift of slow pairs.
+
+\begin{openquestion}\label{oq:smatrix}
+In the high-temperature zero-field 3D Ising scaling limit, establish pointwise continuity or analyticity of the $2\to 2$ scattering amplitude for lightest-particle pairs below the first inelastic threshold (the strip $2m<M<4m$ under Conjecture~\ref{conj:no_bound_states}), establish $2\to 2$ crossing symmetry in this $2+1$-dimensional theory, and show that inelastic production (such as $2\to 4$ scattering above $4m$) is nontrivial.
+\end{openquestion}
+
+\subsection{Continuous-symmetry spin models and broken-symmetry $\varphi^4_3$}
+Extending cluster splitting and centre-of-energy propagation beyond scalar Ising and above-critical $\varphi^4$ models faces two concrete obstacles: vector spins break scalar monotone pinned-spin bounds, and symmetry breaking prevents direct high-temperature decoupling.
+
+\begin{openquestion}\label{oq:extensions}
+Prove all-energy asymptotic completeness for massive scaling limits of ferromagnetic $\mathrm{O}(N)$ spin models ($N\ge 2$) in $2+1$ dimensions above the critical temperature (once a nontrivial massive scaling limit is constructed), as well as for three-dimensional $\varphi^4$ theory in the massive broken-symmetry regime $\mu<\mu_c(\lambda)$.
+\end{openquestion}
 
 \appendix
 \section{Finite readings of the field}\label{app:readings}
@@ -3251,9 +3332,9 @@ even sector. The odd sector below $3m$ consists of mass shells by \cite[Proposit
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
-\bibitem{Goel211} D. Goel, \emph{Stable Particles and Scattering States Proven in the 3D Ising Scaling Limit}, Zenodo, \href{https://doi.org/10.5281/zenodo.25438636}{doi:10.5281/zenodo.25438636} (2026).
-\bibitem{Goel223} D. Goel, \emph{Particles Proven to Scatter in 3D Ising Field Theory}, Zenodo, \href{https://doi.org/10.5281/zenodo.25446359}{doi:10.5281/zenodo.25446359} (2026).
-\bibitem{Therm} D. Goel, \emph{Thermal critical exponents and hyperscaling proved for 3D Ising magnets}, Hexagon 2612.03280v1 (2026).
+\bibitem{Goel211} D. Goel, \emph{Stable Particles and Scattering States Proven in the 3D Ising Scaling Limit}, \href{https://hexagonmath.org/2612.07015}{Hexagon 2612.07015} \textperiodcentered{} Zenodo \href{https://doi.org/10.5281/zenodo.25438636}{doi:10.5281/zenodo.25438636} (2026).
+\bibitem{Goel223} D. Goel, \emph{Particles Proven to Scatter in 3D Ising Field Theory}, \href{https://hexagonmath.org/2612.07019}{Hexagon 2612.07019} \textperiodcentered{} Zenodo \href{https://doi.org/10.5281/zenodo.25446359}{doi:10.5281/zenodo.25446359} (2026).
+\bibitem{Therm} D. Goel, \emph{Thermal critical exponents and hyperscaling proved for 3D Ising magnets}, \href{https://hexagonmath.org/2612.03280}{Hexagon 2612.03280v1} (2026).
 \bibitem{Huang} T.~C. Huang, \emph{Construction of the three-dimensional Ising conformal field theory}, Hexagon 2612.02399v2 (2026).
 \bibitem{KleinLandau} A. Klein and L.~J. Landau, \emph{Construction of a unique self-adjoint generator for a symmetric local semigroup}, J. Funct. Anal. \textbf{44} (1981), 121--137.
 \bibitem{Enss} V. Enss, \emph{Asymptotic completeness for quantum mechanical potential scattering. I. Short range potentials}, Comm. Math. Phys. \textbf{61} (1978), 285--291.
@@ -3262,7 +3343,7 @@ This work was done overwhelmingly by AI models, under author's supervision and s
 \bibitem{Derezinski} J. Derezi\'nski, \emph{Asymptotic completeness of long-range $N$-body quantum systems}, Ann. of Math. \textbf{138} (1993), 427--476.
 \bibitem{Gerard} C. G\'erard, \emph{The Mourre estimate for regular dispersive systems}, Ann. Inst. H. Poincar\'e Phys. Th\'eor. \textbf{54} (1991), 59--88.
 \bibitem{Zielinski} L. Zielinski, \emph{Scattering for a dispersive charge transfer model}, Ann. Inst. H. Poincar\'e Phys. Th\'eor. \textbf{67} (1997), 339--386.
-\bibitem{SofferWu} A. Soffer and X. Wu, \emph{The three-quasi-particle scattering problem: asymptotic completeness for short-range systems}, arXiv:2309.10178v1 (2023).
+\bibitem{SofferWu} A. Soffer and X. Wu, \emph{The three-quasi-particle scattering problem: asymptotic completeness for short-range systems}, arXiv:2309.10178 (2023).
 \bibitem{Kruse} J. Kruse, \emph{Mourre theory and asymptotic observables in local relativistic quantum field theory}, Comm. Math. Phys. \textbf{405} (2024), 236.
 \bibitem{Lechner} G. Lechner, \emph{Construction of quantum field theories with factorizing S-matrices}, Comm. Math. Phys. \textbf{277} (2008), 821--860.
 \bibitem{Haag} R. Haag, \emph{Quantum field theories with composite particles and asymptotic conditions}, Phys. Rev. \textbf{112} (1958), 669--673.
@@ -3272,24 +3353,31 @@ This work was done overwhelmingly by AI models, under author's supervision and s
 \bibitem{Dybalski} W. Dybalski, \emph{Haag--Ruelle scattering theory in presence of massless particles}, Lett. Math. Phys. \textbf{72} (2005), 27--38.
 \bibitem{Duell} M. Duell, \emph{Strengthened Reeh--Schlieder property and scattering in quantum field theories without mass gaps}, Comm. Math. Phys. \textbf{352} (2017), 935--966.
 \bibitem{DybalskiGerardB} W. Dybalski and C. G\'erard, \emph{A criterion for asymptotic completeness in local relativistic QFT}, Comm. Math. Phys. \textbf{332} (2014), 1167--1202.
-\bibitem{Hot} D. Goel, \emph{3D Ising Field Theory Proven Unique with a Mass Gap Above the Curie Point}, Zenodo, \href{https://doi.org/10.5281/zenodo.25438018}{doi:10.5281/zenodo.25438018} (2026).
+\bibitem{Hot} D. Goel, \emph{3D Ising Field Theory Proven Unique with a Mass Gap Above the Curie Point}, \href{https://hexagonmath.org/2612.07009}{Hexagon 2612.07009} \textperiodcentered{} Zenodo \href{https://doi.org/10.5281/zenodo.25438018}{doi:10.5281/zenodo.25438018} (2026).
 \bibitem{OSI} K. Osterwalder and R. Schrader, \emph{Axioms for Euclidean Green's functions}, Comm. Math. Phys. \textbf{31} (1973), 83--112.
 \bibitem{OSII} K. Osterwalder and R. Schrader, \emph{Axioms for Euclidean Green's functions II}, Comm. Math. Phys. \textbf{42} (1975), 281--305.
 \bibitem{Pearson} D.~B. Pearson, \emph{A generalization of the Birman trace theorem}, J. Funct. Anal. \textbf{28} (1978), 182--186.
 \bibitem{RS3} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics III: Scattering Theory}, Academic Press, New York, 1979.
-\bibitem{SpencerZirilli} T. Spencer and F. Zirilli, \emph{Scattering states and bound states in $\lambda\mathcal P(\varphi)_2$}, Comm. Math. Phys. \textbf{49} (1976), 1--16.
+\bibitem{SpencerZirilli} T. Spencer and F. Zirilli, \emph{Scattering states and bound states in $\lambda P(\phi)_2$}, Comm. Math. Phys. \textbf{49} (1976), 1--16.
 \bibitem{DimockEckmann} J. Dimock and J.-P. Eckmann, \emph{Spectral properties and bound-state scattering for weakly coupled $\lambda P(\varphi)_2$ models}, Ann. Physics \textbf{103} (1977), 289--314.
 \bibitem{CombescureDunlop} M. Combescure and F. Dunlop, \emph{Three body asymptotic completeness for $P(\varphi)_2$ models}, Comm. Math. Phys. \textbf{85} (1982), 381--418.
 \bibitem{IagolnitzerMagnen} D. Iagolnitzer and J. Magnen, \emph{Asymptotic completeness and multiparticle structure in field theories. II. Theories with renormalization: the Gross--Neveu model}, Comm. Math. Phys. \textbf{111} (1987), 81--100.
-\bibitem{BrosIagolnitzer} J. Bros and D. Iagolnitzer, \emph{Universality of low-energy scattering in three-dimensional field theory}, arXiv:hep-th/9812146 (1998).
-\bibitem{DuellDybalski} M. Duell and W. Dybalski, \emph{Asymptotic completeness in a class of massive wedge-local quantum field theories in any dimension}, Comm. Math. Phys. (2023), \href{https://doi.org/10.1007/s00220-023-04690-0}{doi:10.1007/s00220-023-04690-0}.
-\bibitem{DybalskiGerardA} W. Dybalski and C. G\'erard, \emph{Towards asymptotic completeness of two-particle scattering in local relativistic QFT}, Comm. Math. Phys., \href{https://doi.org/10.1007/s00220-013-1831-x}{doi:10.1007/s00220-013-1831-x}.
+\bibitem{BrosIagolnitzer88} J. Bros and D. Iagolnitzer, \emph{2-Particle asymptotic completeness and bound states in weakly coupled quantum field theories}, Comm. Math. Phys. \textbf{119} (1988), 331--351.
+\bibitem{BrosIagolnitzer} J. Bros and D. Iagolnitzer, \emph{Universality of low-energy scattering in three-dimensional field theory}, Phys. Rev. D \textbf{59} (1999), 081701, arXiv:hep-th/9812146.
+\bibitem{DuellDybalski} M. Duell and W. Dybalski, \emph{Asymptotic completeness in a class of massive wedge-local quantum field theories in any dimension}, Comm. Math. Phys. \textbf{401} (2023), 2355--2390 (\href{https://doi.org/10.1007/s00220-023-04690-0}{doi:10.1007/s00220-023-04690-0}).
+\bibitem{DybalskiGerardA} W. Dybalski and C. G\'erard, \emph{Towards asymptotic completeness of two-particle scattering in local relativistic QFT}, Comm. Math. Phys. \textbf{326} (2014), 81--109 (\href{https://doi.org/10.1007/s00220-013-1831-x}{doi:10.1007/s00220-013-1831-x}).
 \bibitem{LuscherII} M. L\"uscher, \emph{Volume dependence of the energy spectrum in massive quantum field theories. II. Scattering states}, Comm. Math. Phys. \textbf{105} (1986), 153--188.
 \bibitem{LuscherTorus} M. L\"uscher, \emph{Two-particle states on a torus and their relation to the scattering matrix}, Nuclear Phys. B \textbf{354} (1991), 531--578.
 \bibitem{BuchholzWichmann} D. Buchholz and E.~H. Wichmann, \emph{Causal independence and the energy-level density of states in local quantum field theory}, Comm. Math. Phys. \textbf{106} (1986), 321--344.
 \bibitem{OpenAIOthree} OpenAI, \emph{An isolated particle pole for the two-dimensional $O(3)$ spin field}, OpenAI Mathematics manuscript collection, October 4, 2026.
 \bibitem{JiangKlausen} J. Jiang and F.~R. Klausen, \emph{An upper gap for the near-critical planar Ising model}, arXiv:2612.28882v1 (2026).
-\bibitem{PartEight} D. Goel, \emph{A Magnetic Field Leaves Only Particles in the 3D Ising Scaling Limit}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25604669}{doi:10.5281/zenodo.25604669} (2026).
-\bibitem{PartNine} D. Goel, \emph{Ordered 3D Ising Magnets Become a Gapped Quantum Field Theory Made Only of Particles}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25605182}{doi:10.5281/zenodo.25605182} (2026).
+\bibitem{PartEight} D. Goel, \emph{A Magnetic Field Leaves Only Particles in the 3D Ising Scaling Limit}, Zenodo, \href{https://doi.org/10.5281/zenodo.25604669}{doi:10.5281/zenodo.25604669} (2026).
+\bibitem{PartNine} D. Goel, \emph{Ordered 3D Ising Magnets Become a Gapped Quantum Field Theory Made Only of Particles}, Zenodo, \href{https://doi.org/10.5281/zenodo.25605182}{doi:10.5281/zenodo.25605182} (2026).
+\bibitem{PartF} D. Goel, \emph{Two-Dimensional Ising and $\varphi^4$ Field Theories Consist Entirely of Particles in a Magnetic Field and in the Symmetric Phase}, Zenodo, \href{https://doi.org/10.5281/zenodo.25604528}{doi:10.5281/zenodo.25604528} (2026).
+\bibitem{PartJ} D. Goel, \emph{Above the Critical Mass, 3D $\varphi^4$ Quantum Fields Consist Only of Particles and Obey the Plane Markov Property}, Zenodo, \href{https://doi.org/10.5281/zenodo.25626986}{doi:10.5281/zenodo.25626986} (2026).
+\bibitem{PartK} D. Goel, \emph{2D and Above-Critical 3D $\varphi^4$ Theories with Any Linear Term and Symmetric 3D Ising Have One Lightest Particle}, Zenodo, \href{https://doi.org/10.5281/zenodo.25627787}{doi:10.5281/zenodo.25627787} (2026).
+\bibitem{PartL} D. Goel, \emph{Slow Particles Scatter Like Hard Disks in the Mean at Every Positive Coupling in Symmetric Above-Critical 3D $\varphi^4$ Theory}, Zenodo, \href{https://doi.org/10.5281/zenodo.25629356}{doi:10.5281/zenodo.25629356} (2026).
+\bibitem{PartN} D. Goel, \emph{Weak Magnetic Fields Create Arbitrarily Many Stable Particles in the Ordered Planar Ising Scaling Limit}, \href{https://hexagonmath.org/2612.08417}{Hexagon 2612.08417} \textperiodcentered{} Zenodo \href{https://doi.org/10.5281/zenodo.25630119}{doi:10.5281/zenodo.25630119} \textperiodcentered{} \href{https://mathpreprints.org/XMKRR.NCGDH}{mathpreprints.org/XMKRR.NCGDH} (2026).
+\bibitem{Caselle2002} M. Caselle, M. Hasenbusch, P. Provero, and K. Zarembo, \emph{Bound states and glueballs in three-dimensional Ising systems}, Nuclear Phys. B \textbf{623} (2002), 474--492.
 \end{thebibliography}
 \end{document}
